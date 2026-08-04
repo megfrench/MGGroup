@@ -79,10 +79,21 @@
                 </div>
                 <!-- Mobile menu button -->
                 <div class="flex items-center md:hidden">
-                    <button class="text-mgg-navy hover:text-mgg-blue p-2">
-                        <i class="fa-solid fa-bars text-2xl"></i>
+                    <button id="mobile-menu-button" class="text-mgg-navy hover:text-mgg-blue p-2 focus:outline-none">
+                        <i class="fa-solid fa-bars text-2xl transition-transform duration-300"></i>
                     </button>
                 </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu Panel (Hidden by default) -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-b border-mgg-gray shadow-xl absolute w-full left-0 top-24 transition-all duration-300">
+            <div class="px-4 pt-2 pb-6 space-y-4 flex flex-col">
+                <a href="#about" class="mobile-link text-lg text-mgg-navy hover:text-mgg-blue font-bold border-b border-mgg-gray/30 pb-2">About Us</a>
+                <a href="#capabilities" class="mobile-link text-lg text-mgg-navy hover:text-mgg-blue font-bold border-b border-mgg-gray/30 pb-2">Capabilities</a>
+                <a href="#portfolio" class="mobile-link text-lg text-mgg-navy hover:text-mgg-blue font-bold border-b border-mgg-gray/30 pb-2">Our Portfolio</a>
+                <a href="blog.html" class="mobile-link text-lg text-mgg-navy hover:text-mgg-blue font-bold border-b border-mgg-gray/30 pb-2">Blog</a>
+                <a href="#contact" class="mobile-link bg-mgg-navy text-white px-6 py-3 rounded-lg font-semibold hover:bg-mgg-blue transition-colors shadow-md text-center mt-4 inline-block">Contact Us</a>
             </div>
         </div>
     </nav>
@@ -483,6 +494,34 @@
         checkboxes.forEach(function(checkbox) {
             checkbox.addEventListener('change', function() {
                 checkboxError.classList.add('hidden');
+            });
+        });
+
+        // 3. Mobile Menu Toggle Logic
+        const mobileMenuButton = document.getElementById('mobile-menu-button');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const mobileIcon = mobileMenuButton.querySelector('i');
+        const mobileLinks = document.querySelectorAll('.mobile-link');
+
+        function toggleMobileMenu() {
+            mobileMenu.classList.toggle('hidden');
+            if (mobileMenu.classList.contains('hidden')) {
+                mobileIcon.classList.remove('fa-xmark');
+                mobileIcon.classList.add('fa-bars');
+            } else {
+                mobileIcon.classList.remove('fa-bars');
+                mobileIcon.classList.add('fa-xmark');
+            }
+        }
+
+        mobileMenuButton.addEventListener('click', toggleMobileMenu);
+
+        // Close the mobile menu when a link is clicked
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                if (!mobileMenu.classList.contains('hidden')) {
+                    toggleMobileMenu();
+                }
             });
         });
     </script>
