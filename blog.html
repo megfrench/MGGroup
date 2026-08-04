@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <!-- SEO Optimization -->
+    <title>Insights, News & Archive | Meg and Greg Group</title>
+    <meta name="description" content="Explore our archive of insights on federal contracting, logistics brokerage, strategic consulting, and defense industry trends.">
+    <meta name="keywords" content="Federal Contracting, SAM.gov, Defense Logistics, Teaming Agreements, Government Contractor Blog, MGG Insights">
+    <meta name="author" content="Meg and Greg Group LLC">
+    
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="blog">
+    <meta property="og:url" content="https://megandgreggroup.com/blog.html">
+    <meta property="og:title" content="Strategic Insights & Archive | Meg and Greg Group">
+    <meta property="og:description" content="Industry analysis and federal contracting strategies from Meg and Greg Group.">
+    <meta property="og:image" content="MGGLogo.png">
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        mgg: {
+                            blue: '#668BC4',
+                            navy: '#1A365D',
+                            yellow: '#E6DB3A',
+                            light: '#F8FAFC',
+                            slate: '#64748B',
+                            gray: '#E2E8F0'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body { font-family: 'Inter', sans-serif; background-color: #F8FAFC; color: #1A365D; }
+        .hero-pattern {
+            background-color: #1A365D;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80' viewBox='0 0 80 80'%3E%3Cg stroke='%23668BC4' stroke-width='1.2' stroke-opacity='0.45' fill='none'%3E%3Cpath d='M40 0 L80 40 L40 80 L0 40 Z' /%3E%3Cpath d='M20 20 L60 60 M20 60 L60 20' /%3E%3Cpath d='M40 0 L40 80 M0 40 L80 40' /%3E%3Crect x='20' y='20' width='40' height='40' /%3E%3Cpath d='M0 0 L20 20 M80 0 L60 20 M0 80 L20 60 M80 80 L60 60' /%3E%3C/g%3E%3C/svg%3E");
+            background-size: 80px 80px;
+            background-position: center center;
+        }
+        /* Hide scrollbar for category pills on mobile */
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
+</head>
+<body class="antialiased flex flex-col min-h-screen">
+
+    <nav class="fixed w-full z-50 bg-white/95 backdrop-blur-md border-b border-mgg-gray transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-24">
+                <div class="flex items-center">
+                    <a href="index.html" class="flex items-center">
+                        <img src="MGGLogo.png" onerror="this.src='https://placehold.co/150x150/1A365D/FFFFFF?text=MGG'" alt="Meg and Greg Group Logo" class="h-16 w-auto mr-3">
+                        <span class="text-2xl font-extrabold text-mgg-navy tracking-tight hidden sm:block">
+                            MEG & GREG <span class="text-mgg-blue">GROUP</span>
+                        </span>
+                    </a>
+                </div>
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="index.html#about" class="text-mgg-navy hover:text-mgg-blue font-semibold transition-colors">About Us</a>
+                    <a href="index.html#capabilities" class="text-mgg-navy hover:text-mgg-blue font-semibold transition-colors">Capabilities</a>
+                    <a href="index.html#portfolio" class="text-mgg-navy hover:text-mgg-blue font-semibold transition-colors">Our Portfolio</a>
+                    <a href="blog.html" class="text-mgg-blue font-semibold transition-colors border-b-2 border-mgg-blue pb-1">Blog</a>
+                    <a href="index.html#contact" class="bg-mgg-navy text-white px-6 py-2.5 rounded-lg font-semibold hover:bg-mgg-blue transition-colors shadow-md border border-mgg-navy hover:border-mgg-blue">Contact Us</a>
+                </div>
+                <div class="flex items-center md:hidden">
+                    <button class="text-mgg-navy hover:text-mgg-blue p-2">
+                        <i class="fa-solid fa-bars text-2xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <header class="relative pt-32 pb-16 lg:pt-40 lg:pb-20 hero-pattern overflow-hidden">
+        <div class="absolute inset-0 bg-mgg-navy/90"></div>
+        <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,_var(--tw-gradient-stops))] from-mgg-blue/20 via-transparent to-transparent"></div>
+
+        <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto">
+                <span class="text-mgg-yellow font-bold tracking-wider uppercase text-sm mb-4 block">Our Journal & Archive</span>
+                <h1 class="text-4xl md:text-5xl lg:text-6xl font-extrabold text-white tracking-tight mb-6">
+                    Strategic Insights.
+                </h1>
+                <p class="text-xl text-mgg-light/80 font-light">
+                    Expert perspectives on federal contracting, logistics, and organizational growth designed to keep you ahead of the curve.
+                </p>
+            </div>
+        </div>
+    </header>
+
+    <main class="flex-grow bg-mgg-light py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <div class="flex flex-col lg:flex-row gap-8 mb-16">
+                
+                <!-- FEATURED POST (Left/Top) -->
+                <article class="lg:w-2/3 bg-white rounded-2xl shadow-lg border border-mgg-gray overflow-hidden group cursor-pointer hover:shadow-xl hover:border-mgg-blue transition-all flex flex-col relative">
+                    <div class="absolute top-4 left-4 z-10">
+                        <span class="bg-mgg-yellow text-mgg-navy text-xs font-bold px-3 py-1.5 rounded-md uppercase tracking-wider shadow-sm">
+                            <i class="fa-solid fa-star mr-1"></i> Featured Report
+                        </span>
+                    </div>
+                    
+                    <!-- Image/GIF Placeholder for Featured Post -->
+                    <!-- Replace the src with your actual image/gif URL -->
+                    <div class="h-64 sm:h-80 w-full relative overflow-hidden bg-mgg-navy">
+                         <img src="https://placehold.co/800x400/1A365D/FFFFFF?text=Featured+Image+or+GIF+Space" 
+                              alt="Featured Article Visual" 
+                              class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                         <!-- Fallback gradient overlay to ensure text readability if you use text over image -->
+                         <div class="absolute inset-0 bg-gradient-to-t from-mgg-navy/80 to-transparent"></div>
+                    </div>
+
+                    <div class="p-8 md:p-10 flex-grow flex flex-col justify-center bg-white relative z-10 -mt-10 rounded-t-3xl border-t border-mgg-gray/50">
+                        <div class="flex items-center text-sm text-mgg-slate mb-3 space-x-4">
+                            <span class="text-mgg-blue font-bold">Federal Contracting</span>
+                            <span>•</span>
+                            <time datetime="2026-08-01">August 1, 2026</time>
+                        </div>
+                        <h2 class="text-3xl sm:text-4xl font-extrabold text-mgg-navy mb-4 group-hover:text-mgg-blue transition-colors leading-tight">
+                            Demystifying SAM.gov: A Comprehensive Guide to Federal Contracting in 2026
+                        </h2>
+                        <p class="text-mgg-slate text-lg leading-relaxed mb-6">
+                            Navigating the System for Award Management can be overwhelming for new contractors. We break down the essential steps, from UEI registration to updating your Reps and Certs, ensuring you remain fully compliant and ready to bid on highly lucrative federal RFPs.
+                        </p>
+                        <div class="flex items-center mt-auto pt-4 border-t border-mgg-gray">
+                            <div class="w-10 h-10 rounded-full bg-mgg-gray flex items-center justify-center text-mgg-navy font-bold mr-3">MF</div>
+                            <div>
+                                <p class="text-sm font-bold text-mgg-navy">Megan French</p>
+                            </div>
+                            <span class="ml-auto text-mgg-blue font-semibold group-hover:translate-x-2 transition-transform duration-300">Read Article &rarr;</span>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- LATEST POST (Right/Bottom) -->
+                <article class="lg:w-1/3 bg-mgg-navy text-white rounded-2xl shadow-lg overflow-hidden group cursor-pointer hover:-translate-y-1 transition-transform flex flex-col relative border-t-4 border-mgg-yellow">
+                    <div class="absolute top-0 right-0 -mt-10 -mr-10 w-40 h-40 bg-mgg-blue/20 rounded-full blur-2xl"></div>
+                    
+                    <div class="p-8 flex flex-col h-full relative z-10">
+                        <div class="mb-4">
+                            <span class="bg-white/10 text-mgg-light text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider backdrop-blur-sm border border-white/20">
+                                Latest Post
+                            </span>
+                        </div>
+                        <div class="flex items-center text-xs text-mgg-light/60 mb-3 space-x-3">
+                            <span class="text-mgg-yellow font-medium">Logistics</span>
+                            <span>•</span>
+                            <time datetime="2026-07-28">July 28, 2026</time>
+                        </div>
+                        <h3 class="text-2xl font-bold text-white mb-4 group-hover:text-mgg-yellow transition-colors leading-snug">
+                            Agile Supply Chains: Preparing for Rapid Emergency Deployment
+                        </h3>
+                        <p class="text-mgg-light/70 text-sm mb-8 flex-grow">
+                            How government contractors can build highly responsive logistical frameworks to support FEMA and DoD operations during unexpected national emergencies. Learn the key components of maintaining a warm base of operations.
+                        </p>
+                        
+                        <div class="flex items-center mt-auto">
+                            <span class="text-white font-semibold text-sm group-hover:text-mgg-yellow transition-colors flex items-center">
+                                Read Full Report <i class="fa-solid fa-arrow-right ml-2 text-xs"></i>
+                            </span>
+                        </div>
+                    </div>
+                </article>
+            </div>
+
+            <div class="flex flex-col lg:flex-row gap-10">
+                
+                <!-- SIDEBAR: Filters & Archives -->
+                <aside class="lg:w-1/4 flex-shrink-0">
+                    <div class="sticky top-28 space-y-8">
+                        
+                        <!-- Search Box -->
+                        <div class="bg-white p-6 rounded-xl shadow-sm border border-mgg-gray">
+                            <h3 class="text-lg font-bold text-mgg-navy mb-4">Search</h3>
+                            <div class="relative">
+                                <input type="text" placeholder="Search insights..." class="w-full pl-10 pr-4 py-2 rounded-lg border border-mgg-gray focus:outline-none focus:border-mgg-blue focus:ring-1 focus:ring-mgg-blue text-sm bg-gray-50">
+                                <i class="fa-solid fa-search absolute left-3 top-1/2 transform -translate-y-1/2 text-mgg-slate text-sm"></i>
+                            </div>
+                        </div>
+
+                        <!-- Topics Bank -->
+                        <div class="bg-white p-6 rounded-xl shadow-sm border border-mgg-gray">
+                            <h3 class="text-lg font-bold text-mgg-navy mb-4 border-b border-gray-100 pb-2">Filter by Topic</h3>
+                            <ul class="space-y-2">
+                                <li>
+                                    <a href="#" class="flex justify-between items-center text-sm text-mgg-navy font-semibold hover:text-mgg-blue group">
+                                        <span>All Topics</span>
+                                        <span class="bg-mgg-gray/50 text-mgg-slate text-xs py-0.5 px-2 rounded-full group-hover:bg-mgg-blue group-hover:text-white transition-colors">24</span>
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="#" class="flex justify-between items-center text-sm text-mgg-slate hover:text-mgg-blue group">
+                                        <span>Federal Contracting</span>
+                                        <span class="bg-gray-100 text-gray-500 text-xs py-0.5 px-2 rounded-full group-hover:bg-mgg-blue group-hover:text-white transition-colors">8</span>
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="#" class="flex justify-between items-center text-sm text-mgg-slate hover:text-mgg-blue group">
+                                        <span>Logistics & Supply</span>
+                                        <span class="bg-gray-100 text-gray-500 text-xs py-0.5 px-2 rounded-full group-hover:bg-mgg-blue group-hover:text-white transition-colors">6</span>
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="#" class="flex justify-between items-center text-sm text-mgg-slate hover:text-mgg-blue group">
+                                        <span>Teaming Agreements</span>
+                                        <span class="bg-gray-100 text-gray-500 text-xs py-0.5 px-2 rounded-full group-hover:bg-mgg-blue group-hover:text-white transition-colors">4</span>
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="#" class="flex justify-between items-center text-sm text-mgg-slate hover:text-mgg-blue group">
+                                        <span>Compliance & DCAA</span>
+                                        <span class="bg-gray-100 text-gray-500 text-xs py-0.5 px-2 rounded-full group-hover:bg-mgg-blue group-hover:text-white transition-colors">3</span>
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="#" class="flex justify-between items-center text-sm text-mgg-slate hover:text-mgg-blue group">
+                                        <span>Company News</span>
+                                        <span class="bg-gray-100 text-gray-500 text-xs py-0.5 px-2 rounded-full group-hover:bg-mgg-blue group-hover:text-white transition-colors">3</span>
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="#" class="flex justify-between items-center text-sm text-mgg-slate hover:text-mgg-blue group">
+                                        <span>Sam.gov</span>
+                                        <span class="bg-gray-100 text-gray-500 text-xs py-0.5 px-2 rounded-full group-hover:bg-mgg-blue group-hover:text-white transition-colors">5</span>
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="#" class="flex justify-between items-center text-sm text-mgg-slate hover:text-mgg-blue group">
+                                        <span>NAICS Codes and Product and Service Codes</span>
+                                        <span class="bg-gray-100 text-gray-500 text-xs py-0.5 px-2 rounded-full group-hover:bg-mgg-blue group-hover:text-white transition-colors">7</span>
+                                    </a>
+                                </li>
+                            </ul>
+                        </div>
+
+                        <!-- Archive (Month/Year) -->
+                        <div class="bg-white p-6 rounded-xl shadow-sm border border-mgg-gray">
+                            <h3 class="text-lg font-bold text-mgg-navy mb-4 border-b border-gray-100 pb-2">Archive</h3>
+                            
+                            <!-- 2026 Archive -->
+                            <div class="mb-4">
+                                <h4 class="font-bold text-mgg-navy text-sm mb-2 flex items-center cursor-pointer">
+                                    <i class="fa-solid fa-chevron-down text-xs mr-2 text-mgg-slate"></i> 2026
+                                </h4>
+                                <ul class="pl-4 space-y-2 border-l-2 border-mgg-gray/30 ml-1">
+                                    <li><a href="#" class="text-sm text-mgg-slate hover:text-mgg-blue">August (2)</a></li>
+                                    <li><a href="#" class="text-sm text-mgg-slate hover:text-mgg-blue">July (3)</a></li>
+                                    <li><a href="#" class="text-sm text-mgg-slate hover:text-mgg-blue">June (4)</a></li>
+                                    <li><a href="#" class="text-sm text-mgg-slate hover:text-mgg-blue">May (1)</a></li>
+                                </ul>
+                            </div>
+                            
+                            <!-- 2025 Archive (Collapsed example) -->
+                            <div>
+                                <h4 class="font-bold text-mgg-slate hover:text-mgg-navy text-sm flex items-center cursor-pointer">
+                                    <i class="fa-solid fa-chevron-right text-xs mr-2 text-mgg-gray"></i> 2025
+                                </h4>
+                            </div>
+                        </div>
+
+                    </div>
+                </aside>
+
+                <!-- MAIN ARTICLE GRID -->
+                <div class="lg:w-3/4">
+                    
+                    <!-- Mobile filter pills (Visible only on small screens to save vertical space) -->
+                    <div class="flex overflow-x-auto gap-2 mb-6 pb-2 lg:hidden no-scrollbar">
+                        <button class="whitespace-nowrap px-4 py-1.5 bg-mgg-navy text-white text-sm font-semibold rounded-full">All</button>
+                        <button class="whitespace-nowrap px-4 py-1.5 bg-white border border-mgg-gray text-mgg-slate text-sm font-medium rounded-full">Federal Contracting</button>
+                        <button class="whitespace-nowrap px-4 py-1.5 bg-white border border-mgg-gray text-mgg-slate text-sm font-medium rounded-full">Logistics</button>
+                        <button class="whitespace-nowrap px-4 py-1.5 bg-white border border-mgg-gray text-mgg-slate text-sm font-medium rounded-full">Archive <i class="fa-solid fa-caret-down ml-1"></i></button>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        
+                        <!-- Archive Post 1 -->
+                        <article class="bg-white rounded-xl shadow-sm border border-mgg-gray overflow-hidden hover:shadow-md hover:border-mgg-blue transition-all group flex flex-col">
+                            <div class="h-40 relative overflow-hidden bg-gradient-to-bl from-[#668BC4] to-[#F1F5F9]">
+                                <span class="absolute top-4 left-4 bg-white/90 backdrop-blur-sm text-mgg-navy text-xs font-bold px-3 py-1 rounded-md shadow-sm">Teaming Agreements</span>
+                            </div>
+                            <div class="p-6 flex-grow flex flex-col">
+                                <time datetime="2026-07-15" class="text-xs text-mgg-slate mb-2 font-medium"><i class="fa-regular fa-calendar mr-1"></i> July 15, 2026</time>
+                                <h3 class="text-xl font-bold text-mgg-navy mb-3 group-hover:text-mgg-blue transition-colors leading-snug">
+                                    Teaming Agreements: How to Structure Partnerships for Success
+                                </h3>
+                                <p class="text-mgg-slate text-sm mb-6 flex-grow line-clamp-3">
+                                    Winning complex RFPs often requires collaboration. Learn how to draft compliant, equitable teaming agreements that leverage mutual strengths and satisfy contracting officers.
+                                </p>
+                                <a href="#" class="text-mgg-navy font-semibold text-sm group-hover:text-mgg-blue transition-colors flex items-center">
+                                    Read Article <i class="fa-solid fa-arrow-right ml-2 text-xs opacity-0 -translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 transition-all"></i>
+                                </a>
+                            </div>
+                        </article>
+
+                        <!-- Archive Post 2 -->
+                        <article class="bg-white rounded-xl shadow-sm border border-mgg-gray overflow-hidden hover:shadow-md hover:border-mgg-blue transition-all group flex flex-col">
+                            <div class="h-40 relative overflow-hidden bg-gradient-to-t from-[#1A365D] to-[#E6DB3A]">
+                                <span class="absolute top-4 left-4 bg-white/90 backdrop-blur-sm text-mgg-navy text-xs font-bold px-3 py-1 rounded-md shadow-sm">NAICS Codes</span>
+                            </div>
+                            <div class="p-6 flex-grow flex flex-col">
+                                <time datetime="2026-07-02" class="text-xs text-mgg-slate mb-2 font-medium"><i class="fa-regular fa-calendar mr-1"></i> July 2, 2026</time>
+                                <h3 class="text-xl font-bold text-mgg-navy mb-3 group-hover:text-mgg-blue transition-colors leading-snug">
+                                    Choosing NAICS Codes for Your Small Business
+                                </h3>
+                                <p class="text-mgg-slate text-sm mb-6 flex-grow line-clamp-3">
+                                    Identifying the correct North American Industry Classification System (NAICS) codes is the crucial first step to ensuring your business receives the right government solicitation matches and small business set-aside opportunities.
+                                </p>
+                                <a href="#" class="text-mgg-navy font-semibold text-sm group-hover:text-mgg-blue transition-colors flex items-center">
+                                    Read Article <i class="fa-solid fa-arrow-right ml-2 text-xs opacity-0 -translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 transition-all"></i>
+                                </a>
+                            </div>
+                        </article>
+
+                        <!-- Archive Post 3 -->
+                        <article class="bg-white rounded-xl shadow-sm border border-mgg-gray overflow-hidden hover:shadow-md hover:border-mgg-blue transition-all group flex flex-col">
+                            <!-- Using a placeholder image to show variety -->
+                            <div class="h-40 relative overflow-hidden bg-gray-200">
+                                <img src="https://placehold.co/600x300/E2E8F0/64748B?text=GovCon+Search" alt="Solicitation Search" class="w-full h-full object-cover grayscale opacity-80 group-hover:grayscale-0 transition-all">
+                                <span class="absolute top-4 left-4 bg-white/90 backdrop-blur-sm text-mgg-navy text-xs font-bold px-3 py-1 rounded-md shadow-sm">Sam.gov</span>
+                            </div>
+                            <div class="p-6 flex-grow flex flex-col">
+                                <time datetime="2026-06-20" class="text-xs text-mgg-slate mb-2 font-medium"><i class="fa-regular fa-calendar mr-1"></i> June 20, 2026</time>
+                                <h3 class="text-xl font-bold text-mgg-navy mb-3 group-hover:text-mgg-blue transition-colors leading-snug">
+                                    How to Source Solicitations for your NAICS Code
+                                </h3>
+                                <p class="text-mgg-slate text-sm mb-6 flex-grow line-clamp-3">
+                                    Mastering Sam.gov search parameters can separate the winners from the rest. Discover our top strategies for setting up automated searches and filtering by your specific NAICS and PSC codes to find actionable opportunities.
+                                </p>
+                                <a href="#" class="text-mgg-navy font-semibold text-sm group-hover:text-mgg-blue transition-colors flex items-center">
+                                    Read Article <i class="fa-solid fa-arrow-right ml-2 text-xs opacity-0 -translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 transition-all"></i>
+                                </a>
+                            </div>
+                        </article>
+
+                        <!-- Archive Post 4 -->
+                        <article class="bg-white rounded-xl shadow-sm border border-mgg-gray overflow-hidden hover:shadow-md hover:border-mgg-blue transition-all group flex flex-col">
+                            <div class="h-40 relative overflow-hidden bg-[#1A365D] flex items-center justify-center">
+                                <i class="fa-solid fa-star text-5xl text-[#E6DB3A] opacity-30 group-hover:scale-110 transition-transform"></i>
+                                <span class="absolute top-4 left-4 bg-white/90 backdrop-blur-sm text-mgg-navy text-xs font-bold px-3 py-1 rounded-md shadow-sm">Strategy</span>
+                            </div>
+                            <div class="p-6 flex-grow flex flex-col">
+                                <time datetime="2026-06-05" class="text-xs text-mgg-slate mb-2 font-medium"><i class="fa-regular fa-calendar mr-1"></i> June 5, 2026</time>
+                                <h3 class="text-xl font-bold text-mgg-navy mb-3 group-hover:text-mgg-blue transition-colors leading-snug">
+                                    The Rise of Veteran Preferential Hiring in Defense Tech
+                                </h3>
+                                <p class="text-mgg-slate text-sm mb-6 flex-grow line-clamp-3">
+                                    Integrating veterans into commercial workflows is not just good PR; it provides unparalleled leadership, technical discipline, and mission-first mentalities to your workforce.
+                                </p>
+                                <a href="#" class="text-mgg-navy font-semibold text-sm group-hover:text-mgg-blue transition-colors flex items-center">
+                                    Read Article <i class="fa-solid fa-arrow-right ml-2 text-xs opacity-0 -translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 transition-all"></i>
+                                </a>
+                            </div>
+                        </article>
+                        
+                        <!-- Archive Post 5 -->
+                         <article class="bg-white rounded-xl shadow-sm border border-mgg-gray overflow-hidden hover:shadow-md hover:border-mgg-blue transition-all group flex flex-col">
+                            <div class="h-40 relative overflow-hidden bg-gradient-to-br from-[#64748B] to-[#F8FAFC]">
+                                <span class="absolute top-4 left-4 bg-white/90 backdrop-blur-sm text-mgg-navy text-xs font-bold px-3 py-1 rounded-md shadow-sm">Company News</span>
+                            </div>
+                            <div class="p-6 flex-grow flex flex-col">
+                                <time datetime="2026-05-22" class="text-xs text-mgg-slate mb-2 font-medium"><i class="fa-regular fa-calendar mr-1"></i> May 22, 2026</time>
+                                <h3 class="text-xl font-bold text-mgg-navy mb-3 group-hover:text-mgg-blue transition-colors leading-snug">
+                                    The Story of Meg and Greg Group LLC
+                                </h3>
+                                <p class="text-mgg-slate text-sm mb-6 flex-grow line-clamp-3">
+                                    From our early roots managing isolated logistics contracts to becoming a full-fledged B2G consulting and portfolio management hub. Here is a look back at how Meg and Greg Group was built designed for growth.
+                                </p>
+                                <a href="#" class="text-mgg-navy font-semibold text-sm group-hover:text-mgg-blue transition-colors flex items-center">
+                                    Read Article <i class="fa-solid fa-arrow-right ml-2 text-xs opacity-0 -translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 transition-all"></i>
+                                </a>
+                            </div>
+                        </article>
+
+                    </div>
+                    
+                    <div class="mt-12 flex justify-center border-t border-mgg-gray/50 pt-8">
+                        <nav class="inline-flex rounded-md shadow-sm" aria-label="Pagination">
+                            <a href="#" class="relative inline-flex items-center px-4 py-2 rounded-l-md border border-mgg-gray bg-gray-50 text-sm font-medium text-gray-400 cursor-not-allowed">
+                                Previous
+                            </a>
+                            <a href="#" class="relative inline-flex items-center px-4 py-2 border-y border-mgg-gray bg-mgg-navy text-sm font-medium text-white">
+                                1
+                            </a>
+                            <a href="#" class="relative inline-flex items-center px-4 py-2 border border-mgg-gray bg-white text-sm font-medium text-mgg-slate hover:bg-gray-50">
+                                2
+                            </a>
+                            <a href="#" class="relative inline-flex items-center px-4 py-2 border-y border-mgg-gray bg-white text-sm font-medium text-mgg-slate hover:bg-gray-50 hidden sm:inline-flex">
+                                3
+                            </a>
+                            <a href="#" class="relative inline-flex items-center px-4 py-2 rounded-r-md border border-mgg-gray bg-white text-sm font-medium text-mgg-slate hover:bg-gray-50">
+                                Next
+                            </a>
+                        </nav>
+                    </div>
+                    
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <section class="bg-mgg-navy py-16 relative overflow-hidden border-t-4 border-mgg-yellow">
+        <div class="absolute top-0 right-0 -mt-10 -mr-10 w-64 h-64 bg-mgg-blue/10 rounded-full blur-3xl"></div>
+        <div class="absolute bottom-0 left-0 -mb-10 -ml-10 w-48 h-48 bg-mgg-yellow/10 rounded-full blur-3xl"></div>
+        
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
+            <h3 class="text-3xl font-bold text-white mb-4">Subscribe to Our Insights</h3>
+            <p class="text-mgg-light/80 mb-8 max-w-2xl mx-auto">
+                Get the latest federal contracting updates, logistical strategies, and company news delivered directly to your inbox every month. No spam, just value.
+            </p>
+            <form class="flex flex-col sm:flex-row gap-3 max-w-lg mx-auto">
+                <input type="email" placeholder="Enter your email address" required class="flex-grow px-4 py-3 rounded-md border-none focus:ring-2 focus:ring-mgg-yellow outline-none text-mgg-navy shadow-sm">
+                <button type="submit" class="bg-mgg-yellow text-mgg-navy font-bold px-6 py-3 rounded-md hover:bg-white transition-colors shadow-lg">
+                    Subscribe
+                </button>
+            </form>
+        </div>
+    </section>
+
+    <footer class="bg-[#0B1320] text-gray-300 py-16 border-t-[6px] border-mgg-blue mt-auto">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-12">
+                
+                <div class="col-span-1 md:col-span-2 lg:col-span-2">
+                    <a href="index.html" class="flex items-center mb-6">
+                        <img src="MGGLogodark.png" onerror="this.src='https://placehold.co/100x100/111827/FFFFFF?text=MGG'" alt="Meg and Greg Group Logo" class="h-16 w-auto mr-4">
+                    </a>
+                    <p class="text-gray-400 text-sm max-w-md leading-relaxed">
+                        Meg and Greg Group provides comprehensive strategic consulting, project management, and logistical solutions designed to empower your business.
+                    </p>
+                </div>
+
+                <div>
+                    <h4 class="text-lg font-bold text-white mb-6">Quick Links</h4>
+                    <ul class="space-y-3 text-sm">
+                        <li><a href="index.html#capabilities" class="hover:text-mgg-yellow transition-colors">Our Services</a></li>
+                        <li><a href="index.html#about" class="hover:text-mgg-yellow transition-colors">About Us</a></li>
+                        <li><a href="blog.html" class="hover:text-mgg-yellow transition-colors text-mgg-yellow">Blog & Insights</a></li>
+                        <li><a href="index.html#contact" class="hover:text-mgg-yellow transition-colors">Contact</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="text-lg font-bold text-white mb-6">Connect</h4>
+                    <div class="flex space-x-5">
+                        <a href="https://linkedin.com/company/meg-greg-group" target="_blank" rel="noopener noreferrer" class="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center hover:bg-mgg-blue hover:text-white transition-all"><i class="fa-brands fa-linkedin-in"></i></a>
+                        <a href="mailto:inquiries@megandgreg.us" class="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center hover:bg-mgg-blue hover:text-white transition-all"><i class="fa-solid fa-envelope"></i></a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="pt-8 border-t border-gray-800 text-center md:text-left text-sm text-gray-500 flex flex-col md:flex-row justify-between items-center">
+                <p>&copy; 2026 Meg and Greg Group LLC. All rights reserved.</p>
+                <p class="mt-4 md:mt-0">Designed for Growth.</p>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>
