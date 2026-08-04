@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <!-- SEO Optimization: Advanced Meta -->
+    <title>Article Title Goes Here | Insights | Meg and Greg Group</title>
+    <meta name="description" content="A brief, keyword-rich summary of the article's content that encourages users to click from search engine results pages. (Aim for 150-160 chars)">
+    <!-- UPDATE: Niche-specific keywords. Use LSI (Latent Semantic Indexing) keywords. -->
+    <meta name="keywords" content="Federal Contracting, GovCon, B2G, SAM.gov, RFP, Logistics Brokerage, Defense Contracting, Keyword 1, Keyword 2">
+    <meta name="author" content="Meg and Greg Group LLC">
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    
+    <!-- UPDATE: Canonical URL is critical for SEO to prevent duplicate content issues -->
+    <link rel="canonical" href="https://megandgreggroup.com/article-slug.html">
+    
+    <!-- Open Graph / Facebook / LinkedIn -->
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://megandgreggroup.com/article-slug.html">
+    <meta property="og:title" content="Article Title Goes Here">
+    <meta property="og:description" content="A brief, keyword-rich summary of the article's content.">
+    <!-- IMAGE: The URL to the featured image you want to show when the link is shared on social media -->
+    <meta property="og:image" content="https://placehold.co/1200x630/1A365D/FFFFFF?text=Article+Featured+Image">
+    <meta property="article:published_time" content="2026-08-01T08:00:00+00:00">
+    <!-- Add the author's name or a link to their profile if you have one -->
+    <meta property="article:author" content="Megan French">
+
+    <!-- Schema.org Structured Data for Google (Advanced GovCon SEO Setup) -->
+    <script type="application/ld+json">
+    [
+      {
+        "@context": "https://schema.org",
+        "@type": "BlogPosting",
+        "mainEntityOfPage": {
+          "@type": "WebPage",
+          "@id": "https://megandgreggroup.com/article-slug.html"
+        },
+        "headline": "Article Title Goes Here",
+        "description": "A brief summary of the article's content.",
+        "image": "https://placehold.co/1200x630/1A365D/FFFFFF?text=Article+Featured+Image",  
+        "author": {
+          "@type": "Person",
+          "name": "Megan French",
+          "url": "https://megandgreggroup.com/about.html" 
+        },  
+        "publisher": {
+          "@type": "Organization",
+          "name": "Meg and Greg Group LLC",
+          "url": "https://megandgreggroup.com",
+          "logo": {
+            "@type": "ImageObject",
+            "url": "https://megandgreggroup.com/MGGLogo.png"
+          }
+        },
+        "datePublished": "2026-08-01T08:00:00+00:00",
+        "dateModified": "2026-08-01T08:00:00+00:00"
+      },
+      {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        "itemListElement": [{
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://megandgreggroup.com/"
+        },{
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Insights",
+          "item": "https://megandgreggroup.com/blog.html"
+        },{
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Article Title Goes Here"
+        }]
+      },
+      {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "UPDATE: Add a common GovCon question related to this article here (e.g., What is a UEI?)",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "UPDATE: Add the direct, concise answer here. This helps win Google Featured Snippets."
+            }
+          }
+        ]
+      }
+    ]
+    </script>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Merriweather:ital,wght@0,300;0,400;0,700;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        mgg: {
+                            blue: '#668BC4',
+                            navy: '#1A365D',
+                            yellow: '#E6DB3A',
+                            light: '#F8FAFC',
+                            slate: '#64748B',
+                            gray: '#E2E8F0',
+                            text: '#334155'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        // Merriweather added specifically for the body text of long-form articles to improve readability
+                        serif: ['Merriweather', 'serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body { font-family: 'Inter', sans-serif; background-color: #F8FAFC; color: #1A365D; }
+        
+        /* 
+         * Typography styles specifically for the article body content.
+         * Using generic classes here so you can just use standard HTML tags (<h2>, <p>, <ul>)
+         * when pasting content from a word processor, without needing Tailwind classes on every element.
+         */
+        .article-content h2 { font-family: 'Inter', sans-serif; font-size: 1.875rem; font-weight: 800; color: #1A365D; margin-top: 2.5rem; margin-bottom: 1rem; line-height: 1.3; scroll-margin-top: 100px; }
+        .article-content h3 { font-family: 'Inter', sans-serif; font-size: 1.5rem; font-weight: 700; color: #1A365D; margin-top: 2rem; margin-bottom: 0.75rem; line-height: 1.4; scroll-margin-top: 100px; }
+        .article-content p { font-family: 'Merriweather', serif; font-size: 1.125rem; line-height: 1.8; color: #334155; margin-bottom: 1.5rem; }
+        .article-content ul, .article-content ol { font-family: 'Merriweather', serif; font-size: 1.125rem; line-height: 1.8; color: #334155; margin-bottom: 1.5rem; padding-left: 1.5rem; }
+        .article-content ul { list-style-type: disc; }
+        .article-content ol { list-style-type: decimal; }
+        .article-content li { margin-bottom: 0.5rem; }
+        .article-content a { color: #668BC4; text-decoration: underline; text-decoration-color: #E2E8F0; text-underline-offset: 4px; transition: all 0.2s; }
+        .article-content a:hover { color: #1A365D; text-decoration-color: #668BC4; }
+        .article-content blockquote { font-family: 'Inter', sans-serif; font-size: 1.25rem; font-style: italic; font-weight: 500; color: #1A365D; border-left: 4px solid #E6DB3A; padding-left: 1.5rem; margin: 2rem 0; background-color: #F8FAFC; padding: 1.5rem; border-radius: 0 0.5rem 0.5rem 0; }
+        .article-content img { width: 100%; height: auto; border-radius: 0.5rem; margin: 2rem 0; box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1); }
+        .article-content figcaption { text-align: center; font-size: 0.875rem; color: #64748B; margin-top: -1.5rem; margin-bottom: 2rem; font-style: italic; }
+        
+        /* Table of Contents Styling */
+        .toc-box { background-color: #F8FAFC; border: 1px solid #E2E8F0; border-radius: 0.75rem; padding: 1.5rem; margin-bottom: 2.5rem; }
+        .toc-box h4 { font-family: 'Inter', sans-serif; font-weight: 700; color: #1A365D; margin-bottom: 1rem; font-size: 1.125rem; }
+        .toc-box ul { list-style-type: none; padding-left: 0; margin-bottom: 0; }
+        .toc-box li { margin-bottom: 0.5rem; }
+        .toc-box a { font-family: 'Inter', sans-serif; color: #668BC4; text-decoration: none; font-size: 0.95rem; font-weight: 500; transition: color 0.2s; }
+        .toc-box a:hover { color: #1A365D; text-decoration: underline; }
+    </style>
+</head>
+<body class="antialiased flex flex-col min-h-screen">
+
+    <!-- Navigation (Same as Main Site) -->
+    <nav class="fixed w-full z-50 bg-white/95 backdrop-blur-md border-b border-mgg-gray transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-24">
+                <div class="flex items-center">
+                    <a href="index.html" class="flex items-center">
+                        <img src="MGGLogo.png" onerror="this.src='https://placehold.co/150x150/1A365D/FFFFFF?text=MGG'" alt="Meg and Greg Group Logo" class="h-16 w-auto mr-3">
+                        <span class="text-2xl font-extrabold text-mgg-navy tracking-tight hidden sm:block">
+                            MEG & GREG <span class="text-mgg-blue">GROUP</span>
+                        </span>
+                    </a>
+                </div>
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="index.html#about" class="text-mgg-navy hover:text-mgg-blue font-semibold transition-colors">About Us</a>
+                    <a href="index.html#capabilities" class="text-mgg-navy hover:text-mgg-blue font-semibold transition-colors">Capabilities</a>
+                    <a href="index.html#portfolio" class="text-mgg-navy hover:text-mgg-blue font-semibold transition-colors">Our Portfolio</a>
+                    <!-- Highlight Blog since we are in the blog section -->
+                    <a href="blog.html" class="text-mgg-blue font-semibold transition-colors border-b-2 border-mgg-blue pb-1">Blog</a>
+                    <a href="index.html#contact" class="bg-mgg-navy text-white px-6 py-2.5 rounded-lg font-semibold hover:bg-mgg-blue transition-colors shadow-md border border-mgg-navy hover:border-mgg-blue">Contact Us</a>
+                </div>
+                <div class="flex items-center md:hidden">
+                    <button class="text-mgg-navy hover:text-mgg-blue p-2">
+                        <i class="fa-solid fa-bars text-2xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Article Content Container -->
+    <main class="flex-grow pt-32 pb-20 bg-white">
+        
+        <!-- Breadcrumbs & Category (Top of page) -->
+        <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 mb-8">
+            <nav class="flex items-center text-sm font-medium text-mgg-slate mb-6">
+                <a href="index.html" class="hover:text-mgg-blue transition-colors">Home</a>
+                <span class="mx-2"><i class="fa-solid fa-angle-right text-xs"></i></span>
+                <a href="blog.html" class="hover:text-mgg-blue transition-colors">Insights</a>
+                <span class="mx-2"><i class="fa-solid fa-angle-right text-xs"></i></span>
+                <!-- UPDATE: The category of this specific article -->
+                <span class="text-mgg-navy">Federal Contracting</span>
+            </nav>
+            
+            <!-- Category Tag for the Article -->
+            <a href="blog.html" class="inline-block bg-mgg-blue/10 text-mgg-blue font-bold px-3 py-1.5 rounded-md text-xs uppercase tracking-wider hover:bg-mgg-blue hover:text-white transition-colors">
+                Federal Contracting
+            </a>
+        </div>
+
+        <article class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+            <!-- Article Header (Title, Author, Date) -->
+            <header class="mb-10">
+                <!-- UPDATE: Main Article Title (H1) -->
+                <h1 class="text-4xl md:text-5xl font-extrabold text-mgg-navy tracking-tight mb-8 leading-tight font-sans">
+                    Demystifying SAM.gov: A Comprehensive Guide to Federal Contracting in 2026
+                </h1>
+                
+                <div class="flex items-center justify-between border-y border-mgg-gray py-4">
+                    <div class="flex items-center">
+                        <!-- Author Avatar -->
+                        <div class="w-12 h-12 rounded-full bg-[#1A365D] flex items-center justify-center text-white font-bold mr-4 border-2 border-white shadow-sm">
+                            <!-- UPDATE: Author Initials -->
+                            MF
+                        </div>
+                        <div>
+                            <!-- UPDATE: Author Name -->
+                            <p class="text-base font-bold text-mgg-navy font-sans">Megan French</p>
+                            <!-- UPDATE: Publish Date -->
+                            <time datetime="2026-08-01" class="text-sm font-medium text-mgg-slate block font-sans">August 1, 2026 &middot; 5 min read</time>
+                        </div>
+                    </div>
+                    
+                    <!-- Social Share Buttons -->
+                    <div class="flex space-x-3 hidden sm:flex">
+                        <a href="#" class="w-8 h-8 rounded-full bg-mgg-light border border-mgg-gray flex items-center justify-center text-mgg-slate hover:text-mgg-blue hover:border-mgg-blue transition-all" aria-label="Share on LinkedIn"><i class="fa-brands fa-linkedin-in text-sm"></i></a>
+                        <a href="#" class="w-8 h-8 rounded-full bg-mgg-light border border-mgg-gray flex items-center justify-center text-mgg-slate hover:text-mgg-blue hover:border-mgg-blue transition-all" aria-label="Copy Link"><i class="fa-solid fa-link text-sm"></i></a>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Featured Image (Optional, but highly recommended for main articles) -->
+            <!-- UPDATE: Replace placeholder with actual image URL. If no image, you can delete this figure element. -->
+            <figure class="mb-12 rounded-xl overflow-hidden">
+                <img src="https://placehold.co/1200x630/E2E8F0/64748B?text=Article+Hero+Image" alt="Descriptive alt text for accessibility and SEO" class="w-full h-auto object-cover aspect-video">
+                <!-- Optional caption -->
+                <figcaption class="text-center text-sm text-mgg-slate mt-3 font-sans italic">Navigating the complexities of federal contracting requires strategy and precision.</figcaption>
+            </figure>
+
+            <!-- Table of Contents (Highly recommended for SEO) -->
+            <div class="toc-box">
+                <h4>Table of Contents</h4>
+                <ul>
+                    <li><a href="#section-1">1. The Importance of the Unique Entity ID (UEI)</a></li>
+                    <li><a href="#section-2">2. Strategic Selection of NAICS Codes</a></li>
+                    <li><a href="#section-3">3. Representations and Certifications</a></li>
+                    <li><a href="#faq">Frequently Asked Questions</a></li>
+                </ul>
+            </div>
+
+            <!-- 
+                =========================================
+                START OF ACTUAL ARTICLE TEXT
+                =========================================
+                Paste your content inside this div. The CSS in the <style> block will format it.
+            -->
+            <div class="article-content">
+                
+                <p>Navigating the System for Award Management (SAM.gov) can feel like learning a foreign language for new contractors. As the central registry for entities doing business with the federal government, maintaining an active, accurate, and compliant profile is the foundational requirement for securing lucrative contracts.</p>
+
+                <p>In this guide, we break down the essential steps to ensure your organization is not only compliant but positioned competitively.</p>
+
+                <!-- UPDATE: Ensure IDs match the ToC links -->
+                <h2 id="section-1">1. The Importance of the Unique Entity ID (UEI)</h2>
+                <p>Since the transition away from the DUNS number, the Unique Entity ID (UEI) is your primary identifier. It is critical to ensure that the legal business name and physical address associated with your UEI perfectly match the documentation you provide to the Defense Logistics Agency (DLA) Commercial and Government Entity (CAGE) branch.</p>
+
+                <blockquote>
+                    "A single typo in your address can delay your CAGE code assignment by weeks, pushing your proposal timeline past critical RFP deadlines."
+                </blockquote>
+
+                <h3>Common Pitfalls to Avoid</h3>
+                <ul>
+                    <li>Registering with a P.O. Box instead of a physical location.</li>
+                    <li>Discrepancies between your state incorporation documents and your SAM registration.</li>
+                    <li>Failing to update your registration annually, leading to an 'Inactive' status.</li>
+                </ul>
+
+                <h2 id="section-2">2. Strategic Selection of NAICS Codes</h2>
+                <p>Your North American Industry Classification System (NAICS) codes tell contracting officers exactly what goods or services your company provides. While it might be tempting to select dozens of codes, a focused, strategic approach often yields better results.</p>
+                
+                <p>When curating your profile, consider the following:</p>
+                <ol>
+                    <li><strong>Identify your core competency:</strong> What do you do better than anyone else? Establish a primary NAICS code that reflects this.</li>
+                    <li><strong>Analyze past solicitations:</strong> Look at historical RFPs in your sector to see which codes agencies frequently use for your services.</li>
+                    <li><strong>Size standard implications:</strong> Your primary NAICS code determines your business size standard, which is crucial for qualifying for small business set-asides.</li>
+                </ol>
+
+                <p>For more information on selecting the right classification for your business, read our in-depth article on <a href="#">Choosing NAICS Codes for Your Small Business</a>.</p>
+
+                <h2 id="section-3">3. Representations and Certifications</h2>
+                <p>The 'Reps and Certs' section of SAM.gov is where you legally attest to your company's size, socio-economic status, and compliance with various federal laws (like the Buy American Act or equal opportunity employment). This section must be reviewed meticulously. Any misrepresentation here, even accidental, can lead to contract termination or penalties.</p>
+
+                <!-- SEO GOLDMINE: FAQ Section -->
+                <h2 id="faq">Frequently Asked Questions (FAQ)</h2>
+                <p><strong>What is the difference between a UEI and a CAGE Code?</strong><br>
+                Your UEI (Unique Entity ID) is generated by SAM.gov and serves as your primary identifier for doing business with the federal government. The CAGE Code is assigned by the Defense Logistics Agency (DLA) and is required specifically for Department of Defense (DoD) contracts and facility security clearances.</p>
+
+                <h2>Conclusion</h2>
+                <p>A proactive approach to SAM.gov management is a hallmark of a mature government contractor. By treating your profile as a living document and conducting quarterly reviews, you ensure your organization is always ready to seize new opportunities the moment a relevant solicitation drops.</p>
+                
+            </div>
+            <!-- =========================================
+                 END OF ARTICLE TEXT
+                 ========================================= -->
+
+            <!-- Article Footer (Tags and Author Bio) -->
+            <footer class="mt-12 pt-8 border-t border-mgg-gray">
+                <!-- Tags -->
+                <div class="flex items-center mb-10">
+                    <span class="text-sm font-bold text-mgg-navy mr-4 font-sans">Tagged:</span>
+                    <div class="flex flex-wrap gap-2">
+                        <a href="#" class="bg-gray-100 text-mgg-slate px-3 py-1 rounded-full text-xs font-semibold hover:bg-mgg-blue hover:text-white transition-colors font-sans">SAM.gov</a>
+                        <a href="#" class="bg-gray-100 text-mgg-slate px-3 py-1 rounded-full text-xs font-semibold hover:bg-mgg-blue hover:text-white transition-colors font-sans">Compliance</a>
+                        <a href="#" class="bg-gray-100 text-mgg-slate px-3 py-1 rounded-full text-xs font-semibold hover:bg-mgg-blue hover:text-white transition-colors font-sans">B2G Strategy</a>
+                    </div>
+                </div>
+
+                <!-- Author Bio Box -->
+                <div class="bg-mgg-light p-6 rounded-xl flex flex-col sm:flex-row items-start sm:items-center border border-mgg-gray font-sans">
+                    <!-- UPDATE: Author Photo (Optional) -->
+                    <div class="w-16 h-16 rounded-full bg-mgg-navy flex-shrink-0 flex items-center justify-center text-white font-bold text-xl mb-4 sm:mb-0 sm:mr-6">
+                        MF
+                    </div>
+                    <div>
+                        <h4 class="text-lg font-bold text-mgg-navy mb-1">Written by Megan French</h4>
+                        <p class="text-sm text-mgg-slate leading-relaxed mb-3">Principal Consultant and Federal Contracting Specialist at Meg and Greg Group LLC. Focused on streamlining B2G operations and logistics.</p>
+                        <a href="https://linkedin.com/company/meg-greg-group" target="_blank" rel="noopener noreferrer" class="text-mgg-blue text-sm font-semibold hover:text-mgg-navy transition-colors flex items-center">
+                            Connect on LinkedIn <i class="fa-solid fa-arrow-right ml-1 text-xs"></i>
+                        </a>
+                    </div>
+                </div>
+            </footer>
+        </article>
+
+        <!-- Read Next / Related Posts Section -->
+        <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-20 pt-16 border-t border-mgg-gray font-sans">
+            <div class="flex justify-between items-end mb-8">
+                <h3 class="text-2xl font-bold text-mgg-navy">Keep Reading</h3>
+                <a href="blog.html" class="text-mgg-blue font-semibold hover:text-mgg-navy transition-colors hidden sm:block">View all insights &rarr;</a>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <!-- Related Post 1 -->
+                <a href="#" class="group">
+                    <article class="bg-white rounded-xl shadow-sm border border-mgg-gray overflow-hidden hover:shadow-md hover:border-mgg-blue transition-all h-full flex flex-col">
+                        <div class="h-40 relative overflow-hidden bg-gradient-to-t from-[#1A365D] to-[#E6DB3A]">
+                            <span class="absolute top-4 left-4 bg-white/90 backdrop-blur-sm text-mgg-navy text-xs font-bold px-3 py-1 rounded-md shadow-sm">NAICS Codes</span>
+                        </div>
+                        <div class="p-5 flex-grow flex flex-col">
+                            <h4 class="font-bold text-mgg-navy mb-2 group-hover:text-mgg-blue transition-colors leading-snug line-clamp-2">Choosing NAICS Codes for Your Small Business</h4>
+                            <p class="text-mgg-slate text-sm line-clamp-3">Identifying the correct NAICS codes is the crucial first step to ensuring your business receives the right government solicitation matches.</p>
+                        </div>
+                    </article>
+                </a>
+
+                <!-- Related Post 2 -->
+                <a href="#" class="group">
+                    <article class="bg-white rounded-xl shadow-sm border border-mgg-gray overflow-hidden hover:shadow-md hover:border-mgg-blue transition-all h-full flex flex-col">
+                        <div class="h-40 relative overflow-hidden bg-gradient-to-bl from-[#668BC4] to-[#F1F5F9]">
+                            <span class="absolute top-4 left-4 bg-white/90 backdrop-blur-sm text-mgg-navy text-xs font-bold px-3 py-1 rounded-md shadow-sm">Teaming Agreements</span>
+                        </div>
+                        <div class="p-5 flex-grow flex flex-col">
+                            <h4 class="font-bold text-mgg-navy mb-2 group-hover:text-mgg-blue transition-colors leading-snug line-clamp-2">Teaming Agreements: Structuring Partnerships</h4>
+                            <p class="text-mgg-slate text-sm line-clamp-3">Winning complex RFPs often requires collaboration. Learn how to draft compliant teaming agreements.</p>
+                        </div>
+                    </article>
+                </a>
+                
+                <!-- Related Post 3 -->
+                <a href="#" class="group hidden md:block">
+                    <article class="bg-white rounded-xl shadow-sm border border-mgg-gray overflow-hidden hover:shadow-md hover:border-mgg-blue transition-all h-full flex flex-col">
+                        <div class="h-40 relative overflow-hidden bg-[#1A365D] flex items-center justify-center">
+                            <i class="fa-solid fa-star text-5xl text-[#E6DB3A] opacity-30 group-hover:scale-110 transition-transform"></i>
+                            <span class="absolute top-4 left-4 bg-white/90 backdrop-blur-sm text-mgg-navy text-xs font-bold px-3 py-1 rounded-md shadow-sm">Strategy</span>
+                        </div>
+                        <div class="p-5 flex-grow flex flex-col">
+                            <h4 class="font-bold text-mgg-navy mb-2 group-hover:text-mgg-blue transition-colors leading-snug line-clamp-2">The Rise of Veteran Preferential Hiring</h4>
+                            <p class="text-mgg-slate text-sm line-clamp-3">Integrating veterans into commercial workflows provides unparalleled leadership and mission-first mentalities.</p>
+                        </div>
+                    </article>
+                </a>
+            </div>
+            
+            <div class="mt-8 text-center sm:hidden">
+                <a href="blog.html" class="text-mgg-blue font-semibold hover:text-mgg-navy transition-colors">View all insights &rarr;</a>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Call to Action / Newsletter (Same as Blog Index) -->
+    <section class="bg-mgg-navy py-16 relative overflow-hidden border-t-4 border-mgg-yellow font-sans mt-auto">
+        <div class="absolute top-0 right-0 -mt-10 -mr-10 w-64 h-64 bg-mgg-blue/10 rounded-full blur-3xl"></div>
+        <div class="absolute bottom-0 left-0 -mb-10 -ml-10 w-48 h-48 bg-mgg-yellow/10 rounded-full blur-3xl"></div>
+        
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
+            <h3 class="text-3xl font-bold text-white mb-4">Subscribe to Our Insights</h3>
+            <p class="text-mgg-light/80 mb-8 max-w-2xl mx-auto">
+                Get the latest federal contracting updates, logistical strategies, and company news delivered directly to your inbox.
+            </p>
+            <form class="flex flex-col sm:flex-row gap-3 max-w-lg mx-auto">
+                <input type="email" placeholder="Enter your email address" required class="flex-grow px-4 py-3 rounded-md border-none focus:ring-2 focus:ring-mgg-yellow outline-none text-mgg-navy shadow-sm">
+                <button type="submit" class="bg-mgg-yellow text-mgg-navy font-bold px-6 py-3 rounded-md hover:bg-white transition-colors shadow-lg">
+                    Subscribe
+                </button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer (Same as Main Site) -->
+    <footer class="bg-[#0B1320] text-gray-300 py-16 border-t-[6px] border-mgg-blue font-sans">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-12">
+                
+                <div class="col-span-1 md:col-span-2 lg:col-span-2">
+                    <a href="index.html" class="flex items-center mb-6">
+                        <img src="MGGLogodark.png" onerror="this.src='https://placehold.co/100x100/111827/FFFFFF?text=MGG'" alt="Meg and Greg Group Logo" class="h-16 w-auto mr-4">
+                    </a>
+                    <p class="text-gray-400 text-sm max-w-md leading-relaxed">
+                        Meg and Greg Group provides comprehensive strategic consulting, project management, and logistical solutions designed to empower your business.
+                    </p>
+                </div>
+
+                <div>
+                    <h4 class="text-lg font-bold text-white mb-6">Quick Links</h4>
+                    <ul class="space-y-3 text-sm">
+                        <li><a href="index.html#capabilities" class="hover:text-mgg-yellow transition-colors">Our Services</a></li>
+                        <li><a href="index.html#about" class="hover:text-mgg-yellow transition-colors">About Us</a></li>
+                        <li><a href="blog.html" class="hover:text-mgg-yellow transition-colors">Blog & Insights</a></li>
+                        <li><a href="index.html#contact" class="hover:text-mgg-yellow transition-colors">Contact</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="text-lg font-bold text-white mb-6">Connect</h4>
+                    <div class="flex space-x-5">
+                        <a href="https://linkedin.com/company/meg-greg-group" target="_blank" rel="noopener noreferrer" class="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center hover:bg-mgg-blue hover:text-white transition-all"><i class="fa-brands fa-linkedin-in"></i></a>
+                        <a href="mailto:inquiries@megandgreg.us" class="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center hover:bg-mgg-blue hover:text-white transition-all"><i class="fa-solid fa-envelope"></i></a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="pt-8 border-t border-gray-800 text-center md:text-left text-sm text-gray-500 flex flex-col md:flex-row justify-between items-center">
+                <p>&copy; 2026 Meg and Greg Group LLC. All rights reserved.</p>
+                <p class="mt-4 md:mt-0">Designed for Growth.</p>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>
