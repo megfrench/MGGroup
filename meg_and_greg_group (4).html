@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meg and Greg Group | Consulting & Logistics</title>
+    
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://megandgreggroup.com/">
+    <meta property="og:title" content="Meg and Greg Group">
+    <meta property="og:description" content="Strategic consulting, logistics, and comprehensive business solutions.">
+    <!-- Using the light logo for social sharing by default -->
+    <meta property="og:image" content="MGGLogo.png">
+
+    <!-- Twitter / X -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:url" content="https://megandgreggroup.com/">
+    <meta name="twitter:title" content="Meg and Greg Group">
+    <meta name="twitter:description" content="Strategic consulting, logistics, and comprehensive business solutions.">
+    <meta name="twitter:image" content="MGGLogo.png">
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        // Customizing the Tailwind theme based on the logo colors
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        mgg: {
+                            blue: '#668BC4',     // The lighter blue from "M.E.G."
+                            navy: '#1A365D',     // The dark navy from "G.R.E.G."
+                            yellow: '#E6DB3A',   // The yellow dot in "group"
+                            light: '#F8FAFC',    // Background light color
+                            slate: '#64748B',    // Subtext color
+                            gray: '#E2E8F0'      // Border color
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body { font-family: 'Inter', sans-serif; background-color: #F8FAFC; color: #1A365D; }
+        
+        /* Custom M.C. Escher style 3D geometric star pattern */
+        .hero-pattern {
+            background-color: #1A365D;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80' viewBox='0 0 80 80'%3E%3Cg stroke='%23668BC4' stroke-width='1.2' stroke-opacity='0.45' fill='none'%3E%3Cpath d='M40 0 L80 40 L40 80 L0 40 Z' /%3E%3Cpath d='M20 20 L60 60 M20 60 L60 20' /%3E%3Cpath d='M40 0 L40 80 M0 40 L80 40' /%3E%3Crect x='20' y='20' width='40' height='40' /%3E%3Cpath d='M0 0 L20 20 M80 0 L60 20 M0 80 L20 60 M80 80 L60 60' /%3E%3C/g%3E%3C/svg%3E");
+            background-size: 80px 80px;
+            background-position: center center;
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <nav class="fixed w-full z-50 bg-white/95 backdrop-blur-md border-b border-mgg-gray transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-24">
+                <div class="flex items-center">
+                    <a href="#" class="flex items-center">
+                        <img src="MGGLogo.png" onerror="this.src='https://placehold.co/150x150/1A365D/FFFFFF?text=MGG'" alt="Meg and Greg Group Logo" class="h-16 w-auto mr-3">
+                        <span class="text-2xl font-extrabold text-mgg-navy tracking-tight hidden sm:block">
+                            MEG & GREG <span class="text-mgg-blue">GROUP</span>
+                        </span>
+                    </a>
+                </div>
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="#about" class="text-mgg-navy hover:text-mgg-blue font-semibold transition-colors">About Us</a>
+                    <a href="#capabilities" class="text-mgg-navy hover:text-mgg-blue font-semibold transition-colors">Capabilities</a>
+                    <a href="#portfolio" class="text-mgg-navy hover:text-mgg-blue font-semibold transition-colors">Our Portfolio</a>
+                    <a href="#contact" class="bg-mgg-navy text-white px-6 py-2.5 rounded-lg font-semibold hover:bg-mgg-blue transition-colors shadow-md border border-mgg-navy hover:border-mgg-blue">Contact Us</a>
+                </div>
+                <!-- Mobile menu button -->
+                <div class="flex items-center md:hidden">
+                    <button class="text-mgg-navy hover:text-mgg-blue p-2">
+                        <i class="fa-solid fa-bars text-2xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <section class="relative pt-32 pb-20 lg:pt-56 lg:pb-40 hero-pattern overflow-hidden">
+        <!-- Overlay to ensure text readability against the pattern -->
+        <div class="absolute inset-0 bg-mgg-navy/85"></div>
+        
+        <!-- Subtle radial gradient for depth -->
+        <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-mgg-blue/20 via-transparent to-transparent"></div>
+
+        <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <div class="inline-block px-5 py-2 rounded-full bg-white/10 text-white font-semibold text-sm mb-8 border border-white/20 backdrop-blur-md">
+                <i class="fa-solid fa-globe text-mgg-yellow mr-2"></i> Global Reach, Local Expertise
+            </div>
+            <h1 class="text-4xl md:text-5xl lg:text-7xl font-extrabold text-white tracking-tight mb-8 leading-tight">
+                Strategic Solutions for <br class="hidden lg:block"/> Complex Challenges.
+            </h1>
+            <p class="mt-4 max-w-3xl mx-auto text-xl text-mgg-light/90 font-light mb-12">
+                Meg and Greg Group delivers comprehensive consulting, logistical coordination, and strategic management to ensure your organizational goals are met with precision.
+            </p>
+            <div class="flex flex-col sm:flex-row justify-center gap-6">
+                <a href="#capabilities" class="bg-mgg-yellow text-mgg-navy px-8 py-4 rounded-xl font-bold text-lg hover:bg-white transition-all shadow-[0_0_15px_rgba(230,219,58,0.4)] hover:-translate-y-1">
+                    Explore Capabilities
+                </a>
+                <a href="#contact" class="bg-transparent border-2 border-white text-white px-8 py-4 rounded-xl font-bold text-lg hover:bg-white hover:text-mgg-navy transition-all shadow-lg hover:-translate-y-1 backdrop-blur-sm">
+                    Schedule Consultation
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <section id="about" class="py-20 bg-white">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <h2 class="text-3xl font-bold text-mgg-navy mb-8 uppercase tracking-wide text-sm">About Us</h2>
+            <div class="relative">
+                <i class="fa-solid fa-quote-left absolute -top-6 -left-6 text-4xl text-mgg-gray"></i>
+                <p class="text-2xl leading-relaxed text-mgg-navy font-medium italic">
+                    "Meg and Greg Group is built on the foundation of unyielding operational excellence. We bridge the gap between commercial logistics and federal requirements, acting as your trusted prime contractor and strategic management partner."
+                </p>
+                <i class="fa-solid fa-quote-right absolute -bottom-6 -right-6 text-4xl text-mgg-gray"></i>
+            </div>
+        </div>
+    </section>
+
+    <section id="capabilities" class="py-24 bg-mgg-light">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <h2 class="text-3xl md:text-4xl font-extrabold text-mgg-navy mb-4">Core Capabilities</h2>
+                <p class="text-lg text-mgg-slate">We eliminate logistical friction through comprehensive management, robust networking, and strategic deployment.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Card 1 -->
+                <div class="bg-white p-8 rounded-2xl shadow-lg border border-mgg-gray hover:border-mgg-blue transition-colors group">
+                    <div class="w-14 h-14 bg-mgg-blue/10 rounded-xl flex items-center justify-center mb-6 group-hover:bg-mgg-blue/20 transition-colors">
+                        <i class="fa-solid fa-file-contract text-2xl text-mgg-navy"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-mgg-navy mb-3">Federal Contracting (B2G)</h3>
+                    <p class="text-mgg-slate text-sm leading-relaxed">Navigating SAM.gov requirements, managing FAR clauses, and acting as a reliable Prime Contractor for defense and civilian agencies.</p>
+                </div>
+                
+                <!-- Card 2 -->
+                <div class="bg-white p-8 rounded-2xl shadow-lg border border-mgg-gray hover:border-mgg-blue transition-colors group">
+                    <div class="w-14 h-14 bg-mgg-blue/10 rounded-xl flex items-center justify-center mb-6 group-hover:bg-mgg-blue/20 transition-colors">
+                        <i class="fa-solid fa-truck-fast text-2xl text-mgg-navy"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-mgg-navy mb-3">Logistics Brokerage</h3>
+                    <p class="text-mgg-slate text-sm leading-relaxed">Turnkey logistical coordination including supply chain management, emergency deployment blocks, and operational transport.</p>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="bg-white p-8 rounded-2xl shadow-lg border border-mgg-gray hover:border-mgg-blue transition-colors group">
+                    <div class="w-14 h-14 bg-mgg-blue/10 rounded-xl flex items-center justify-center mb-6 group-hover:bg-mgg-blue/20 transition-colors">
+                        <i class="fa-solid fa-handshake-angle text-2xl text-mgg-navy"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-mgg-navy mb-3">Teaming Agreements</h3>
+                    <p class="text-mgg-slate text-sm leading-relaxed">Structuring equitable and compliant teaming arrangements to tackle complex RFPs and expand mutual capabilities.</p>
+                </div>
+
+                <!-- Card 4 -->
+                <div class="bg-white p-8 rounded-2xl shadow-lg border border-mgg-gray hover:border-mgg-blue transition-colors group">
+                    <div class="w-14 h-14 bg-mgg-blue/10 rounded-xl flex items-center justify-center mb-6 group-hover:bg-mgg-blue/20 transition-colors">
+                        <i class="fa-solid fa-chart-line text-2xl text-mgg-navy"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-mgg-navy mb-3">Strategic Consulting</h3>
+                    <p class="text-mgg-slate text-sm leading-relaxed">Advising organizations on growth strategies, compliance navigation, and operational restructuring for maximum efficiency.</p>
+                </div>
+
+                <!-- Card 5 -->
+                <div class="bg-white p-8 rounded-2xl shadow-lg border border-mgg-gray hover:border-mgg-blue transition-colors group">
+                    <div class="w-14 h-14 bg-mgg-blue/10 rounded-xl flex items-center justify-center mb-6 group-hover:bg-mgg-blue/20 transition-colors">
+                        <i class="fa-solid fa-medal text-2xl text-mgg-navy"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-mgg-navy mb-3">Veteran Preferential Hiring</h3>
+                    <p class="text-mgg-slate text-sm leading-relaxed">Committed to integrating veteran talent into commercial workflows, leveraging their unique leadership and technical skills.</p>
+                </div>
+
+                <!-- Card 6 -->
+                <div class="bg-white p-8 rounded-2xl shadow-lg border border-mgg-gray hover:border-mgg-blue transition-colors group">
+                    <div class="w-14 h-14 bg-mgg-blue/10 rounded-xl flex items-center justify-center mb-6 group-hover:bg-mgg-blue/20 transition-colors">
+                        <i class="fa-solid fa-sitemap text-2xl text-mgg-navy"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-mgg-navy mb-3">Portfolio Brands</h3>
+                    <p class="text-mgg-slate text-sm leading-relaxed">Managing and scaling a diverse portfolio of subsidiary brands, including highly specialized units like Lodging Sources.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="portfolio" class="py-24 bg-white relative overflow-hidden">
+        <!-- Decorative background elements -->
+        <div class="absolute top-0 right-0 -mt-20 -mr-20 w-80 h-80 bg-mgg-yellow/10 rounded-full blur-3xl"></div>
+        <div class="absolute bottom-0 left-0 -mb-20 -ml-20 w-64 h-64 bg-mgg-blue/10 rounded-full blur-3xl"></div>
+        
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="flex flex-col lg:flex-row gap-16 items-center">
+                <!-- Left Content -->
+                <div class="lg:w-1/2">
+                    <span class="text-mgg-blue font-bold tracking-wider uppercase text-sm mb-2 block">Our Portfolio</span>
+                    <h2 class="text-4xl md:text-5xl font-extrabold text-mgg-navy mb-6 tracking-tight">Diverse Brands. <br><span class="text-mgg-yellow drop-shadow-sm">Unified Mission.</span></h2>
+                    
+                    <div class="prose prose-lg text-mgg-slate mb-8">
+                        <p>
+                            Meg and Greg Group serves as the central hub for a growing portfolio of specialized service brands. By centralizing leadership and administrative overhead, we empower our subsidiary operations to focus entirely on client execution and service delivery.
+                        </p>
+                        <p>
+                            Our flagship portfolio member, <strong>Lodging Sources</strong>, perfectly exemplifies this model—providing turnkey event, lodging, and catering logistics exclusively for the Federal Government while MGG provides the foundational corporate infrastructure.
+                        </p>
+                    </div>
+                    <a href="#contact" class="inline-flex items-center text-mgg-navy font-bold hover:text-mgg-blue transition-colors">
+                        Discuss Portfolio Acquisition <i class="fa-solid fa-arrow-right ml-2"></i>
+                    </a>
+                </div>
+
+                <!-- Right Content -->
+                <div class="lg:w-1/2 w-full">
+                    <div class="bg-mgg-navy p-8 md:p-10 rounded-3xl shadow-2xl border-t-4 border-mgg-yellow relative">
+                        <i class="fa-solid fa-layer-group absolute top-6 right-8 text-5xl text-white/10"></i>
+                        
+                        <h3 class="text-2xl font-bold text-white mb-6">Portfolio Advantages</h3>
+                        
+                        <div class="space-y-6">
+                            <div class="flex items-start">
+                                <div class="bg-mgg-blue/30 p-3 rounded-lg mr-4 shrink-0">
+                                    <i class="fa-solid fa-shield-halved text-mgg-yellow text-xl"></i>
+                                </div>
+                                <div>
+                                    <h4 class="text-white font-semibold text-lg mb-1">Shared Compliance Framework</h4>
+                                    <p class="text-mgg-light/70 text-sm leading-relaxed">All subsidiary brands benefit from our established legal, DCAA, and SAM.gov compliance structures.</p>
+                                </div>
+                            </div>
+
+                            <div class="flex items-start">
+                                <div class="bg-mgg-blue/30 p-3 rounded-lg mr-4 shrink-0">
+                                    <i class="fa-solid fa-users-gear text-mgg-yellow text-xl"></i>
+                                </div>
+                                <div>
+                                    <h4 class="text-white font-semibold text-lg mb-1">Centralized Administration</h4>
+                                    <p class="text-mgg-light/70 text-sm leading-relaxed">HR, payroll, accounting, and IT are managed at the MGG level, allowing brands to stay lean and agile.</p>
+                                </div>
+                            </div>
+
+                            <div class="flex items-start">
+                                <div class="bg-mgg-blue/30 p-3 rounded-lg mr-4 shrink-0">
+                                    <i class="fa-solid fa-link text-mgg-yellow text-xl"></i>
+                                </div>
+                                <div>
+                                    <h4 class="text-white font-semibold text-lg mb-1">Cross-Functional Networking</h4>
+                                    <p class="text-mgg-light/70 text-sm leading-relaxed">Brands within the portfolio frequently collaborate, providing clients with comprehensive, multi-disciplinary solutions.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="py-24 bg-[#0B1320]">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col lg:flex-row rounded-2xl overflow-hidden shadow-2xl">
+                <!-- Left Panel - Info -->
+                <div class="lg:w-1/3 bg-mgg-navy p-10 md:p-12 text-white flex flex-col justify-center relative">
+                    <!-- Subtle background decoration -->
+                    <div class="absolute top-0 right-0 -mt-10 -mr-10 w-40 h-40 bg-mgg-blue/10 rounded-full blur-2xl"></div>
+                    
+                    <h2 class="text-3xl md:text-4xl font-extrabold mb-6 relative z-10">Get in Touch</h2>
+                    <p class="text-mgg-light/80 leading-relaxed mb-12 relative z-10 text-sm md:text-base">
+                        Whether you are an agency seeking a reliable contracting partner, inquiring about a teaming agreement, or exploring our logistics brokerage services, we are ready to connect.
+                    </p>
+                    
+                    <div class="space-y-8 relative z-10">
+                        <div class="flex items-start">
+                            <i class="fa-solid fa-location-dot text-red-500 mt-1 text-xl w-8"></i>
+                            <div>
+                                <h4 class="font-bold text-white mb-1">Headquarters</h4>
+                                <p class="text-mgg-light/70 text-sm">1985 W Henderson Road #2065<br>Columbus, OH 43220</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start">
+                            <i class="fa-solid fa-envelope text-red-500 mt-1 text-xl w-8"></i>
+                            <div>
+                                <h4 class="font-bold text-white mb-1">General Inquiries</h4>
+                                <a href="mailto:inquiries@megandgreg.us" class="text-mgg-light/70 text-sm hover:text-white transition-colors">inquiries@megandgreg.us</a>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start">
+                            <i class="fa-solid fa-shield-halved text-red-500 mt-1 text-xl w-8"></i>
+                            <div>
+                                <h4 class="font-bold text-white mb-1">B2B / B2G Operations</h4>
+                                <p class="text-mgg-light/70 text-sm">SAM.gov Registered</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Panel - Form -->
+                <div class="lg:w-2/3 bg-white p-10 md:p-12">
+                    <form id="contact-form" class="space-y-6">
+                        
+                        <!-- Row 1 -->
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div>
+                                <label class="block text-sm font-bold text-gray-700 mb-2">Full Name <span class="text-red-500">*</span></label>
+                                <input type="text" name="Full_Name" data-fs-field class="w-full px-4 py-3 rounded-md border border-gray-300 focus:ring-2 focus:ring-mgg-navy focus:border-mgg-navy outline-none transition-all" required placeholder="Jane Doe">
+                                <span data-fs-error="Full_Name" class="text-red-500 text-xs mt-1 block"></span>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-bold text-gray-700 mb-2">Email Address <span class="text-red-500">*</span></label>
+                                <input type="email" name="Email" data-fs-field class="w-full px-4 py-3 rounded-md border border-gray-300 focus:ring-2 focus:ring-mgg-navy focus:border-mgg-navy outline-none transition-all" required placeholder="jane@example.com">
+                                <span data-fs-error="Email" class="text-red-500 text-xs mt-1 block"></span>
+                            </div>
+                        </div>
+
+                        <!-- Row 2 -->
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div>
+                                <label class="block text-sm font-bold text-gray-700 mb-2">Company / Organization <span class="text-red-500">*</span></label>
+                                <input type="text" name="Company" data-fs-field class="w-full px-4 py-3 rounded-md border border-gray-300 focus:ring-2 focus:ring-mgg-navy focus:border-mgg-navy outline-none transition-all" required placeholder="Company Name">
+                                <span data-fs-error="Company" class="text-red-500 text-xs mt-1 block"></span>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-bold text-gray-700 mb-2">Phone Number</label>
+                                <input type="tel" name="Phone" data-fs-field class="w-full px-4 py-3 rounded-md border border-gray-300 focus:ring-2 focus:ring-mgg-navy focus:border-mgg-navy outline-none transition-all" placeholder="(555) 123-4567">
+                                <span data-fs-error="Phone" class="text-red-500 text-xs mt-1 block"></span>
+                            </div>
+                        </div>
+
+                        <!-- Row 3: Gray Box for Contracting Info -->
+                        <div class="bg-gray-50 p-6 rounded-lg border border-gray-100 grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div>
+                                <label class="block text-sm font-bold text-gray-700 mb-2">UEI <span class="text-gray-400 font-normal">(If applicable)</span></label>
+                                <input type="text" name="UEI" data-fs-field class="w-full px-4 py-3 rounded-md border border-gray-300 focus:ring-2 focus:ring-mgg-navy focus:border-mgg-navy outline-none transition-all" placeholder="12-character alphanumeric">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-bold text-gray-700 mb-2">CAGE Code <span class="text-gray-400 font-normal">(If applicable)</span></label>
+                                <input type="text" name="CAGE_Code" data-fs-field class="w-full px-4 py-3 rounded-md border border-gray-300 focus:ring-2 focus:ring-mgg-navy focus:border-mgg-navy outline-none transition-all" placeholder="5-character code">
+                            </div>
+                        </div>
+
+                        <!-- Nature of Inquiry -->
+                        <div>
+                            <label class="block text-sm font-bold text-gray-700 mb-4">Nature of Inquiry (Select all that apply) <span class="text-red-500">*</span></label>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-y-4 gap-x-6" id="checkbox-group">
+                                <label class="flex items-center space-x-3 cursor-pointer group">
+                                    <input type="checkbox" name="Nature_of_Inquiry[]" value="DoD Logistics Brokerage" class="w-5 h-5 text-mgg-navy border-gray-300 rounded focus:ring-mgg-navy cursor-pointer">
+                                    <span class="text-sm font-semibold text-gray-700 group-hover:text-mgg-navy transition-colors">DoD Logistics Brokerage</span>
+                                </label>
+                                <label class="flex items-center space-x-3 cursor-pointer group">
+                                    <input type="checkbox" name="Nature_of_Inquiry[]" value="Teaming Agreement" class="w-5 h-5 text-mgg-navy border-gray-300 rounded focus:ring-mgg-navy cursor-pointer">
+                                    <span class="text-sm font-semibold text-gray-700 group-hover:text-mgg-navy transition-colors">Teaming Agreement</span>
+                                </label>
+                                <label class="flex items-center space-x-3 cursor-pointer group">
+                                    <input type="checkbox" name="Nature_of_Inquiry[]" value="Federal Contracting Services" class="w-5 h-5 text-mgg-navy border-gray-300 rounded focus:ring-mgg-navy cursor-pointer">
+                                    <span class="text-sm font-semibold text-gray-700 group-hover:text-mgg-navy transition-colors">Federal Contracting Services</span>
+                                </label>
+                                <label class="flex items-center space-x-3 cursor-pointer group">
+                                    <input type="checkbox" name="Nature_of_Inquiry[]" value="Veteran Preferential Hiring" class="w-5 h-5 text-mgg-navy border-gray-300 rounded focus:ring-mgg-navy cursor-pointer">
+                                    <span class="text-sm font-semibold text-gray-700 group-hover:text-mgg-navy transition-colors">Veteran Preferential Hiring</span>
+                                </label>
+                                <label class="flex items-center space-x-3 cursor-pointer group">
+                                    <input type="checkbox" name="Nature_of_Inquiry[]" value="Portfolio Brands" class="w-5 h-5 text-mgg-navy border-gray-300 rounded focus:ring-mgg-navy cursor-pointer">
+                                    <span class="text-sm font-semibold text-gray-700 group-hover:text-mgg-navy transition-colors">Portfolio Brands</span>
+                                </label>
+                                <label class="flex items-center space-x-3 cursor-pointer group">
+                                    <input type="checkbox" name="Nature_of_Inquiry[]" value="Other Request" class="w-5 h-5 text-mgg-navy border-gray-300 rounded focus:ring-mgg-navy cursor-pointer">
+                                    <span class="text-sm font-semibold text-gray-700 group-hover:text-mgg-navy transition-colors">Other Request</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- Additional Context -->
+                        <div>
+                            <label class="block text-sm font-bold text-gray-700 mb-2">Additional Context</label>
+                            <textarea name="Additional_Context" data-fs-field rows="3" class="w-full px-4 py-3 rounded-md border border-gray-300 focus:ring-2 focus:ring-mgg-navy focus:border-mgg-navy outline-none transition-all" placeholder="Provide context, solicitation numbers, or specific requirements here..."></textarea>
+                            <span data-fs-error="Additional_Context" class="text-red-500 text-xs mt-1 block"></span>
+                        </div>
+                        
+                        <!-- Submit Button -->
+                        <button type="submit" data-fs-submit-btn class="w-full bg-[#11243D] text-white font-bold py-4 rounded-md hover:bg-black transition-colors shadow-md flex items-center justify-center space-x-2 disabled:opacity-75 disabled:cursor-wait">
+                            <span>Submit Secure Inquiry</span>
+                            <i class="fa-solid fa-paper-plane"></i>
+                        </button>
+
+                        <!-- Form Status Messages -->
+                        <div data-fs-success class="bg-green-50 border border-green-200 text-green-700 px-4 py-4 rounded-md mt-4 shadow-sm" style="display: none;">
+                            <strong class="font-bold"><i class="fa-solid fa-circle-check mr-2"></i></strong>
+                            <span class="block sm:inline">Thank you. Your detailed inquiry has been received securely.</span>
+                        </div>
+
+                        <div data-fs-error class="bg-red-50 border border-red-200 text-red-700 px-4 py-4 rounded-md mt-4 shadow-sm" style="display: none;">
+                            <strong class="font-bold"><i class="fa-solid fa-triangle-exclamation mr-2"></i>Error:</strong>
+                            <span class="block sm:inline"> There was a problem submitting your information. Please try again.</span>
+                        </div>
+                        
+                        <!-- Custom Checkbox Error Message -->
+                        <div id="custom-checkbox-error" class="bg-red-50 border border-red-200 text-red-700 px-4 py-4 rounded-md mt-4 shadow-sm hidden">
+                            <strong class="font-bold"><i class="fa-solid fa-triangle-exclamation mr-2"></i></strong>
+                            <span class="block sm:inline">Please select at least one Nature of Inquiry option before submitting.</span>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="bg-gray-900 text-gray-300 py-16 border-t-[6px] border-mgg-blue">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-12">
+                <!-- Footer Branding -->
+                <div class="col-span-1 md:col-span-2 lg:col-span-2">
+                    <a href="#" class="flex items-center mb-6">
+                        <img src="MGGLogodark.png" onerror="this.src='https://placehold.co/100x100/111827/FFFFFF?text=MGG'" alt="Meg and Greg Group Logo" class="h-16 w-auto mr-4">
+                    </a>
+                    <p class="text-gray-400 text-sm max-w-md leading-relaxed">
+                        Meg and Greg Group provides comprehensive strategic consulting, project management, and logistical solutions designed to empower your business.
+                    </p>
+                </div>
+
+                <!-- Quick Links -->
+                <div>
+                    <h4 class="text-lg font-bold text-white mb-6">Quick Links</h4>
+                    <ul class="space-y-3 text-sm">
+                        <li><a href="#services" class="hover:text-mgg-yellow transition-colors">Our Services</a></li>
+                        <li><a href="#about" class="hover:text-mgg-yellow transition-colors">About Us</a></li>
+                        <li><a href="#contact" class="hover:text-mgg-yellow transition-colors">Contact</a></li>
+                        <li><a href="#" class="hover:text-mgg-yellow transition-colors">Privacy Policy</a></li>
+                    </ul>
+                </div>
+
+                <!-- Connect -->
+                <div>
+                    <h4 class="text-lg font-bold text-white mb-6">Connect</h4>
+                    <div class="flex space-x-5">
+                        <a href="#" class="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center hover:bg-mgg-blue hover:text-white transition-all"><i class="fa-brands fa-linkedin-in"></i></a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center hover:bg-mgg-blue hover:text-white transition-all"><i class="fa-brands fa-twitter"></i></a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center hover:bg-mgg-blue hover:text-white transition-all"><i class="fa-solid fa-envelope"></i></a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="pt-8 border-t border-gray-800 text-center md:text-left text-sm text-gray-500 flex flex-col md:flex-row justify-between items-center">
+                <p>&copy; 2026 Meg and Greg Group LLC. All rights reserved.</p>
+                <p class="mt-4 md:mt-0">Designed for Growth.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Formspree Vanilla JS SDK & Custom Checkbox Validation -->
+    <script>
+        // 1. Initialize Formspree
+        window.formspree = window.formspree || function () { (formspree.q = formspree.q || []).push(arguments); };
+        formspree('initForm', { formElement: '#contact-form', formId: 'mqpzzkop' });
+        
+        // 2. Custom validation to ensure at least one checkbox is selected
+        const form = document.getElementById('contact-form');
+        const checkboxes = document.querySelectorAll('input[name="Nature_of_Inquiry[]"]');
+        const checkboxError = document.getElementById('custom-checkbox-error');
+
+        form.addEventListener('submit', function(e) {
+            let isChecked = false;
+            checkboxes.forEach(function(checkbox) {
+                if (checkbox.checked) isChecked = true;
+            });
+
+            if (!isChecked) {
+                e.preventDefault(); // Stop form submission
+                e.stopImmediatePropagation(); // Prevent Formspree from taking over if invalid
+                checkboxError.classList.remove('hidden');
+            } else {
+                checkboxError.classList.add('hidden');
+            }
+        });
+
+        // Hide custom error when user clicks a checkbox
+        checkboxes.forEach(function(checkbox) {
+            checkbox.addEventListener('change', function() {
+                checkboxError.classList.add('hidden');
+            });
+        });
+    </script>
+    <!-- Load the Formspree AJAX library -->
+    <script src="https://unpkg.com/@formspree/ajax@1" defer></script>
+</body>
+</html>
