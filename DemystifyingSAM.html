@@ -5,11 +5,11 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     
     <!-- SEO Optimization: Advanced Meta -->
-    <title>Article Demystifying SAM.gov: A Comprehensive Guide to Federal Contracting in 2026 | Insights | Meg and Greg Group</title>
-    <meta name="description" content="Navigating the complexities of federal contracting requires strategy and precision.">
+    <title>Article Title Goes Here | Insights | Meg and Greg Group</title>
+    <meta name="description" content="A brief, keyword-rich summary of the article's content that encourages users to click from search engine results pages. (Aim for 150-160 chars)">
     <!-- UPDATE: Niche-specific keywords. Use LSI (Latent Semantic Indexing) keywords. -->
-    <meta name="keywords" content="Federal Contracting, GovCon, B2G, SAM.gov, RFP, Logistics Brokerage, Defense Contracting, UEI, NAICS Codes">
-    <meta name="author" content="Megan French, Meg and Greg Group LLC">
+    <meta name="keywords" content="Federal Contracting, GovCon, B2G, SAM.gov, RFP, Logistics Brokerage, Defense Contracting, Keyword 1, Keyword 2">
+    <meta name="author" content="Meg and Greg Group LLC">
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
     
     <!-- UPDATE: Canonical URL is critical for SEO to prevent duplicate content issues -->
@@ -18,8 +18,8 @@
     <!-- Open Graph / Facebook / LinkedIn -->
     <meta property="og:type" content="article">
     <meta property="og:url" content="https://megandgreggroup.com/article-slug.html">
-    <meta property="og:title" content="Demystifying SAM.gov: A Comprehensive Guide to Federal Contracting in 2026">
-    <meta property="og:description" content="Navigating the complexities of federal contracting requires strategy and precision...">
+    <meta property="og:title" content="Article Title Goes Here">
+    <meta property="og:description" content="A brief, keyword-rich summary of the article's content.">
     <!-- IMAGE: The URL to the featured image you want to show when the link is shared on social media -->
     <meta property="og:image" content="https://placehold.co/1200x630/1A365D/FFFFFF?text=Article+Featured+Image">
     <meta property="article:published_time" content="2026-08-01T08:00:00+00:00">
@@ -400,12 +400,20 @@
             <p class="text-mgg-light/80 mb-8 max-w-2xl mx-auto">
                 Get the latest federal contracting updates, logistical strategies, and company news delivered directly to your inbox.
             </p>
-            <form class="flex flex-col sm:flex-row gap-3 max-w-lg mx-auto">
-                <input type="email" placeholder="Enter your email address" required class="flex-grow px-4 py-3 rounded-md border-none focus:ring-2 focus:ring-mgg-yellow outline-none text-mgg-navy shadow-sm">
-                <button type="submit" class="bg-mgg-yellow text-mgg-navy font-bold px-6 py-3 rounded-md hover:bg-white transition-colors shadow-lg">
+            <form id="newsletter-form" class="flex flex-col sm:flex-row gap-3 max-w-lg mx-auto">
+                <input type="email" name="email" data-fs-field placeholder="Enter your email address" required class="flex-grow px-4 py-3 rounded-md border-none focus:ring-2 focus:ring-mgg-yellow outline-none text-mgg-navy shadow-sm">
+                <button type="submit" data-fs-submit-btn class="bg-mgg-yellow text-mgg-navy font-bold px-6 py-3 rounded-md hover:bg-white transition-colors shadow-lg disabled:opacity-75 disabled:cursor-wait">
                     Subscribe
                 </button>
             </form>
+
+            <!-- Form Status Messages -->
+            <div data-fs-success class="bg-green-500/20 border border-green-500/50 text-white px-4 py-3 rounded-md mt-4 max-w-lg mx-auto text-sm font-medium shadow-sm backdrop-blur-sm" style="display: none;">
+                <i class="fa-solid fa-circle-check mr-2 text-green-400"></i> Subscription successful! Welcome to the list.
+            </div>
+            <div data-fs-error class="bg-red-500/20 border border-red-500/50 text-white px-4 py-3 rounded-md mt-4 max-w-lg mx-auto text-sm font-medium shadow-sm backdrop-blur-sm" style="display: none;">
+                <i class="fa-solid fa-triangle-exclamation mr-2 text-red-400"></i> Something went wrong. Please try again.
+            </div>
         </div>
     </section>
 
@@ -449,5 +457,27 @@
         </div>
     </footer>
 
+    <!-- Formspree Vanilla JS SDK Initialization -->
+    <script>
+        window.formspree = window.formspree || function () { (formspree.q = formspree.q || []).push(arguments); };
+        
+        // Initialize the newsletter form (if it exists on this page)
+        if(document.getElementById('newsletter-form')){
+             formspree('initForm', { formElement: '#newsletter-form', formId: 'meajjgeg' });
+        }
+        
+        // Mobile Menu Toggle Logic (Copied from index.html)
+        const mobileMenuButton = document.querySelector('.md\\:hidden button');
+        // Check if button exists before adding listener
+        if(mobileMenuButton) {
+            mobileMenuButton.addEventListener('click', function() {
+                // For the blog pages, we can just toggle a simple mobile menu or reuse the logic from index.html
+                // If you want the exact same slide-down menu, you'll need to copy the hidden #mobile-menu div from index.html
+                // into the nav of this file as well.
+                alert("Mobile menu functionality requires the hidden #mobile-menu div from index.html to be added to this page's <nav>.");
+            });
+        }
+    </script>
+    <script src="https://unpkg.com/@formspree/ajax@1" defer></script>
 </body>
 </html>
