@@ -3,538 +3,1449 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Meg and Greg Group | Consulting & Logistics</title>
-    
-    <!-- Open Graph / Facebook -->
-    <meta property="og:type" content="website">
-    <meta property="og:url" content="https://megandgreggroup.com/">
-    <meta property="og:title" content="Meg and Greg Group">
-    <meta property="og:description" content="Strategic consulting, logistics, and comprehensive business solutions.">
-    <!-- Using the light logo for social sharing by default -->
-    <meta property="og:image" content="MGGLogo.png">
+    <meta name="description" content="MEG AND GREG GROUP, LLC — Federal Contracting, Prime Subcontracting Brokerage, Strategic Business Development & Digital Infrastructure Modernization.">
+    <title>MEG AND GREG GROUP, LLC | Federal Contracting &amp; Prime Acquisition Brokerage</title>
 
-    <!-- Twitter / X -->
-    <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:url" content="https://megandgreggroup.com/">
-    <meta name="twitter:title" content="Meg and Greg Group">
-    <meta name="twitter:description" content="Strategic consulting, logistics, and comprehensive business solutions.">
-    <meta name="twitter:image" content="MGGLogo.png">
-
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
     <script>
-        // Customizing the Tailwind theme based on the logo colors
+        // Ensure page always opens cleanly at the very top on initial load & mobile webview restores
+        if ('scrollRestoration' in history) {
+            history.scrollRestoration = 'manual';
+        }
+
+        function forceScrollTop() {
+            const validHashes = ['#expertise', '#process', '#engagement', '#about', '#contact'];
+            if (!validHashes.includes(window.location.hash)) {
+                if (window.location.hash) {
+                    history.replaceState(null, '', window.location.pathname + window.location.search);
+                }
+                window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+                if (document.documentElement) document.documentElement.scrollTop = 0;
+                if (document.body) document.body.scrollTop = 0;
+            }
+        }
+
+        forceScrollTop();
+        window.addEventListener('DOMContentLoaded', forceScrollTop);
+        window.addEventListener('load', () => {
+            forceScrollTop();
+            setTimeout(forceScrollTop, 50);
+        });
+        window.addEventListener('pageshow', forceScrollTop);
+
         tailwind.config = {
             theme: {
                 extend: {
-                    colors: {
-                        mgg: {
-                            blue: '#668BC4',     // The lighter blue from "M.E.G."
-                            navy: '#1A365D',     // The dark navy from "G.R.E.G."
-                            yellow: '#E6DB3A',   // The yellow dot in "group"
-                            light: '#F8FAFC',    // Background light color
-                            slate: '#64748B',    // Subtext color
-                            gray: '#E2E8F0'      // Border color
-                        }
-                    },
                     fontFamily: {
                         sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        primary: {
+                            50: '#eef2ff',
+                            100: '#e0e7ff',
+                            500: '#4f46e5',
+                            600: '#4338ca',
+                            700: '#3730a3',
+                        },
+                        brand: {
+                            blue: '#4f74a8',
+                            gold: '#eab308',
+                        }
                     }
                 }
             }
         }
     </script>
+
     <style>
-        body { font-family: 'Inter', sans-serif; background-color: #F8FAFC; color: #1A365D; }
-        
-        /* Custom M.C. Escher style 3D geometric star pattern */
-        .hero-pattern {
-            background-color: #1A365D;
-            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80' viewBox='0 0 80 80'%3E%3Cg stroke='%23668BC4' stroke-width='1.2' stroke-opacity='0.45' fill='none'%3E%3Cpath d='M40 0 L80 40 L40 80 L0 40 Z' /%3E%3Cpath d='M20 20 L60 60 M20 60 L60 20' /%3E%3Cpath d='M40 0 L40 80 M0 40 L80 40' /%3E%3Crect x='20' y='20' width='40' height='40' /%3E%3Cpath d='M0 0 L20 20 M80 0 L60 20 M0 80 L20 60 M80 80 L60 60' /%3E%3C/g%3E%3C/svg%3E");
-            background-size: 80px 80px;
-            background-position: center center;
+        html, body {
+            overflow-x: hidden;
+            overflow-anchor: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        @keyframes sectionFocusPulse {
+            0% { box-shadow: inset 0 0 0 2px rgba(79, 70, 229, 0.35); background-color: rgba(238, 242, 255, 0.45); }
+            100% { box-shadow: inset 0 0 0 0 rgba(79, 70, 229, 0); }
+        }
+        .section-engaged {
+            animation: sectionFocusPulse 0.9s ease-out;
+        }
+        @keyframes stepSwap {
+            0% { opacity: 0; transform: translateX(8px); }
+            100% { opacity: 1; transform: translateX(0); }
+        }
+        .step-animate {
+            animation: stepSwap 0.25s ease-out forwards;
         }
     </style>
 </head>
-<body class="antialiased">
+<body class="font-sans text-slate-800 bg-white antialiased selection:bg-primary-500 selection:text-white pb-20 md:pb-0">
 
-    <nav class="fixed w-full z-50 bg-white/95 backdrop-blur-md border-b border-mgg-gray transition-all duration-300">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex justify-between h-24">
-                <div class="flex items-center">
-                    <a href="#" class="flex items-center">
-                        <img src="MGGLogo.png" onerror="this.src='https://placehold.co/150x150/1A365D/FFFFFF?text=MGG'" alt="Meg and Greg Group Logo" class="h-16 w-auto mr-3">
-                        <span class="text-2xl font-extrabold text-mgg-navy tracking-tight hidden sm:block">
-                            MEG & GREG <span class="text-mgg-blue">GROUP</span>
-                        </span>
+    <!-- Custom Toast Notification -->
+    <div id="toast-container" class="fixed top-20 md:top-auto md:bottom-5 right-4 left-4 md:left-auto z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+    <!-- Top App Bar / Navigation -->
+    <nav id="navbar" class="fixed top-0 left-0 right-0 z-40 transition-all duration-200 bg-white/95 backdrop-blur-md border-b border-slate-100">
+        <div class="max-w-5xl mx-auto px-3 sm:px-6 h-16 md:h-20 flex items-center justify-between gap-2">
+            <a href="#hero" class="flex items-center gap-2.5 min-w-0 shrink group">
+                <!-- Light-Background M.E.G & G.R.E.G group. Vector Logo -->
+                <svg class="h-11 w-11 sm:h-12 sm:w-12 md:h-14 md:w-14 shrink-0 transition-transform duration-200 group-hover:scale-105" viewBox="0 0 220 220" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="MEG AND GREG GROUP, LLC Logo">
+                    <defs>
+                        <clipPath id="headerGlobeClip">
+                            <circle cx="110" cy="110" r="102"/>
+                        </clipPath>
+                        <filter id="logoDropShadow" x="-10%" y="-10%" width="120%" height="125%">
+                            <feDropShadow dx="0" dy="2" stdDeviation="2.2" flood-color="#0f172a" flood-opacity="0.16"/>
+                        </filter>
+                    </defs>
+
+                    <!-- Globe Outer Ring & Continents Silhouette -->
+                    <g clip-path="url(#headerGlobeClip)">
+                        <circle cx="110" cy="110" r="102" fill="#f8fafc"/>
+                        <!-- Americas & Eurasia/Africa Abstract Vector Shapes -->
+                        <path d="M38 42 C52 36, 74 44, 80 60 C85 74, 70 86, 66 100 C62 114, 78 134, 72 162 C68 180, 56 192, 48 186 C42 170, 46 144, 38 124 C28 102, 22 62, 38 42 Z" fill="#cbd5e1" fill-opacity="0.55"/>
+                        <path d="M126 36 C152 32, 184 52, 192 82 C198 106, 180 132, 166 154 C156 170, 144 176, 138 160 C132 142, 140 120, 128 106 C116 92, 114 54, 126 36 Z" fill="#cbd5e1" fill-opacity="0.5"/>
+                        <path d="M92 22 C104 16, 122 18, 128 28 C122 36, 102 36, 92 22 Z" fill="#cbd5e1" fill-opacity="0.5"/>
+
+                        <!-- Network Mesh Overlay -->
+                        <g stroke="#94a3b8" stroke-opacity="0.32" stroke-width="1.1">
+                            <path d="M24 72 L78 44 L146 38 L194 84 L172 156 L110 198 L44 164 Z"/>
+                            <path d="M78 44 L112 96 L146 38"/>
+                            <path d="M24 72 L112 96 L194 84"/>
+                            <path d="M44 164 L112 96 L172 156"/>
+                            <path d="M112 96 L110 198"/>
+                            <path d="M58 26 L164 184 M168 28 L48 182"/>
+                        </g>
+                        <!-- Mesh Nodes -->
+                        <g fill="#94a3b8" fill-opacity="0.45">
+                            <circle cx="78" cy="44" r="2.8"/>
+                            <circle cx="146" cy="38" r="2.8"/>
+                            <circle cx="112" cy="96" r="3.2"/>
+                            <circle cx="24" cy="72" r="2.5"/>
+                            <circle cx="194" cy="84" r="2.5"/>
+                            <circle cx="172" cy="156" r="2.8"/>
+                            <circle cx="44" cy="164" r="2.8"/>
+                            <circle cx="110" cy="198" r="2.5"/>
+                        </g>
+                    </g>
+                    <circle cx="110" cy="110" r="102" stroke="#cbd5e1" stroke-opacity="0.6" stroke-width="1.2"/>
+
+                    <!-- Typography Stack with Subtle Depth -->
+                    <g filter="url(#logoDropShadow)">
+                        <!-- Tall Condensed Slate-Blue M.E.G& -->
+                        <text x="110" y="132" text-anchor="middle" fill="#5b7db8" font-family="Inter, Arial Black, sans-serif" font-weight="900" font-size="68" letter-spacing="-1.5" transform="scale(0.86, 1.18) translate(18, -20)">M.E.G&amp;</text>
+
+                        <!-- Wide Heavy Dark Navy G.R.E.G -->
+                        <text x="108" y="164" text-anchor="middle" fill="#13315c" font-family="Inter, Arial Black, sans-serif" font-weight="900" font-size="37" letter-spacing="1.5" transform="scale(1.06, 0.92) translate(-6, 14)">G.R.E.G</text>
+
+                        <!-- Lowercase Heavy Navy group + Yellow Dot -->
+                        <text x="155" y="185" text-anchor="middle" fill="#13315c" font-family="Inter, Arial Black, sans-serif" font-weight="900" font-size="21" letter-spacing="0.2" transform="scale(1.08, 0.92) translate(-12, 15)">group</text>
+                        <circle cx="197" cy="180" r="4.8" fill="#facc15"/>
+                    </g>
+                </svg>
+
+                <div class="leading-none min-w-0">
+                    <span class="block text-xs sm:text-base md:text-lg font-extrabold tracking-tight text-slate-900 truncate">
+                        MEG &amp; GREG<span class="hidden sm:inline"> GROUP</span><span class="text-primary-500">.</span>
+                    </span>
+                    <span class="hidden sm:block text-[10px] font-bold uppercase tracking-widest text-slate-400 mt-0.5">Federal Contracting &amp; Advisory</span>
+                </div>
+            </a>
+
+            <!-- Mobile Direct Action Pill -->
+            <a href="#contact" onclick="selectInquiry('a Free Consultation')" class="md:hidden shrink-0 inline-flex items-center justify-center px-2.5 py-1.5 rounded-full bg-primary-500 active:bg-primary-600 text-white text-[10px] sm:text-[11px] font-bold shadow-sm leading-none whitespace-nowrap">
+                Schedule a Free Consultation
+            </a>
+
+            <!-- Desktop Nav Links -->
+            <ul class="hidden md:flex items-center gap-6 lg:gap-8 text-sm font-medium text-slate-600 shrink-0">
+                <li><a href="#expertise" class="hover:text-primary-600 transition-colors">Capabilities</a></li>
+                <li><a href="#process" class="hover:text-primary-600 transition-colors">How It Works</a></li>
+                <li><a href="#engagement" class="hover:text-primary-600 transition-colors">Engagement</a></li>
+                <li><a href="#about" class="hover:text-primary-600 transition-colors">Firm</a></li>
+                <li>
+                    <a href="#contact" onclick="selectInquiry('a Free Consultation')" class="inline-flex items-center justify-center px-4 lg:px-5 py-2.5 rounded-xl bg-primary-500 hover:bg-primary-600 text-white font-semibold transition-all shadow-sm whitespace-nowrap">
+                        Schedule a Free Consultation
+                    </a>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Mobile App Bottom Navigation Bar -->
+    <nav id="mobile-bottom-nav" aria-label="Mobile App Navigation" class="md:hidden fixed bottom-0 left-0 right-0 z-40 bg-white/95 backdrop-blur-md border-t border-slate-200 px-2 pt-1.5 pb-2 shadow-[0_-6px_24px_rgba(15,23,42,0.08)]">
+        <div class="relative grid grid-cols-5 gap-1 text-center">
+            <!-- Animated Sliding Active Pill -->
+            <div id="mobile-nav-indicator" class="absolute top-0 bottom-0 left-0 w-1/5 rounded-xl bg-primary-50 border border-primary-200/80 transition-transform duration-300 ease-out pointer-events-none opacity-0"></div>
+
+            <a href="#expertise" data-nav-target="expertise" data-nav-index="0" class="mobile-nav-link relative z-10 flex flex-col items-center justify-center py-1.5 rounded-xl text-slate-500 active:scale-90 transition-all duration-150">
+                <i class="fas fa-briefcase text-sm mb-0.5 transition-transform duration-200"></i>
+                <span class="text-[10px] font-bold tracking-tight">Services</span>
+            </a>
+            <a href="#process" data-nav-target="process" data-nav-index="1" class="mobile-nav-link relative z-10 flex flex-col items-center justify-center py-1.5 rounded-xl text-slate-500 active:scale-90 transition-all duration-150">
+                <i class="fas fa-route text-sm mb-0.5 transition-transform duration-200"></i>
+                <span class="text-[10px] font-bold tracking-tight">Process</span>
+            </a>
+            <a href="#engagement" data-nav-target="engagement" data-nav-index="2" class="mobile-nav-link relative z-10 flex flex-col items-center justify-center py-1.5 rounded-xl text-slate-500 active:scale-90 transition-all duration-150">
+                <i class="fas fa-layer-group text-sm mb-0.5 transition-transform duration-200"></i>
+                <span class="text-[10px] font-bold tracking-tight">Models</span>
+            </a>
+            <a href="#about" data-nav-target="about" data-nav-index="3" class="mobile-nav-link relative z-10 flex flex-col items-center justify-center py-1.5 rounded-xl text-slate-500 active:scale-90 transition-all duration-150">
+                <i class="fas fa-building-shield text-sm mb-0.5 transition-transform duration-200"></i>
+                <span class="text-[10px] font-bold tracking-tight">Firm</span>
+            </a>
+            <a href="#contact" data-nav-target="contact" data-nav-index="4" class="mobile-nav-link relative z-10 flex flex-col items-center justify-center py-1.5 rounded-xl text-slate-500 active:scale-90 transition-all duration-150">
+                <i class="fas fa-paper-plane text-sm mb-0.5 transition-transform duration-200"></i>
+                <span class="text-[10px] font-bold tracking-tight">Inquire</span>
+            </a>
+        </div>
+    </nav>
+
+    <!-- Hero Section + Interactive Executive Priority Selector -->
+    <section id="hero" class="pt-24 pb-10 md:pt-32 md:pb-16 bg-gradient-to-b from-slate-50 to-white">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6">
+            <div class="max-w-3xl space-y-5">
+                <h1 class="text-3xl sm:text-5xl lg:text-[3.3rem] font-extrabold tracking-tight text-slate-900 leading-[1.14]">
+                    Federal Contract Capture, Prime Brokerage &amp; Digital Infrastructure.
+                </h1>
+
+                <p class="text-base sm:text-xl text-slate-600 leading-relaxed">
+                    MEG AND GREG GROUP, LLC partners with commercial manufacturers, facilities operators, and growth-focused enterprises to win federal and prime contracts, execute B2B business development, and build modern digital infrastructure.
+                </p>
+
+                <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 pt-1">
+                    <a href="#contact" onclick="selectInquiry('a Free Consultation')" class="text-center px-7 py-4 rounded-2xl bg-primary-500 hover:bg-primary-600 active:scale-[0.99] text-white font-bold text-base transition-all shadow-lg shadow-primary-500/20">
+                        Schedule a Free Consultation
+                    </a>
+                    <a href="#engagement" class="text-center px-7 py-4 rounded-2xl bg-white hover:bg-slate-50 active:scale-[0.99] text-slate-800 font-semibold text-base border border-slate-200 transition-all">
+                        Explore Advisory &amp; Build Models
                     </a>
                 </div>
-                <div class="hidden md:flex items-center space-x-8">
-                    <a href="#about" class="text-mgg-navy hover:text-mgg-blue font-semibold transition-colors">About Us</a>
-                    <a href="#capabilities" class="text-mgg-navy hover:text-mgg-blue font-semibold transition-colors">Capabilities</a>
-                    <a href="#portfolio" class="text-mgg-navy hover:text-mgg-blue font-semibold transition-colors">Our Portfolio</a>
-                    <a href="blog.html" class="text-mgg-navy hover:text-mgg-blue font-semibold transition-colors">Blog</a>
-                    <a href="#contact" class="bg-mgg-navy text-white px-6 py-2.5 rounded-lg font-semibold hover:bg-mgg-blue transition-colors shadow-md border border-mgg-navy hover:border-mgg-blue">Contact Us</a>
+            </div>
+
+            <!-- Interactive Executive Priority Explorer -->
+            <div class="mt-8 md:mt-10 rounded-3xl bg-white border border-slate-200/90 shadow-lg shadow-slate-200/40 p-4 sm:p-6">
+                <div class="flex items-center justify-between gap-2 mb-3.5">
+                    <p class="text-xs font-extrabold uppercase tracking-wider text-primary-600">
+                        <i class="fas fa-sliders-h mr-1.5"></i>Select Your Organizational Priority
+                    </p>
+                    <span class="text-[11px] font-medium text-slate-400 hidden sm:inline">Tap a division focus to preview execution scope</span>
                 </div>
-                <!-- Mobile menu button -->
-                <div class="flex items-center md:hidden">
-                    <button id="mobile-menu-button" class="text-mgg-navy hover:text-mgg-blue p-2 focus:outline-none">
-                        <i class="fa-solid fa-bars text-2xl transition-transform duration-300"></i>
+
+                <div role="tablist" aria-label="Organizational Priority" class="grid grid-cols-2 lg:grid-cols-4 gap-2 mb-4">
+                    <button type="button" role="tab" aria-selected="true" data-pillar="contracts"
+                        class="pillar-tab text-left p-3 rounded-2xl border-2 border-primary-500 bg-primary-50/60 text-slate-900 transition-all active:scale-[0.98]">
+                        <div class="flex items-center justify-between mb-1">
+                            <i class="fas fa-file-signature text-primary-600 text-sm"></i>
+                            <span class="pillar-dot w-2 h-2 rounded-full bg-primary-500"></span>
+                        </div>
+                        <p class="text-xs sm:text-sm font-bold leading-snug">Federal &amp; Prime Contracts</p>
+                    </button>
+
+                    <button type="button" role="tab" aria-selected="false" data-pillar="infrastructure"
+                        class="pillar-tab text-left p-3 rounded-2xl border border-slate-200 bg-slate-50/60 hover:bg-slate-50 text-slate-700 transition-all active:scale-[0.98]">
+                        <div class="flex items-center justify-between mb-1">
+                            <i class="fas fa-server text-slate-400 text-sm"></i>
+                            <span class="pillar-dot w-2 h-2 rounded-full bg-transparent"></span>
+                        </div>
+                        <p class="text-xs sm:text-sm font-bold leading-snug">Digital Infrastructure</p>
+                    </button>
+
+                    <button type="button" role="tab" aria-selected="false" data-pillar="bizdev"
+                        class="pillar-tab text-left p-3 rounded-2xl border border-slate-200 bg-slate-50/60 hover:bg-slate-50 text-slate-700 transition-all active:scale-[0.98]">
+                        <div class="flex items-center justify-between mb-1">
+                            <i class="fas fa-chart-line text-slate-400 text-sm"></i>
+                            <span class="pillar-dot w-2 h-2 rounded-full bg-transparent"></span>
+                        </div>
+                        <p class="text-xs sm:text-sm font-bold leading-snug">Business Development</p>
+                    </button>
+
+                    <button type="button" role="tab" aria-selected="false" data-pillar="launch"
+                        class="pillar-tab text-left p-3 rounded-2xl border border-slate-200 bg-slate-50/60 hover:bg-slate-50 text-slate-700 transition-all active:scale-[0.98]">
+                        <div class="flex items-center justify-between mb-1">
+                            <i class="fas fa-rocket text-slate-400 text-sm"></i>
+                            <span class="pillar-dot w-2 h-2 rounded-full bg-transparent"></span>
+                        </div>
+                        <p class="text-xs sm:text-sm font-bold leading-snug">New Venture Launch</p>
+                    </button>
+                </div>
+
+                <div id="pillar-panel" class="rounded-2xl bg-slate-50 border border-slate-200/70 p-4 sm:p-5 transition-all duration-200">
+                    <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+                        <div class="space-y-1.5 max-w-2xl">
+                            <div class="flex flex-wrap items-center gap-2">
+                                <span id="pillar-badge" class="px-2.5 py-0.5 rounded-md bg-primary-100 text-primary-700 text-[11px] font-bold">Manufacturing, Aerospace &amp; Facilities</span>
+                                <span id="pillar-metric" class="text-xs font-semibold text-slate-500">RFI &bull; RFP &bull; Subcontracting</span>
+                            </div>
+                            <h2 id="pillar-heading" class="text-base sm:text-lg font-extrabold text-slate-900">
+                                Turn Shop &amp; Field Capacity Into Awarded Federal and Prime Contracts
+                            </h2>
+                            <p id="pillar-desc" class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                                Our team sources qualified solicitations, positions your company early during RFI/Sources Sought stages, assembles compliant FAR/DFARS proposal packages, and brokers direct relationships with prime buyers.
+                            </p>
+                        </div>
+
+                        <div class="shrink-0">
+                            <a id="pillar-cta" href="#contact" onclick="selectInquiry('a Free Consultation regarding Federal & Prime Contract Brokerage')"
+                               class="w-full md:w-auto inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-slate-900 hover:bg-primary-600 active:scale-[0.98] text-white text-xs sm:text-sm font-bold transition-all">
+                                <span id="pillar-cta-text">Schedule a Free Consultation</span>
+                                <i class="fas fa-arrow-right text-xs"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Core Capabilities (Horizontal Carousel on Mobile + Tap-to-Expand Accordions) -->
+    <section id="expertise" class="py-12 md:py-24 transition-colors">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6 md:mb-12">
+                <div class="max-w-2xl">
+                    <span class="text-xs font-bold uppercase tracking-wider text-primary-600">Core Capabilities</span>
+                    <h2 class="text-2xl sm:text-4xl font-extrabold text-slate-900 mt-1 mb-2">Contract Capture, Growth Strategy &amp; Modern Systems</h2>
+                    <p class="text-slate-600 text-sm sm:text-lg">Swipe through our service lines and tap any card to expand full scope and deliverables.</p>
+                </div>
+
+                <!-- Mobile Carousel Arrow Controls -->
+                <div class="flex md:hidden items-center justify-between bg-slate-100 px-3 py-2 rounded-xl border border-slate-200/70">
+                    <span class="text-xs font-bold text-slate-600"><i class="fas fa-arrows-left-right text-primary-500 mr-1.5"></i>Swipe or tap cards</span>
+                    <div class="flex items-center gap-1.5">
+                        <button type="button" id="service-prev" aria-label="Previous Capability" class="w-8 h-8 rounded-lg bg-white text-slate-700 border border-slate-200 flex items-center justify-center active:scale-95 shadow-xs">
+                            <i class="fas fa-chevron-left text-xs"></i>
+                        </button>
+                        <button type="button" id="service-next" aria-label="Next Capability" class="w-8 h-8 rounded-lg bg-white text-slate-700 border border-slate-200 flex items-center justify-center active:scale-95 shadow-xs">
+                            <i class="fas fa-chevron-right text-xs"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Horizontal Snap Carousel on Mobile / 3-Col Grid on Desktop -->
+            <div id="services-carousel" class="flex md:grid md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5 overflow-x-auto md:overflow-visible snap-x snap-mandatory no-scrollbar pb-2 -mx-4 px-4 md:mx-0 md:px-0 items-start">
+                <!-- Capability 1 -->
+                <div class="service-card snap-center shrink-0 w-[85vw] sm:w-[340px] md:w-auto rounded-2xl bg-white border border-primary-300 ring-1 ring-primary-500/10 shadow-sm transition-all">
+                    <button type="button" aria-expanded="true" class="service-toggle w-full text-left p-5 sm:p-6 flex items-start justify-between gap-3 cursor-pointer">
+                        <div class="flex items-start gap-3.5">
+                            <div class="w-10 h-10 rounded-xl bg-primary-50 text-primary-600 flex items-center justify-center text-base shrink-0 mt-0.5">
+                                <i class="fas fa-file-signature"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-base sm:text-lg font-bold text-slate-900 leading-snug">RFI, RFP &amp; Sources Sought Capture</h3>
+                                <span class="service-hint inline-flex items-center gap-1 text-[11px] font-bold text-primary-600 mt-1">
+                                    <span>Hide details</span>
+                                </span>
+                            </div>
+                        </div>
+                        <span class="w-8 h-8 rounded-full bg-primary-50 text-primary-600 flex items-center justify-center shrink-0 transition-transform duration-200 rotate-180 service-chevron">
+                            <i class="fas fa-chevron-down text-xs"></i>
+                        </span>
+                    </button>
+                    <div class="service-body px-5 sm:px-6 pb-5 sm:pb-6 pt-1 border-t border-slate-100">
+                        <p class="text-sm text-slate-600 leading-relaxed mb-3">Positioning your company early during market research (RFIs) and managing compliant, high-scoring RFP/RFQ bid submissions.</p>
+                        <ul class="space-y-1.5 text-xs font-medium text-slate-700">
+                            <li class="flex items-center gap-2"><i class="fas fa-check text-primary-500"></i>Early RFI &amp; Sources Sought positioning</li>
+                            <li class="flex items-center gap-2"><i class="fas fa-check text-primary-500"></i>Full compliance matrix &amp; technical volume assembly</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Capability 2 -->
+                <div class="service-card snap-center shrink-0 w-[85vw] sm:w-[340px] md:w-auto rounded-2xl bg-white border border-slate-200 hover:border-primary-300 shadow-sm transition-all">
+                    <button type="button" aria-expanded="false" class="service-toggle w-full text-left p-5 sm:p-6 flex items-start justify-between gap-3 cursor-pointer">
+                        <div class="flex items-start gap-3.5">
+                            <div class="w-10 h-10 rounded-xl bg-primary-50 text-primary-600 flex items-center justify-center text-base shrink-0 mt-0.5">
+                                <i class="fas fa-handshake"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-base sm:text-lg font-bold text-slate-900 leading-snug">Prime &amp; Federal Contract Brokerage</h3>
+                                <span class="service-hint inline-flex items-center gap-1 text-[11px] font-bold text-primary-600 mt-1">
+                                    <span>Tap to expand</span>
+                                </span>
+                            </div>
+                        </div>
+                        <span class="w-8 h-8 rounded-full bg-slate-100 text-slate-600 flex items-center justify-center shrink-0 transition-transform duration-200 service-chevron">
+                            <i class="fas fa-chevron-down text-xs"></i>
+                        </span>
+                    </button>
+                    <div class="service-body hidden px-5 sm:px-6 pb-5 sm:pb-6 pt-1 border-t border-slate-100">
+                        <p class="text-sm text-slate-600 leading-relaxed mb-3">Connecting vetted manufacturers, aerospace component suppliers, and facilities contractors directly with defense primes and agency buyers.</p>
+                        <ul class="space-y-1.5 text-xs font-medium text-slate-700">
+                            <li class="flex items-center gap-2"><i class="fas fa-check text-primary-500"></i>Direct prime small-business liaison introductions</li>
+                            <li class="flex items-center gap-2"><i class="fas fa-check text-primary-500"></i>Teaming &amp; subcontracting structure negotiation</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Capability 3 -->
+                <div class="service-card snap-center shrink-0 w-[85vw] sm:w-[340px] md:w-auto rounded-2xl bg-white border border-slate-200 hover:border-primary-300 shadow-sm transition-all">
+                    <button type="button" aria-expanded="false" class="service-toggle w-full text-left p-5 sm:p-6 flex items-start justify-between gap-3 cursor-pointer">
+                        <div class="flex items-start gap-3.5">
+                            <div class="w-10 h-10 rounded-xl bg-primary-50 text-primary-600 flex items-center justify-center text-base shrink-0 mt-0.5">
+                                <i class="fas fa-chart-line"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-base sm:text-lg font-bold text-slate-900 leading-snug">B2B &amp; GovCon Business Development</h3>
+                                <span class="service-hint inline-flex items-center gap-1 text-[11px] font-bold text-primary-600 mt-1">
+                                    <span>Tap to expand</span>
+                                </span>
+                            </div>
+                        </div>
+                        <span class="w-8 h-8 rounded-full bg-slate-100 text-slate-600 flex items-center justify-center shrink-0 transition-transform duration-200 service-chevron">
+                            <i class="fas fa-chevron-down text-xs"></i>
+                        </span>
+                    </button>
+                    <div class="service-body hidden px-5 sm:px-6 pb-5 sm:pb-6 pt-1 border-t border-slate-100">
+                        <p class="text-sm text-slate-600 leading-relaxed mb-3">Building repeatable revenue pipelines, executive partner outreach, and strategic teaming agreements across commercial and public-sector markets.</p>
+                        <ul class="space-y-1.5 text-xs font-medium text-slate-700">
+                            <li class="flex items-center gap-2"><i class="fas fa-check text-primary-500"></i>Targeted decision-maker outreach campaigns</li>
+                            <li class="flex items-center gap-2"><i class="fas fa-check text-primary-500"></i>Qualified opportunity pipeline tracking</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Capability 4 -->
+                <div class="service-card snap-center shrink-0 w-[85vw] sm:w-[340px] md:w-auto rounded-2xl bg-white border border-slate-200 hover:border-primary-300 shadow-sm transition-all">
+                    <button type="button" aria-expanded="false" class="service-toggle w-full text-left p-5 sm:p-6 flex items-start justify-between gap-3 cursor-pointer">
+                        <div class="flex items-start gap-3.5">
+                            <div class="w-10 h-10 rounded-xl bg-primary-50 text-primary-600 flex items-center justify-center text-base shrink-0 mt-0.5">
+                                <i class="fas fa-server"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-base sm:text-lg font-bold text-slate-900 leading-snug">Digital Infrastructure &amp; Modernization</h3>
+                                <span class="service-hint inline-flex items-center gap-1 text-[11px] font-bold text-primary-600 mt-1">
+                                    <span>Tap to expand</span>
+                                </span>
+                            </div>
+                        </div>
+                        <span class="w-8 h-8 rounded-full bg-slate-100 text-slate-600 flex items-center justify-center shrink-0 transition-transform duration-200 service-chevron">
+                            <i class="fas fa-chevron-down text-xs"></i>
+                        </span>
+                    </button>
+                    <div class="service-body hidden px-5 sm:px-6 pb-5 sm:pb-6 pt-1 border-t border-slate-100">
+                        <p class="text-sm text-slate-600 leading-relaxed mb-3">Upgrading legacy businesses with modern web presence, client/vendor portals, CRM workflows, and automated operational tooling that pass prime due diligence.</p>
+                        <ul class="space-y-1.5 text-xs font-medium text-slate-700">
+                            <li class="flex items-center gap-2"><i class="fas fa-check text-primary-500"></i>Modern web architecture &amp; executive capability decks</li>
+                            <li class="flex items-center gap-2"><i class="fas fa-check text-primary-500"></i>Automated intake, CRM &amp; quoting workflows</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Capability 5 -->
+                <div class="service-card snap-center shrink-0 w-[85vw] sm:w-[340px] md:w-auto rounded-2xl bg-white border border-slate-200 hover:border-primary-300 shadow-sm transition-all">
+                    <button type="button" aria-expanded="false" class="service-toggle w-full text-left p-5 sm:p-6 flex items-start justify-between gap-3 cursor-pointer">
+                        <div class="flex items-start gap-3.5">
+                            <div class="w-10 h-10 rounded-xl bg-primary-50 text-primary-600 flex items-center justify-center text-base shrink-0 mt-0.5">
+                                <i class="fas fa-rocket"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-base sm:text-lg font-bold text-slate-900 leading-snug">New Venture &amp; Spin-Off Launch</h3>
+                                <span class="service-hint inline-flex items-center gap-1 text-[11px] font-bold text-primary-600 mt-1">
+                                    <span>Tap to expand</span>
+                                </span>
+                            </div>
+                        </div>
+                        <span class="w-8 h-8 rounded-full bg-slate-100 text-slate-600 flex items-center justify-center shrink-0 transition-transform duration-200 service-chevron">
+                            <i class="fas fa-chevron-down text-xs"></i>
+                        </span>
+                    </button>
+                    <div class="service-body hidden px-5 sm:px-6 pb-5 sm:pb-6 pt-1 border-t border-slate-100">
+                        <p class="text-sm text-slate-600 leading-relaxed mb-3">Taking new companies or specialized divisions from zero to market-ready—standing up brand identity, compliance registrations, digital infrastructure, and go-to-market systems.</p>
+                        <ul class="space-y-1.5 text-xs font-medium text-slate-700">
+                            <li class="flex items-center gap-2"><i class="fas fa-check text-primary-500"></i>SAM.gov, CAGE &amp; NAICS positioning setup</li>
+                            <li class="flex items-center gap-2"><i class="fas fa-check text-primary-500"></i>Complete digital stack &amp; outbound launch kit</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Capability 6 -->
+                <div class="service-card snap-center shrink-0 w-[85vw] sm:w-[340px] md:w-auto rounded-2xl bg-white border border-slate-200 hover:border-primary-300 shadow-sm transition-all">
+                    <button type="button" aria-expanded="false" class="service-toggle w-full text-left p-5 sm:p-6 flex items-start justify-between gap-3 cursor-pointer">
+                        <div class="flex items-start gap-3.5">
+                            <div class="w-10 h-10 rounded-xl bg-primary-50 text-primary-600 flex items-center justify-center text-base shrink-0 mt-0.5">
+                                <i class="fas fa-balance-scale"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-base sm:text-lg font-bold text-slate-900 leading-snug">FAR/DFARS &amp; Facilities Bid Governance</h3>
+                                <span class="service-hint inline-flex items-center gap-1 text-[11px] font-bold text-primary-600 mt-1">
+                                    <span>Tap to expand</span>
+                                </span>
+                            </div>
+                        </div>
+                        <span class="w-8 h-8 rounded-full bg-slate-100 text-slate-600 flex items-center justify-center shrink-0 transition-transform duration-200 service-chevron">
+                            <i class="fas fa-chevron-down text-xs"></i>
+                        </span>
+                    </button>
+                    <div class="service-body hidden px-5 sm:px-6 pb-5 sm:pb-6 pt-1 border-t border-slate-100">
+                        <p class="text-sm text-slate-600 leading-relaxed mb-3">Structuring competitive pricing, SLA frameworks, and federal flow-down compliance for multi-site facilities operations and precision manufacturing.</p>
+                        <ul class="space-y-1.5 text-xs font-medium text-slate-700">
+                            <li class="flex items-center gap-2"><i class="fas fa-check text-primary-500"></i>FAR/DFARS flow-down &amp; risk audit</li>
+                            <li class="flex items-center gap-2"><i class="fas fa-check text-primary-500"></i>Margin-protected cost &amp; SLA modeling</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Mobile Carousel Dot Indicators -->
+            <div id="services-dots" class="flex md:hidden items-center justify-center gap-2 mt-4">
+                <button type="button" aria-label="Slide 1" data-slide="0" class="service-dot h-2 w-6 rounded-full bg-primary-500 transition-all"></button>
+                <button type="button" aria-label="Slide 2" data-slide="1" class="service-dot h-2 w-2 rounded-full bg-slate-300 transition-all"></button>
+                <button type="button" aria-label="Slide 3" data-slide="2" class="service-dot h-2 w-2 rounded-full bg-slate-300 transition-all"></button>
+                <button type="button" aria-label="Slide 4" data-slide="3" class="service-dot h-2 w-2 rounded-full bg-slate-300 transition-all"></button>
+                <button type="button" aria-label="Slide 5" data-slide="4" class="service-dot h-2 w-2 rounded-full bg-slate-300 transition-all"></button>
+                <button type="button" aria-label="Slide 6" data-slide="5" class="service-dot h-2 w-2 rounded-full bg-slate-300 transition-all"></button>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works / Interactive Step-by-Step Process -->
+    <section id="process" class="py-12 md:py-24 bg-slate-50 border-y border-slate-100 transition-colors">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-6 md:mb-10">
+                <div class="max-w-2xl">
+                    <span class="text-xs font-bold uppercase tracking-wider text-primary-600">Execution Framework</span>
+                    <h2 class="text-2xl sm:text-4xl font-extrabold text-slate-900 mt-1 mb-2">Modernize Your Foundation, Then Capture Market Share</h2>
+                    <p class="text-slate-600 text-sm sm:text-lg">Step through our 3-phase acquisition and modernization methodology below.</p>
+                </div>
+                <div class="inline-flex items-center gap-2 self-start sm:self-end px-3 py-1.5 rounded-full bg-white border border-slate-200 text-xs font-bold text-slate-700 shadow-2xs">
+                    <span class="w-2 h-2 rounded-full bg-primary-500 animate-pulse"></span>
+                    <span id="process-step-counter">Phase 1 of 3</span>
+                </div>
+            </div>
+
+            <!-- Interactive Stepper Card -->
+            <div class="bg-white rounded-3xl border border-slate-200/90 shadow-lg shadow-slate-200/40 overflow-hidden">
+                <!-- Progress Bar -->
+                <div class="w-full h-1.5 bg-slate-100">
+                    <div id="process-progress-bar" class="h-full bg-primary-500 transition-all duration-300 ease-out" style="width: 33.33%;"></div>
+                </div>
+
+                <!-- Tappable Step Selector Tabs -->
+                <div role="tablist" aria-label="Execution Steps" class="grid grid-cols-3 border-b border-slate-100 bg-slate-50/70">
+                    <button type="button" role="tab" aria-selected="true" data-step="0"
+                        class="process-tab p-3.5 sm:p-5 text-left border-b-2 border-primary-500 bg-white transition-all active:scale-[0.99]">
+                        <div class="flex items-center gap-2 mb-1">
+                            <span class="step-badge w-6 h-6 rounded-lg bg-primary-500 text-white text-xs font-extrabold flex items-center justify-center">01</span>
+                            <span class="text-[11px] font-extrabold uppercase tracking-wider text-primary-600 hidden sm:inline">Foundation</span>
+                        </div>
+                        <p class="text-xs sm:text-sm font-bold text-slate-900 leading-tight">Audit &amp; Readiness</p>
+                    </button>
+
+                    <button type="button" role="tab" aria-selected="false" data-step="1"
+                        class="process-tab p-3.5 sm:p-5 text-left border-b-2 border-transparent hover:bg-white/60 transition-all active:scale-[0.99]">
+                        <div class="flex items-center gap-2 mb-1">
+                            <span class="step-badge w-6 h-6 rounded-lg bg-slate-200 text-slate-600 text-xs font-extrabold flex items-center justify-center">02</span>
+                            <span class="text-[11px] font-extrabold uppercase tracking-wider text-slate-400 hidden sm:inline">Capture</span>
+                        </div>
+                        <p class="text-xs sm:text-sm font-bold text-slate-600 leading-tight">BizDev &amp; Bid Capture</p>
+                    </button>
+
+                    <button type="button" role="tab" aria-selected="false" data-step="2"
+                        class="process-tab p-3.5 sm:p-5 text-left border-b-2 border-transparent hover:bg-white/60 transition-all active:scale-[0.99]">
+                        <div class="flex items-center gap-2 mb-1">
+                            <span class="step-badge w-6 h-6 rounded-lg bg-slate-200 text-slate-600 text-xs font-extrabold flex items-center justify-center">03</span>
+                            <span class="text-[11px] font-extrabold uppercase tracking-wider text-slate-400 hidden sm:inline">Scale</span>
+                        </div>
+                        <p class="text-xs sm:text-sm font-bold text-slate-600 leading-tight">Award &amp; Delivery</p>
+                    </button>
+                </div>
+
+                <!-- Active Step Content Stage -->
+                <div id="process-stage" class="p-5 sm:p-8 step-animate">
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+                        <div class="lg:col-span-7 space-y-3">
+                            <span id="process-phase-tag" class="inline-block text-xs font-extrabold text-primary-600 bg-primary-50 px-3 py-1 rounded-lg">
+                                STEP 01 &bull; INFRASTRUCTURE &amp; COMPLIANCE
+                            </span>
+                            <h3 id="process-title" class="text-xl sm:text-2xl font-extrabold text-slate-900">
+                                Infrastructure &amp; Readiness Audit
+                            </h3>
+                            <p id="process-desc" class="text-sm sm:text-base text-slate-600 leading-relaxed">
+                                We modernize outdated web and CRM systems (or launch your new entity's digital stack from scratch) and align SAM.gov, CAGE codes, NAICS positioning, and executive capability decks so you pass prime buyer due diligence immediately.
+                            </p>
+                        </div>
+
+                        <div class="lg:col-span-5 bg-slate-50 rounded-2xl p-4 sm:p-5 border border-slate-200/70">
+                            <p class="text-[11px] font-extrabold uppercase tracking-wider text-slate-400 mb-3">Key Phase Deliverables</p>
+                            <ul id="process-deliverables" class="space-y-2.5 text-xs sm:text-sm font-medium text-slate-700">
+                                <li class="flex items-start gap-2.5"><i class="fas fa-check-circle text-primary-500 mt-0.5"></i><span>Modern web footprint &amp; capability statement</span></li>
+                                <li class="flex items-start gap-2.5"><i class="fas fa-check-circle text-primary-500 mt-0.5"></i><span>SAM.gov, NAICS &amp; vendor portal verification</span></li>
+                                <li class="flex items-start gap-2.5"><i class="fas fa-check-circle text-primary-500 mt-0.5"></i><span>CRM &amp; automated intake workflow setup</span></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Interactive Step Controls Footer -->
+                <div class="px-5 sm:px-8 py-4 bg-slate-50/80 border-t border-slate-100 flex items-center justify-between gap-3">
+                    <button type="button" id="process-prev-btn" disabled
+                        class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-slate-200 bg-white text-slate-400 text-xs sm:text-sm font-bold transition-all disabled:opacity-50 disabled:cursor-not-allowed active:scale-95">
+                        <i class="fas fa-arrow-left text-xs"></i>
+                        <span>Previous</span>
+                    </button>
+
+                    <div class="flex items-center gap-1.5">
+                        <span class="process-dot w-6 h-2 rounded-full bg-primary-500 transition-all"></span>
+                        <span class="process-dot w-2 h-2 rounded-full bg-slate-300 transition-all"></span>
+                        <span class="process-dot w-2 h-2 rounded-full bg-slate-300 transition-all"></span>
+                    </div>
+
+                    <button type="button" id="process-next-btn"
+                        class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-primary-500 hover:bg-primary-600 text-white text-xs sm:text-sm font-bold shadow-sm transition-all active:scale-95">
+                        <span id="process-next-label">Next: Bid Capture</span>
+                        <i class="fas fa-arrow-right text-xs"></i>
                     </button>
                 </div>
             </div>
         </div>
-
-        <!-- Mobile Menu Panel (Hidden by default) -->
-        <div id="mobile-menu" class="hidden md:hidden bg-white border-b border-mgg-gray shadow-xl absolute w-full left-0 top-24 transition-all duration-300">
-            <div class="px-4 pt-2 pb-6 space-y-4 flex flex-col">
-                <a href="#about" class="mobile-link text-lg text-mgg-navy hover:text-mgg-blue font-bold border-b border-mgg-gray/30 pb-2">About Us</a>
-                <a href="#capabilities" class="mobile-link text-lg text-mgg-navy hover:text-mgg-blue font-bold border-b border-mgg-gray/30 pb-2">Capabilities</a>
-                <a href="#portfolio" class="mobile-link text-lg text-mgg-navy hover:text-mgg-blue font-bold border-b border-mgg-gray/30 pb-2">Our Portfolio</a>
-                <a href="blog.html" class="mobile-link text-lg text-mgg-navy hover:text-mgg-blue font-bold border-b border-mgg-gray/30 pb-2">Blog</a>
-                <a href="#contact" class="mobile-link bg-mgg-navy text-white px-6 py-3 rounded-lg font-semibold hover:bg-mgg-blue transition-colors shadow-md text-center mt-4 inline-block">Contact Us</a>
-            </div>
-        </div>
-    </nav>
-
-    <section class="relative pt-32 pb-20 lg:pt-56 lg:pb-40 hero-pattern overflow-hidden">
-        <!-- Overlay to ensure text readability against the pattern -->
-        <div class="absolute inset-0 bg-mgg-navy/85"></div>
-        
-        <!-- Subtle radial gradient for depth -->
-        <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-mgg-blue/20 via-transparent to-transparent"></div>
-
-        <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-            <div class="inline-block px-5 py-2 rounded-full bg-white/10 text-white font-semibold text-sm mb-8 border border-white/20 backdrop-blur-md">
-                <i class="fa-solid fa-globe text-mgg-yellow mr-2"></i> Global Reach, Local Expertise
-            </div>
-            <h1 class="text-4xl md:text-5xl lg:text-7xl font-extrabold text-white tracking-tight mb-8 leading-tight">
-                Strategic Solutions for <br class="hidden lg:block"/> Complex Challenges.
-            </h1>
-            <p class="mt-4 max-w-3xl mx-auto text-xl text-mgg-light/90 font-light mb-12">
-                Meg and Greg Group delivers comprehensive consulting, logistical coordination, and strategic management to ensure your organizational goals are met with precision.
-            </p>
-            <div class="flex flex-col sm:flex-row justify-center gap-6">
-                <a href="#capabilities" class="bg-mgg-yellow text-mgg-navy px-8 py-4 rounded-xl font-bold text-lg hover:bg-white transition-all shadow-[0_0_15px_rgba(230,219,58,0.4)] hover:-translate-y-1">
-                    Explore Capabilities
-                </a>
-                <a href="#contact" class="bg-transparent border-2 border-white text-white px-8 py-4 rounded-xl font-bold text-lg hover:bg-white hover:text-mgg-navy transition-all shadow-lg hover:-translate-y-1 backdrop-blur-sm">
-                    Schedule Consultation
-                </a>
-            </div>
-        </div>
     </section>
 
-    <section id="about" class="py-20 bg-white">
-        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-            <h2 class="text-3xl font-bold text-mgg-navy mb-8 uppercase tracking-wide text-sm">About Us</h2>
-            <div class="relative">
-                <i class="fa-solid fa-quote-left absolute -top-6 -left-6 text-4xl text-mgg-gray"></i>
-                <p class="text-2xl leading-relaxed text-mgg-navy font-medium italic">
-                    "Meg and Greg Group is built on the foundation of unyielding operational excellence. We bridge the gap between commercial logistics and federal requirements, acting as your trusted prime contractor and strategic management partner."
-                </p>
-                <i class="fa-solid fa-quote-right absolute -bottom-6 -right-6 text-4xl text-mgg-gray"></i>
-            </div>
-        </div>
-    </section>
+    <!-- Engagement Models Section -->
+    <section id="engagement" class="py-12 md:py-24 transition-colors">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6">
+            <div class="max-w-2xl mb-6 md:mb-12">
+                <span class="text-xs font-bold uppercase tracking-wider text-primary-600">Engagement Options</span>
+                <h2 class="text-2xl sm:text-4xl font-extrabold text-slate-900 mt-1 mb-2">Ways to Partner With Our Firm</h2>
+                <p class="text-slate-600 text-sm sm:text-lg mb-5">Switch between deal-by-deal execution or ongoing fractional leadership.</p>
 
-    <section id="capabilities" class="py-24 bg-mgg-light">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center max-w-3xl mx-auto mb-16">
-                <h2 class="text-3xl md:text-4xl font-extrabold text-mgg-navy mb-4">Core Capabilities</h2>
-                <p class="text-lg text-mgg-slate">We eliminate logistical friction through comprehensive management, robust networking, and strategic deployment.</p>
-            </div>
-
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-                <!-- Card 1 -->
-                <div class="bg-white p-8 rounded-2xl shadow-lg border border-mgg-gray hover:border-mgg-blue transition-colors group">
-                    <div class="w-14 h-14 bg-mgg-blue/10 rounded-xl flex items-center justify-center mb-6 group-hover:bg-mgg-blue/20 transition-colors">
-                        <i class="fa-solid fa-file-contract text-2xl text-mgg-navy"></i>
-                    </div>
-                    <h3 class="text-xl font-bold text-mgg-navy mb-3">Federal Contracting (B2G)</h3>
-                    <p class="text-mgg-slate text-sm leading-relaxed">Navigating SAM.gov requirements, managing FAR clauses, and acting as a reliable Prime Contractor for defense and civilian agencies.</p>
-                </div>
-                
-                <!-- Card 2 -->
-                <div class="bg-white p-8 rounded-2xl shadow-lg border border-mgg-gray hover:border-mgg-blue transition-colors group">
-                    <div class="w-14 h-14 bg-mgg-blue/10 rounded-xl flex items-center justify-center mb-6 group-hover:bg-mgg-blue/20 transition-colors">
-                        <i class="fa-solid fa-truck-fast text-2xl text-mgg-navy"></i>
-                    </div>
-                    <h3 class="text-xl font-bold text-mgg-navy mb-3">Logistics Brokerage</h3>
-                    <p class="text-mgg-slate text-sm leading-relaxed">Turnkey logistical coordination including supply chain management, emergency deployment blocks, and operational transport.</p>
+                <!-- App-Style Segmented Control -->
+                <div class="grid grid-cols-2 sm:inline-flex items-center bg-slate-100 p-1 rounded-2xl w-full sm:w-auto mb-3 md:mb-0">
+                    <button type="button" id="label-sprint" class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-white text-slate-900 shadow-sm transition-all active:scale-95">
+                        Per-Solicitation / Deal
+                    </button>
+                    <button type="button" id="label-retainer" class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold text-slate-600 transition-all active:scale-95">
+                        Ongoing Retainer
+                    </button>
+                    <input type="checkbox" id="engagement-switch" class="sr-only">
                 </div>
 
-                <!-- Card 3 -->
-                <div class="bg-white p-8 rounded-2xl shadow-lg border border-mgg-gray hover:border-mgg-blue transition-colors group">
-                    <div class="w-14 h-14 bg-mgg-blue/10 rounded-xl flex items-center justify-center mb-6 group-hover:bg-mgg-blue/20 transition-colors">
-                        <i class="fa-solid fa-handshake-angle text-2xl text-mgg-navy"></i>
-                    </div>
-                    <h3 class="text-xl font-bold text-mgg-navy mb-3">Teaming Agreements</h3>
-                    <p class="text-mgg-slate text-sm leading-relaxed">Structuring equitable and compliant teaming arrangements to tackle complex RFPs and expand mutual capabilities.</p>
-                </div>
-
-                <!-- Card 4 -->
-                <div class="bg-white p-8 rounded-2xl shadow-lg border border-mgg-gray hover:border-mgg-blue transition-colors group">
-                    <div class="w-14 h-14 bg-mgg-blue/10 rounded-xl flex items-center justify-center mb-6 group-hover:bg-mgg-blue/20 transition-colors">
-                        <i class="fa-solid fa-chart-line text-2xl text-mgg-navy"></i>
-                    </div>
-                    <h3 class="text-xl font-bold text-mgg-navy mb-3">Strategic Consulting</h3>
-                    <p class="text-mgg-slate text-sm leading-relaxed">Advising organizations on growth strategies, compliance navigation, and operational restructuring for maximum efficiency.</p>
-                </div>
-
-                <!-- Card 5 -->
-                <div class="bg-white p-8 rounded-2xl shadow-lg border border-mgg-gray hover:border-mgg-blue transition-colors group">
-                    <div class="w-14 h-14 bg-mgg-blue/10 rounded-xl flex items-center justify-center mb-6 group-hover:bg-mgg-blue/20 transition-colors">
-                        <i class="fa-solid fa-medal text-2xl text-mgg-navy"></i>
-                    </div>
-                    <h3 class="text-xl font-bold text-mgg-navy mb-3">Veteran Preferential Hiring</h3>
-                    <p class="text-mgg-slate text-sm leading-relaxed">Committed to integrating veteran talent into commercial workflows, leveraging their unique leadership and technical skills.</p>
-                </div>
-
-                <!-- Card 6 -->
-                <div class="bg-white p-8 rounded-2xl shadow-lg border border-mgg-gray hover:border-mgg-blue transition-colors group">
-                    <div class="w-14 h-14 bg-mgg-blue/10 rounded-xl flex items-center justify-center mb-6 group-hover:bg-mgg-blue/20 transition-colors">
-                        <i class="fa-solid fa-sitemap text-2xl text-mgg-navy"></i>
-                    </div>
-                    <h3 class="text-xl font-bold text-mgg-navy mb-3">Portfolio Brands</h3>
-                    <p class="text-mgg-slate text-sm leading-relaxed">Managing and scaling a diverse portfolio of subsidiary brands, including highly specialized units like Lodging Sources.</p>
+                <!-- Mobile Tier Switcher Tabs -->
+                <div role="tablist" aria-label="Engagement Tier Selector" class="grid md:hidden grid-cols-3 gap-1.5 mt-3 bg-slate-100 p-1 rounded-2xl">
+                    <button type="button" data-tier="0" class="tier-tab py-2 px-2 rounded-xl text-[11px] font-bold text-slate-600 transition-all active:scale-95">
+                        Digital &amp; Launch
+                    </button>
+                    <button type="button" data-tier="1" class="tier-tab py-2 px-2 rounded-xl text-[11px] font-extrabold bg-primary-500 text-white shadow-xs transition-all active:scale-95">
+                        Brokerage &amp; BizDev
+                    </button>
+                    <button type="button" data-tier="2" class="tier-tab py-2 px-2 rounded-xl text-[11px] font-bold text-slate-600 transition-all active:scale-95">
+                        Fractional Exec
+                    </button>
                 </div>
             </div>
 
-            <!-- Capabilities Download Button -->
-            <div class="mt-16 text-center">
-                <a href="MEG_AND_GREG_GROUP_Capabilities.pdf" download="MEG_AND_GREG_GROUP_Capabilities.pdf" target="_blank" class="inline-flex items-center justify-center bg-mgg-navy text-white px-8 py-4 rounded-xl font-bold text-lg hover:bg-mgg-blue transition-all shadow-xl hover:-translate-y-1 border border-mgg-navy hover:border-mgg-blue">
-                    <i class="fa-solid fa-file-pdf text-mgg-yellow text-xl mr-3"></i>
-                    Download Capabilities Statement
-                </a>
-            </div>
-
-        </div>
-    </section>
-
-    <section id="portfolio" class="py-24 bg-white relative overflow-hidden">
-        <!-- Decorative background elements -->
-        <div class="absolute top-0 right-0 -mt-20 -mr-20 w-80 h-80 bg-mgg-yellow/10 rounded-full blur-3xl"></div>
-        <div class="absolute bottom-0 left-0 -mb-20 -ml-20 w-64 h-64 bg-mgg-blue/10 rounded-full blur-3xl"></div>
-        
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-            <div class="flex flex-col lg:flex-row gap-16 items-center">
-                <!-- Left Content -->
-                <div class="lg:w-1/2">
-                    <span class="text-mgg-blue font-bold tracking-wider uppercase text-sm mb-2 block">Our Portfolio</span>
-                    <h2 class="text-4xl md:text-5xl font-extrabold text-mgg-navy mb-6 tracking-tight">Diverse Brands. <br><span class="text-mgg-yellow drop-shadow-sm">Unified Mission.</span></h2>
-                    
-                    <div class="prose prose-lg text-mgg-slate mb-8">
-                        <p>
-                            Meg and Greg Group serves as the central hub for a growing portfolio of specialized service brands. By centralizing leadership and administrative overhead, we empower our subsidiary operations to focus entirely on client execution and service delivery.
-                        </p>
-                        <p>
-                            Our flagship portfolio member, <strong>Lodging Sources</strong>, perfectly exemplifies this model—providing turnkey event, lodging, and catering logistics exclusively for the Federal Government while MGG provides the foundational corporate infrastructure.
-                        </p>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-5 sm:gap-6 items-stretch">
+                <!-- Tier 1 -->
+                <div data-tier-card="0" class="tier-card hidden md:flex rounded-2xl bg-white border border-slate-200 p-6 sm:p-7 flex-col justify-between">
+                    <div>
+                        <h4 class="text-lg font-bold text-slate-900">Digital Infrastructure &amp; Launch</h4>
+                        <div class="my-3">
+                            <span class="text-2xl font-extrabold text-slate-900 mode-title">Modernize or Launch</span>
+                        </div>
+                        <p class="text-slate-500 text-sm mb-5 mode-sub">Fixed-scope web architecture, CRM automation, and SAM.gov readiness.</p>
+                        <ul class="space-y-2.5 text-sm text-slate-600 border-t border-slate-100 pt-5 mb-6">
+                            <li class="flex items-start gap-2.5"><i class="fas fa-check text-primary-500 mt-1"></i><span>Modern web architecture &amp; executive positioning</span></li>
+                            <li class="flex items-start gap-2.5"><i class="fas fa-check text-primary-500 mt-1"></i><span>CRM, intake, &amp; workflow automation setup</span></li>
+                            <li class="flex items-start gap-2.5"><i class="fas fa-check text-primary-500 mt-1"></i><span>SAM.gov, CAGE, &amp; Capability Statement build</span></li>
+                            <li class="flex items-start gap-2.5"><i class="fas fa-check text-primary-500 mt-1"></i><span>Prime vendor portal &amp; due-diligence readiness</span></li>
+                        </ul>
                     </div>
-                    <a href="#contact" class="inline-flex items-center text-mgg-navy font-bold hover:text-mgg-blue transition-colors">
-                        Discuss Portfolio Acquisition <i class="fa-solid fa-arrow-right ml-2"></i>
+                    <a href="#contact" onclick="selectInquiry('a Free Consultation regarding Digital Infrastructure & Business Modernization')" class="block text-center py-3.5 px-5 rounded-xl border border-slate-300 text-slate-800 hover:border-primary-500 hover:text-primary-600 active:bg-slate-50 font-semibold text-sm transition-colors">
+                        Schedule a Free Consultation
                     </a>
                 </div>
 
-                <!-- Right Content -->
-                <div class="lg:w-1/2 w-full">
-                    <div class="bg-mgg-navy p-8 md:p-10 rounded-3xl shadow-2xl border-t-4 border-mgg-yellow relative">
-                        <i class="fa-solid fa-layer-group absolute top-6 right-8 text-5xl text-white/10"></i>
-                        
-                        <h3 class="text-2xl font-bold text-white mb-6">Portfolio Advantages</h3>
-                        
-                        <div class="space-y-6">
-                            <div class="flex items-start">
-                                <div class="bg-mgg-blue/30 p-3 rounded-lg mr-4 shrink-0">
-                                    <i class="fa-solid fa-shield-halved text-mgg-yellow text-xl"></i>
-                                </div>
-                                <div>
-                                    <h4 class="text-white font-semibold text-lg mb-1">Shared Compliance Framework</h4>
-                                    <p class="text-mgg-light/70 text-sm leading-relaxed">All subsidiary brands benefit from our established legal, DCAA, and SAM.gov compliance structures.</p>
-                                </div>
-                            </div>
-
-                            <div class="flex items-start">
-                                <div class="bg-mgg-blue/30 p-3 rounded-lg mr-4 shrink-0">
-                                    <i class="fa-solid fa-users-gear text-mgg-yellow text-xl"></i>
-                                </div>
-                                <div>
-                                    <h4 class="text-white font-semibold text-lg mb-1">Centralized Administration</h4>
-                                    <p class="text-mgg-light/70 text-sm leading-relaxed">HR, payroll, accounting, and IT are managed at the MGG level, allowing brands to stay lean and agile.</p>
-                                </div>
-                            </div>
-
-                            <div class="flex items-start">
-                                <div class="bg-mgg-blue/30 p-3 rounded-lg mr-4 shrink-0">
-                                    <i class="fa-solid fa-link text-mgg-yellow text-xl"></i>
-                                </div>
-                                <div>
-                                    <h4 class="text-white font-semibold text-lg mb-1">Cross-Functional Networking</h4>
-                                    <p class="text-mgg-light/70 text-sm leading-relaxed">Brands within the portfolio frequently collaborate, providing clients with comprehensive, multi-disciplinary solutions.</p>
-                                </div>
-                            </div>
+                <!-- Tier 2 (Primary - Default Active on Mobile) -->
+                <div data-tier-card="1" class="tier-card flex rounded-2xl bg-white border-2 border-primary-500 p-6 sm:p-7 flex-col justify-between shadow-lg relative">
+                    <div class="inline-block self-start px-3 py-1 rounded-lg bg-primary-50 text-primary-700 text-[11px] font-extrabold uppercase tracking-wider mb-3">
+                        Most Requested by CEOs &amp; VPs
+                    </div>
+                    <div>
+                        <h4 class="text-lg font-bold text-slate-900">Contract Brokerage &amp; BizDev</h4>
+                        <div class="my-3">
+                            <span class="text-2xl font-extrabold text-slate-900 mode-title">Pipeline &amp; RFI / RFP Capture</span>
                         </div>
+                        <p class="text-slate-500 text-sm mb-5 mode-sub">Solicitation-specific brokerage, BizDev outreach, and bid submission.</p>
+                        <ul class="space-y-2.5 text-sm text-slate-600 border-t border-slate-100 pt-5 mb-6">
+                            <li class="flex items-start gap-2.5"><i class="fas fa-check text-primary-500 mt-1"></i><span>Targeted RFI, RFP &amp; RFQ opportunity sourcing</span></li>
+                            <li class="flex items-start gap-2.5"><i class="fas fa-check text-primary-500 mt-1"></i><span>Direct B2B &amp; prime buyer business development</span></li>
+                            <li class="flex items-start gap-2.5"><i class="fas fa-check text-primary-500 mt-1"></i><span>Complete proposal &amp; pricing package assembly</span></li>
+                            <li class="flex items-start gap-2.5"><i class="fas fa-check text-primary-500 mt-1"></i><span>Contracting officer &amp; prime liaison</span></li>
+                        </ul>
+                    </div>
+                    <a href="#contact" onclick="selectInquiry('a Free Consultation regarding Contract Brokerage & Teaming')" class="block text-center py-3.5 px-5 rounded-xl bg-primary-500 hover:bg-primary-600 active:bg-primary-700 text-white font-bold text-sm transition-colors shadow-sm">
+                        Schedule a Free Consultation
+                    </a>
+                </div>
+
+                <!-- Tier 3 -->
+                <div data-tier-card="2" class="tier-card hidden md:flex rounded-2xl bg-white border border-slate-200 p-6 sm:p-7 flex-col justify-between">
+                    <div>
+                        <h4 class="text-lg font-bold text-slate-900">Fractional Procurement &amp; Growth</h4>
+                        <div class="my-3">
+                            <span class="text-2xl font-extrabold text-slate-900 mode-title">Pre-Submission Red Team</span>
+                        </div>
+                        <p class="text-slate-500 text-sm mb-5 mode-sub">Targeted pricing, margin, and FAR/DFARS compliance review.</p>
+                        <ul class="space-y-2.5 text-sm text-slate-600 border-t border-slate-100 pt-5 mb-6">
+                            <li class="flex items-start gap-2.5"><i class="fas fa-check text-primary-500 mt-1"></i><span>Go/No-Go bid qualification &amp; growth roadmap</span></li>
+                            <li class="flex items-start gap-2.5"><i class="fas fa-check text-primary-500 mt-1"></i><span>Subcontractor &amp; material supplier sourcing</span></li>
+                            <li class="flex items-start gap-2.5"><i class="fas fa-check text-primary-500 mt-1"></i><span>Continuous digital &amp; operational modernization</span></li>
+                            <li class="flex items-start gap-2.5"><i class="fas fa-check text-primary-500 mt-1"></i><span>Direct support for CEOs, VPs &amp; Operations</span></li>
+                        </ul>
+                    </div>
+                    <a href="#contact" onclick="selectInquiry('a Free Consultation regarding Fractional Procurement & Growth Leadership')" class="block text-center py-3.5 px-5 rounded-xl border border-slate-300 text-slate-800 hover:border-primary-500 hover:text-primary-600 active:bg-slate-50 font-semibold text-sm transition-colors">
+                        Schedule a Free Consultation
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Firm & Leadership Section -->
+    <section id="about" class="py-12 md:py-24 bg-slate-50 border-y border-slate-100 transition-colors">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+                <div class="lg:col-span-7 space-y-4">
+                    <span class="text-xs font-bold uppercase tracking-wider text-primary-600">About MEG AND GREG GROUP, LLC</span>
+                    <h2 class="text-2xl sm:text-4xl font-extrabold text-slate-900">Procurement Execution Meets Modern Business Architecture</h2>
+                    <p class="text-slate-600 text-base leading-relaxed">
+                        Most capable commercial manufacturers, suppliers, and facilities operators miss out on lucrative federal and enterprise contracts—either because public-sector acquisition is buried in compliance jargon, or because their digital presence and internal systems look stuck in 2008.
+                    </p>
+                    <p class="text-slate-600 text-base leading-relaxed">
+                        Led by Founder, CEO &amp; Procurement Director <a href="https://meganfrench.tech/" target="_blank" rel="noopener noreferrer" class="font-semibold text-primary-600 hover:text-primary-700 underline decoration-primary-300 underline-offset-4 transition-colors">Megan French</a>, <strong>MEG AND GREG GROUP, LLC</strong> operates directly inside the federal contracting lifecycle every day. We bridge the gap between operational readiness and contract capture—modernizing legacy systems (or launching new ventures from the ground up) and guiding partner firms from first RFI to prime award.
+                    </p>
+                    <div class="pt-1">
+                        <a href="https://meganfrench.tech/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 text-sm font-bold text-slate-900 hover:text-primary-600 transition-colors group">
+                            <span>Executive Profile: Megan French (meganfrench.tech)</span>
+                            <i class="fas fa-arrow-up-right-from-square text-xs text-primary-500 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-5 grid grid-cols-1 gap-3.5">
+                    <div class="p-5 rounded-2xl bg-white border border-slate-200/80">
+                        <h3 class="text-lg font-extrabold text-slate-900">Federal &amp; Prime Contract Capture</h3>
+                        <p class="text-xs sm:text-sm text-slate-600 mt-1">Compliant RFI/RFP brokerage for manufacturing, aerospace, and facilities leaders.</p>
+                    </div>
+                    <div class="p-5 rounded-2xl bg-white border border-slate-200/80">
+                        <h3 class="text-lg font-extrabold text-slate-900">Digital Infrastructure &amp; Modernization</h3>
+                        <p class="text-xs sm:text-sm text-slate-600 mt-1">Modern web platforms, automated workflows, and launch systems for new or legacy firms.</p>
+                    </div>
+                    <div class="p-5 rounded-2xl bg-white border border-slate-200/80">
+                        <h3 class="text-lg font-extrabold text-slate-900">Strategic Business Development</h3>
+                        <p class="text-xs sm:text-sm text-slate-600 mt-1">Direct buyer outreach, teaming partnerships, and scalable revenue architecture.</p>
                     </div>
                 </div>
             </div>
         </div>
     </section>
 
-    <section id="contact" class="py-24 bg-[#0B1320]">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex flex-col lg:flex-row rounded-2xl overflow-hidden shadow-2xl">
-                <!-- Left Panel - Info -->
-                <div class="lg:w-1/3 bg-mgg-navy p-10 md:p-12 text-white flex flex-col justify-center relative">
-                    <!-- Subtle background decoration -->
-                    <div class="absolute top-0 right-0 -mt-10 -mr-10 w-40 h-40 bg-mgg-blue/10 rounded-full blur-2xl"></div>
-                    
-                    <h2 class="text-3xl md:text-4xl font-extrabold mb-6 relative z-10">Get in Touch</h2>
-                    <p class="text-mgg-light/80 leading-relaxed mb-12 relative z-10 text-sm md:text-base">
-                        Whether you are an agency seeking a reliable contracting partner, inquiring about a teaming agreement, or exploring our logistics brokerage services, we are ready to connect.
-                    </p>
-                    
-                    <div class="space-y-8 relative z-10">
-                        <div class="flex items-start">
-                            <i class="fa-solid fa-location-dot text-red-500 mt-1 text-xl w-8"></i>
-                            <div>
-                                <h4 class="font-bold text-white mb-1">Headquarters</h4>
-                                <p class="text-mgg-light/70 text-sm">1985 W Henderson Road #2065<br>Columbus, OH 43220</p>
+    <!-- Contact Section (Formspree Integrated) -->
+    <section id="contact" class="py-12 md:py-24 transition-colors">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6">
+            <div class="rounded-3xl overflow-hidden shadow-xl border border-slate-200 grid grid-cols-1 lg:grid-cols-12">
+                <!-- Left Info Panel -->
+                <div class="lg:col-span-5 bg-slate-900 text-white p-7 sm:p-10 flex flex-col justify-between">
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-wider text-indigo-400">Direct Inquiry</span>
+                        <h3 class="text-2xl sm:text-3xl font-extrabold mt-2 mb-3">Discuss a Contract, Growth Initiative, or System Build</h3>
+                        <p class="text-slate-300 text-sm leading-relaxed mb-8">
+                            Share your company's capabilities, target solicitation, or digital modernization goals. Inquiries route directly to our executive desk.
+                        </p>
+
+                        <div class="space-y-4 text-sm">
+                            <button type="button" onclick="copyEmail()" class="w-full flex items-center justify-between p-3.5 rounded-2xl bg-slate-800 hover:bg-slate-700/80 active:scale-[0.99] transition-all text-left group">
+                                <div class="flex items-center gap-3">
+                                    <i class="fas fa-envelope text-indigo-400"></i>
+                                    <span class="text-slate-100 font-medium">business@meganfrench.tech</span>
+                                </div>
+                                <span class="text-xs font-semibold text-indigo-400 group-hover:underline">Copy</span>
+                            </button>
+
+                            <div class="flex items-center gap-3 p-3.5 rounded-2xl bg-slate-800/60 text-slate-300">
+                                <i class="fas fa-globe-americas text-indigo-400"></i>
+                                <span>Serving U.S. Commercial &amp; Federal Contractors</span>
                             </div>
+
+                            <a href="https://meganfrench.tech/" target="_blank" rel="noopener noreferrer" class="w-full flex items-center justify-between p-3.5 rounded-2xl bg-slate-800/60 hover:bg-slate-800 transition-colors text-slate-200">
+                                <div class="flex items-center gap-3">
+                                    <i class="fas fa-user-tie text-indigo-400"></i>
+                                    <span>Megan French &mdash; CEO &amp; Procurement Director</span>
+                                </div>
+                                <i class="fas fa-arrow-up-right-from-square text-xs text-slate-400"></i>
+                            </a>
                         </div>
-                        
-                        <div class="flex items-start">
-                            <i class="fa-solid fa-envelope text-red-500 mt-1 text-xl w-8"></i>
-                            <div>
-                                <h4 class="font-bold text-white mb-1">General Inquiries</h4>
-                                <a href="mailto:inquiries@megandgreg.us" class="text-mgg-light/70 text-sm hover:text-white transition-colors">inquiries@megandgreg.us</a>
-                            </div>
-                        </div>
-                        
-                        <div class="flex items-start">
-                            <i class="fa-solid fa-shield-halved text-red-500 mt-1 text-xl w-8"></i>
-                            <div>
-                                <h4 class="font-bold text-white mb-1">B2B / B2G Operations</h4>
-                                <p class="text-mgg-light/70 text-sm">SAM.gov Registered</p>
-                            </div>
-                        </div>
+                    </div>
+
+                    <div class="pt-8 mt-8 border-t border-slate-800 flex items-center gap-3">
+                        <a href="https://www.linkedin.com/in/mflogistics" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" class="w-11 h-11 rounded-xl bg-slate-800 hover:bg-primary-500 flex items-center justify-center transition-colors">
+                            <i class="fab fa-linkedin-in text-base"></i>
+                        </a>
+                        <a href="https://meganfrench.tech/" target="_blank" rel="noopener noreferrer" aria-label="meganfrench.tech" class="w-11 h-11 rounded-xl bg-slate-800 hover:bg-primary-500 flex items-center justify-center transition-colors">
+                            <i class="fas fa-globe text-base"></i>
+                        </a>
+                        <a href="mailto:business@meganfrench.tech" aria-label="Email" class="w-11 h-11 rounded-xl bg-slate-800 hover:bg-primary-500 flex items-center justify-center transition-colors">
+                            <i class="fas fa-envelope text-base"></i>
+                        </a>
                     </div>
                 </div>
 
-                <!-- Right Panel - Form -->
-                <div class="lg:w-2/3 bg-white p-10 md:p-12">
-                    <form id="contact-form" class="space-y-6">
-                        
-                        <!-- Row 1 -->
-                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <!-- Right Formspree AJAX Form -->
+                <div class="lg:col-span-7 bg-white p-7 sm:p-10">
+                    <form id="contactForm" action="https://formspree.io/f/xeagadpj" method="POST" class="space-y-4">
+                        <input type="hidden" name="_subject" value="New Executive Inquiry from megandgreggroup.com">
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                             <div>
-                                <label class="block text-sm font-bold text-gray-700 mb-2">Full Name <span class="text-red-500">*</span></label>
-                                <input type="text" name="Full_Name" data-fs-field class="w-full px-4 py-3 rounded-md border border-gray-300 focus:ring-2 focus:ring-mgg-navy focus:border-mgg-navy outline-none transition-all" required placeholder="Jane Doe">
-                                <span data-fs-error="Full_Name" class="text-red-500 text-xs mt-1 block"></span>
+                                <label for="name" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">Your Name &amp; Title</label>
+                                <input type="text" id="name" name="name" placeholder="John Doe, VP Operations" required
+                                    class="w-full px-4 py-3.5 rounded-xl border border-slate-200 bg-slate-50/50 text-slate-900 text-base sm:text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent transition-all">
                             </div>
                             <div>
-                                <label class="block text-sm font-bold text-gray-700 mb-2">Email Address <span class="text-red-500">*</span></label>
-                                <input type="email" name="Email" data-fs-field class="w-full px-4 py-3 rounded-md border border-gray-300 focus:ring-2 focus:ring-mgg-navy focus:border-mgg-navy outline-none transition-all" required placeholder="jane@example.com">
-                                <span data-fs-error="Email" class="text-red-500 text-xs mt-1 block"></span>
+                                <label for="email" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">Work Email</label>
+                                <input type="email" id="email" name="email" placeholder="john@company.com" required
+                                    class="w-full px-4 py-3.5 rounded-xl border border-slate-200 bg-slate-50/50 text-slate-900 text-base sm:text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent transition-all">
                             </div>
                         </div>
 
-                        <!-- Row 2 -->
-                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                             <div>
-                                <label class="block text-sm font-bold text-gray-700 mb-2">Company / Organization <span class="text-red-500">*</span></label>
-                                <input type="text" name="Company" data-fs-field class="w-full px-4 py-3 rounded-md border border-gray-300 focus:ring-2 focus:ring-mgg-navy focus:border-mgg-navy outline-none transition-all" required placeholder="Company Name">
-                                <span data-fs-error="Company" class="text-red-500 text-xs mt-1 block"></span>
+                                <label for="company" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">Company Name</label>
+                                <input type="text" id="company" name="company" placeholder="Acme Manufacturing LLC"
+                                    class="w-full px-4 py-3.5 rounded-xl border border-slate-200 bg-slate-50/50 text-slate-900 text-base sm:text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent transition-all">
                             </div>
                             <div>
-                                <label class="block text-sm font-bold text-gray-700 mb-2">Phone Number</label>
-                                <input type="tel" name="Phone" data-fs-field class="w-full px-4 py-3 rounded-md border border-gray-300 focus:ring-2 focus:ring-mgg-navy focus:border-mgg-navy outline-none transition-all" placeholder="(555) 123-4567">
-                                <span data-fs-error="Phone" class="text-red-500 text-xs mt-1 block"></span>
-                            </div>
-                        </div>
-
-                        <!-- Row 3: Gray Box for Contracting Info -->
-                        <div class="bg-gray-50 p-6 rounded-lg border border-gray-100 grid grid-cols-1 md:grid-cols-2 gap-6">
-                            <div>
-                                <label class="block text-sm font-bold text-gray-700 mb-2">UEI <span class="text-gray-400 font-normal">(If applicable)</span></label>
-                                <input type="text" name="UEI" data-fs-field class="w-full px-4 py-3 rounded-md border border-gray-300 focus:ring-2 focus:ring-mgg-navy focus:border-mgg-navy outline-none transition-all" placeholder="12-character alphanumeric">
-                            </div>
-                            <div>
-                                <label class="block text-sm font-bold text-gray-700 mb-2">CAGE Code <span class="text-gray-400 font-normal">(If applicable)</span></label>
-                                <input type="text" name="CAGE_Code" data-fs-field class="w-full px-4 py-3 rounded-md border border-gray-300 focus:ring-2 focus:ring-mgg-navy focus:border-mgg-navy outline-none transition-all" placeholder="5-character code">
+                                <label for="sector" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">Primary Focus</label>
+                                <select id="sector" name="sector"
+                                    class="w-full px-4 py-3.5 rounded-xl border border-slate-200 bg-slate-50/50 text-slate-900 text-base sm:text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent transition-all">
+                                    <option value="Federal / Prime Contract Brokerage">Federal / Prime Contract Brokerage</option>
+                                    <option value="Digital Infrastructure & Modernization">Digital Infrastructure &amp; Modernization</option>
+                                    <option value="B2B Business Development">B2B Business Development</option>
+                                    <option value="New Venture Launch">New Venture Launch</option>
+                                    <option value="Fractional Procurement Leadership">Fractional Procurement Leadership</option>
+                                </select>
                             </div>
                         </div>
 
-                        <!-- Nature of Inquiry -->
                         <div>
-                            <label class="block text-sm font-bold text-gray-700 mb-4">Nature of Inquiry (Select all that apply) <span class="text-red-500">*</span></label>
-                            <div class="grid grid-cols-1 md:grid-cols-2 gap-y-4 gap-x-6" id="checkbox-group">
-                                <label class="flex items-center space-x-3 cursor-pointer group">
-                                    <input type="checkbox" name="Nature_of_Inquiry[]" value="DoD Logistics Brokerage" class="w-5 h-5 text-mgg-navy border-gray-300 rounded focus:ring-mgg-navy cursor-pointer">
-                                    <span class="text-sm font-semibold text-gray-700 group-hover:text-mgg-navy transition-colors">DoD Logistics Brokerage</span>
-                                </label>
-                                <label class="flex items-center space-x-3 cursor-pointer group">
-                                    <input type="checkbox" name="Nature_of_Inquiry[]" value="Teaming Agreement" class="w-5 h-5 text-mgg-navy border-gray-300 rounded focus:ring-mgg-navy cursor-pointer">
-                                    <span class="text-sm font-semibold text-gray-700 group-hover:text-mgg-navy transition-colors">Teaming Agreement</span>
-                                </label>
-                                <label class="flex items-center space-x-3 cursor-pointer group">
-                                    <input type="checkbox" name="Nature_of_Inquiry[]" value="Federal Contracting Services" class="w-5 h-5 text-mgg-navy border-gray-300 rounded focus:ring-mgg-navy cursor-pointer">
-                                    <span class="text-sm font-semibold text-gray-700 group-hover:text-mgg-navy transition-colors">Federal Contracting Services</span>
-                                </label>
-                                <label class="flex items-center space-x-3 cursor-pointer group">
-                                    <input type="checkbox" name="Nature_of_Inquiry[]" value="Veteran Preferential Hiring" class="w-5 h-5 text-mgg-navy border-gray-300 rounded focus:ring-mgg-navy cursor-pointer">
-                                    <span class="text-sm font-semibold text-gray-700 group-hover:text-mgg-navy transition-colors">Veteran Preferential Hiring</span>
-                                </label>
-                                <label class="flex items-center space-x-3 cursor-pointer group">
-                                    <input type="checkbox" name="Nature_of_Inquiry[]" value="Portfolio Brands" class="w-5 h-5 text-mgg-navy border-gray-300 rounded focus:ring-mgg-navy cursor-pointer">
-                                    <span class="text-sm font-semibold text-gray-700 group-hover:text-mgg-navy transition-colors">Portfolio Brands</span>
-                                </label>
-                                <label class="flex items-center space-x-3 cursor-pointer group">
-                                    <input type="checkbox" name="Nature_of_Inquiry[]" value="Other Request" class="w-5 h-5 text-mgg-navy border-gray-300 rounded focus:ring-mgg-navy cursor-pointer">
-                                    <span class="text-sm font-semibold text-gray-700 group-hover:text-mgg-navy transition-colors">Other Request</span>
-                                </label>
-                            </div>
+                            <label for="message" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">Project, Solicitation, or Growth Summary</label>
+                            <textarea id="message" name="message" rows="4" placeholder="Tell us about your capabilities, target contracts, or digital modernization needs..." required
+                                class="w-full px-4 py-3.5 rounded-xl border border-slate-200 bg-slate-50/50 text-slate-900 text-base sm:text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent transition-all"></textarea>
                         </div>
 
-                        <!-- Additional Context -->
-                        <div>
-                            <label class="block text-sm font-bold text-gray-700 mb-2">Additional Context</label>
-                            <textarea name="Additional_Context" data-fs-field rows="3" class="w-full px-4 py-3 rounded-md border border-gray-300 focus:ring-2 focus:ring-mgg-navy focus:border-mgg-navy outline-none transition-all" placeholder="Provide context, solicitation numbers, or specific requirements here..."></textarea>
-                            <span data-fs-error="Additional_Context" class="text-red-500 text-xs mt-1 block"></span>
-                        </div>
-                        
-                        <!-- Submit Button -->
-                        <button type="submit" data-fs-submit-btn class="w-full bg-[#11243D] text-white font-bold py-4 rounded-md hover:bg-black transition-colors shadow-md flex items-center justify-center space-x-2 disabled:opacity-75 disabled:cursor-wait">
-                            <span>Submit Secure Inquiry</span>
-                            <i class="fa-solid fa-paper-plane"></i>
+                        <button type="submit" id="submitBtn" class="w-full py-4 px-6 rounded-2xl bg-primary-500 hover:bg-primary-600 active:scale-[0.99] text-white font-bold text-base shadow-md shadow-primary-500/20 transition-all">
+                            Schedule a Free Consultation
                         </button>
-
-                        <!-- Form Status Messages -->
-                        <div data-fs-success class="bg-green-50 border border-green-200 text-green-700 px-4 py-4 rounded-md mt-4 shadow-sm" style="display: none;">
-                            <strong class="font-bold"><i class="fa-solid fa-circle-check mr-2"></i></strong>
-                            <span class="block sm:inline">Thank you. Your detailed inquiry has been received securely.</span>
-                        </div>
-
-                        <div data-fs-error class="bg-red-50 border border-red-200 text-red-700 px-4 py-4 rounded-md mt-4 shadow-sm" style="display: none;">
-                            <strong class="font-bold"><i class="fa-solid fa-triangle-exclamation mr-2"></i>Error:</strong>
-                            <span class="block sm:inline"> There was a problem submitting your information. Please try again.</span>
-                        </div>
-                        
-                        <!-- Custom Checkbox Error Message -->
-                        <div id="custom-checkbox-error" class="bg-red-50 border border-red-200 text-red-700 px-4 py-4 rounded-md mt-4 shadow-sm hidden">
-                            <strong class="font-bold"><i class="fa-solid fa-triangle-exclamation mr-2"></i></strong>
-                            <span class="block sm:inline">Please select at least one Nature of Inquiry option before submitting.</span>
-                        </div>
                     </form>
                 </div>
             </div>
         </div>
     </section>
 
-    <footer class="bg-gray-900 text-gray-300 py-16 border-t-[6px] border-mgg-blue">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-12">
-                <!-- Footer Branding -->
-                <div class="col-span-1 md:col-span-2 lg:col-span-2">
-                    <a href="#" class="flex items-center mb-6">
-                        <img src="MGGLogodark.png" onerror="this.src='https://placehold.co/100x100/111827/FFFFFF?text=MGG'" alt="Meg and Greg Group Logo" class="h-16 w-auto mr-4">
-                    </a>
-                    <p class="text-gray-400 text-sm max-w-md leading-relaxed">
-                        Meg and Greg Group provides comprehensive strategic consulting, project management, and logistical solutions designed to empower your business.
-                    </p>
-                </div>
-
-                <!-- Quick Links -->
-                <div>
-                    <h4 class="text-lg font-bold text-white mb-6">Quick Links</h4>
-                    <ul class="space-y-3 text-sm">
-                        <li><a href="#services" class="hover:text-mgg-yellow transition-colors">Our Services</a></li>
-                        <li><a href="#about" class="hover:text-mgg-yellow transition-colors">About Us</a></li>
-                        <li><a href="#contact" class="hover:text-mgg-yellow transition-colors">Contact</a></li>
-                        <li><a href="#" class="hover:text-mgg-yellow transition-colors">Privacy Policy</a></li>
-                    </ul>
-                </div>
-
-                <!-- Connect -->
-                <div>
-                    <h4 class="text-lg font-bold text-white mb-6">Connect</h4>
-                    <div class="flex space-x-5">
-                        <a href="https://linkedin.com/company/meg-greg-group" target="_blank" rel="noopener noreferrer" class="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center hover:bg-mgg-blue hover:text-white transition-all"><i class="fa-brands fa-linkedin-in"></i></a>
-                        <a href="mailto:inquiries@megandgreg.us" class="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center hover:bg-mgg-blue hover:text-white transition-all"><i class="fa-solid fa-envelope"></i></a>
+    <!-- Footer -->
+    <footer class="bg-slate-900 text-slate-400 pt-12 pb-12 border-t border-slate-800">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
+            <div class="flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-6">
+                <!-- MEG AND GREG GROUP, LLC Vector Logo + Brand -->
+                <a href="#hero" aria-label="MEG AND GREG GROUP, LLC" class="inline-flex items-center gap-3.5 group">
+                    <svg class="h-12 w-12 shrink-0 transition-transform duration-200 group-hover:scale-105" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="MEG AND GREG GROUP, LLC Logo">
+                        <circle cx="100" cy="100" r="94" stroke="#94a3b8" stroke-opacity="0.35" stroke-width="1.5"/>
+                        <path d="M22 65 L95 25 L175 68 L155 155 L52 165 Z" stroke="#94a3b8" stroke-opacity="0.28" stroke-width="1.2"/>
+                        <path d="M40 35 L145 170 M162 35 L38 152 M100 6 L100 194 M8 100 L192 100" stroke="#94a3b8" stroke-opacity="0.25" stroke-width="1.2"/>
+                        <circle cx="95" cy="25" r="3" fill="#94a3b8" fill-opacity="0.5"/>
+                        <circle cx="155" cy="155" r="3" fill="#94a3b8" fill-opacity="0.5"/>
+                        <circle cx="52" cy="165" r="3" fill="#94a3b8" fill-opacity="0.5"/>
+                        <text x="100" y="106" text-anchor="middle" fill="#FFFFFF" font-family="Inter, sans-serif" font-weight="900" font-size="48" letter-spacing="2">M.E.G.</text>
+                        <text x="100" y="138" text-anchor="middle" fill="#4f74a8" font-family="Inter, sans-serif" font-weight="900" font-size="31" letter-spacing="1.5">G.R.E.G</text>
+                        <text x="142" y="157" text-anchor="middle" fill="#4f74a8" font-family="Inter, sans-serif" font-weight="800" font-size="16">group</text>
+                        <circle cx="172" cy="153" r="4" fill="#eab308"/>
+                    </svg>
+                    <div class="text-left">
+                        <span class="block text-base sm:text-lg font-extrabold tracking-tight text-white">
+                            MEG AND GREG GROUP, LLC
+                        </span>
+                        <span class="block text-xs text-slate-400 mt-0.5">Federal Contracting &bull; Prime Brokerage &bull; Digital Infrastructure</span>
                     </div>
-                </div>
+                </a>
+
+                <span class="hidden sm:block h-8 w-px bg-slate-800"></span>
+
+                <a href="https://meganfrench.tech/" target="_blank" rel="noopener noreferrer" class="text-left group">
+                    <span class="block text-[11px] font-bold uppercase tracking-wider text-slate-300 group-hover:text-white transition-colors">Executive Leadership</span>
+                    <span class="block text-xs text-slate-500 group-hover:text-indigo-400 transition-colors">meganfrench.tech &rarr;</span>
+                </a>
             </div>
-            
-            <div class="pt-8 border-t border-gray-800 text-center md:text-left text-sm text-gray-500 flex flex-col md:flex-row justify-between items-center">
-                <p>&copy; 2026 Meg and Greg Group LLC. All rights reserved.</p>
-                <p class="mt-4 md:mt-0">Designed for Growth.</p>
+
+            <div class="text-xs text-slate-500">
+                &copy; <span id="year"></span> MEG AND GREG GROUP, LLC. All rights reserved.
             </div>
         </div>
     </footer>
 
-    <!-- Formspree Vanilla JS SDK & Custom Checkbox Validation -->
+    <!-- Interactive Logic -->
     <script>
-        // 1. Initialize Formspree
-        window.formspree = window.formspree || function () { (formspree.q = formspree.q || []).push(arguments); };
-        formspree('initForm', { formElement: '#contact-form', formId: 'mqpzzkop' });
-        
-        // 2. Custom validation to ensure at least one checkbox is selected
-        const form = document.getElementById('contact-form');
-        const checkboxes = document.querySelectorAll('input[name="Nature_of_Inquiry[]"]');
-        const checkboxError = document.getElementById('custom-checkbox-error');
+        function showToast(message, type = 'success') {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            const bgColor = type === 'success' ? 'bg-slate-900 border-emerald-500' : 'bg-red-900 border-red-500';
+            const icon = type === 'success' ? '<i class="fas fa-check-circle text-emerald-400"></i>' : '<i class="fas fa-exclamation-circle text-red-400"></i>';
 
-        form.addEventListener('submit', function(e) {
-            let isChecked = false;
-            checkboxes.forEach(function(checkbox) {
-                if (checkbox.checked) isChecked = true;
-            });
+            toast.className = `pointer-events-auto flex items-center gap-3 px-4 py-3.5 rounded-2xl border-l-4 text-white text-sm shadow-2xl transition-all duration-300 transform translate-y-2 opacity-0 ${bgColor}`;
+            toast.innerHTML = `${icon}<span>${message}</span>`;
 
-            if (!isChecked) {
-                e.preventDefault(); // Stop form submission
-                e.stopImmediatePropagation(); // Prevent Formspree from taking over if invalid
-                checkboxError.classList.remove('hidden');
-            } else {
-                checkboxError.classList.add('hidden');
-            }
-        });
+            container.appendChild(toast);
+            requestAnimationFrame(() => toast.classList.remove('translate-y-2', 'opacity-0'));
 
-        // Hide custom error when user clicks a checkbox
-        checkboxes.forEach(function(checkbox) {
-            checkbox.addEventListener('change', function() {
-                checkboxError.classList.add('hidden');
-            });
-        });
+            setTimeout(() => {
+                toast.classList.add('translate-y-2', 'opacity-0');
+                setTimeout(() => toast.remove(), 300);
+            }, 3800);
+        }
 
-        // 3. Mobile Menu Toggle Logic
-        const mobileMenuButton = document.getElementById('mobile-menu-button');
-        const mobileMenu = document.getElementById('mobile-menu');
-        const mobileIcon = mobileMenuButton.querySelector('i');
-        const mobileLinks = document.querySelectorAll('.mobile-link');
+        function copyEmail() {
+            const email = 'business@meganfrench.tech';
+            const tempInput = document.createElement('input');
+            tempInput.value = email;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            document.execCommand('copy');
+            document.body.removeChild(tempInput);
+            showToast('Copied business@meganfrench.tech to clipboard');
+        }
 
-        function toggleMobileMenu() {
-            mobileMenu.classList.toggle('hidden');
-            if (mobileMenu.classList.contains('hidden')) {
-                mobileIcon.classList.remove('fa-xmark');
-                mobileIcon.classList.add('fa-bars');
-            } else {
-                mobileIcon.classList.remove('fa-bars');
-                mobileIcon.classList.add('fa-xmark');
+        function selectInquiry(topic) {
+            const messageBox = document.getElementById('message');
+            if (messageBox) {
+                messageBox.value = `Hello MEG AND GREG GROUP, I'd like to schedule ${topic}. `;
+                setTimeout(() => messageBox.focus(), 400);
             }
         }
 
-        mobileMenuButton.addEventListener('click', toggleMobileMenu);
+        document.addEventListener('DOMContentLoaded', () => {
+            document.getElementById('year').textContent = new Date().getFullYear();
 
-        // Close the mobile menu when a link is clicked
-        mobileLinks.forEach(link => {
-            link.addEventListener('click', () => {
-                if (!mobileMenu.classList.contains('hidden')) {
-                    toggleMobileMenu();
+            /* 1. Sticky Navbar Elevation & Mobile Bottom Nav Active Tracking */
+            const navbar = document.getElementById('navbar');
+            const mobileNavLinks = document.querySelectorAll('.mobile-nav-link');
+            const mobileNavIndicator = document.getElementById('mobile-nav-indicator');
+            const trackedSections = ['expertise', 'process', 'engagement', 'about', 'contact']
+                .map(id => document.getElementById(id))
+                .filter(Boolean);
+
+            function setActiveMobileTab(activeId, triggerPulse = false) {
+                let activeIndex = -1;
+
+                mobileNavLinks.forEach((link, idx) => {
+                    const isMatch = link.getAttribute('data-nav-target') === activeId;
+                    const icon = link.querySelector('i');
+                    if (isMatch) {
+                        activeIndex = idx;
+                        link.classList.add('text-primary-600');
+                        link.classList.remove('text-slate-500');
+                        if (icon) icon.classList.add('-translate-y-0.5', 'scale-110');
+                    } else {
+                        link.classList.remove('text-primary-600');
+                        link.classList.add('text-slate-500');
+                        if (icon) icon.classList.remove('-translate-y-0.5', 'scale-110');
+                    }
+                });
+
+                if (mobileNavIndicator) {
+                    if (activeIndex >= 0) {
+                        mobileNavIndicator.style.opacity = '1';
+                        mobileNavIndicator.style.transform = `translateX(${activeIndex * 100}%)`;
+                    } else {
+                        mobileNavIndicator.style.opacity = '0';
+                    }
                 }
+
+                if (triggerPulse && activeId) {
+                    const targetEl = document.getElementById(activeId);
+                    if (targetEl) {
+                        targetEl.classList.remove('section-engaged');
+                        void targetEl.offsetWidth;
+                        targetEl.classList.add('section-engaged');
+                    }
+                }
+            }
+
+            mobileNavLinks.forEach(link => {
+                link.addEventListener('click', (e) => {
+                    const targetId = link.getAttribute('data-nav-target');
+                    const targetEl = document.getElementById(targetId);
+                    if (targetEl) {
+                        e.preventDefault();
+                        if (navigator.vibrate) navigator.vibrate(12);
+                        setActiveMobileTab(targetId, true);
+                        const navHeight = navbar ? navbar.offsetHeight : 64;
+                        const topPos = targetEl.getBoundingClientRect().top + window.scrollY - navHeight - 6;
+                        window.scrollTo({ top: Math.max(0, topPos), behavior: 'smooth' });
+                        history.replaceState(null, '', `#${targetId}`);
+                    }
+                });
             });
+
+            function updateScrollState() {
+                if (window.scrollY > 12) {
+                    navbar.classList.add('shadow-sm');
+                } else {
+                    navbar.classList.remove('shadow-sm');
+                }
+
+                const scrollCheck = window.scrollY + (window.innerHeight * 0.35);
+                let currentId = null;
+
+                if ((window.innerHeight + window.scrollY) >= document.body.offsetHeight - 60) {
+                    currentId = 'contact';
+                } else {
+                    for (const sec of trackedSections) {
+                        if (scrollCheck >= sec.offsetTop) {
+                            currentId = sec.id;
+                        }
+                    }
+                }
+                setActiveMobileTab(currentId, false);
+            }
+
+            window.addEventListener('scroll', updateScrollState, { passive: true });
+            updateScrollState();
+
+            /* 2. Hero Interactive Objective Switcher */
+            const pillarTabs = document.querySelectorAll('.pillar-tab');
+            const pillarBadge = document.getElementById('pillar-badge');
+            const pillarMetric = document.getElementById('pillar-metric');
+            const pillarHeading = document.getElementById('pillar-heading');
+            const pillarDesc = document.getElementById('pillar-desc');
+            const pillarCta = document.getElementById('pillar-cta');
+
+            const pillarData = {
+                contracts: {
+                    badge: 'Manufacturing, Aerospace & Facilities',
+                    metric: 'RFI • RFP • Subcontracting',
+                    heading: 'Turn Shop & Field Capacity Into Awarded Federal and Prime Contracts',
+                    desc: 'Our team sources qualified solicitations, positions your company early during RFI/Sources Sought stages, assembles compliant FAR/DFARS proposal packages, and brokers direct relationships with prime buyers.',
+                    inquiry: 'a Free Consultation regarding Federal & Prime Contract Brokerage'
+                },
+                infrastructure: {
+                    badge: 'Legacy Modernization & Systems Architecture',
+                    metric: 'Web • CRM • Vendor Portals',
+                    heading: 'Upgrade Outdated Systems to Pass Prime & Enterprise Due Diligence',
+                    desc: 'We overhaul legacy websites, quoting pipelines, CRM systems, and executive capability decks so institutional buyers immediately see an operational partner ready for scale.',
+                    inquiry: 'a Free Consultation regarding Digital Infrastructure & Modernization'
+                },
+                bizdev: {
+                    badge: 'B2B & Public-Sector Growth',
+                    metric: 'Pipeline • Teaming • Outreach',
+                    heading: 'Build a Repeatable Pipeline of High-Margin Commercial & Prime Deals',
+                    desc: 'We execute targeted decision-maker outreach, negotiate strategic teaming agreements, and establish structured B2B business development engines that replace inconsistent referrals.',
+                    inquiry: 'a Free Consultation regarding Strategic Business Development'
+                },
+                launch: {
+                    badge: 'Zero-to-One Entity & Division Launch',
+                    metric: 'SAM.gov • Brand • Go-To-Market',
+                    heading: 'Stand Up a New Company or Specialized Division Ready to Bid',
+                    desc: 'From entity positioning, SAM.gov/CAGE setup, and digital stack deployment to initial outbound market entry, we build the commercial and compliance foundation from day one.',
+                    inquiry: 'a Free Consultation regarding a New Venture Launch'
+                }
+            };
+
+            pillarTabs.forEach(tab => {
+                tab.addEventListener('click', () => {
+                    const key = tab.getAttribute('data-pillar');
+                    const data = pillarData[key];
+                    if (!data) return;
+
+                    pillarTabs.forEach(t => {
+                        const isSelected = t === tab;
+                        const icon = t.querySelector('i');
+                        const dot = t.querySelector('.pillar-dot');
+                        t.setAttribute('aria-selected', String(isSelected));
+
+                        if (isSelected) {
+                            t.classList.add('border-2', 'border-primary-500', 'bg-primary-50/60', 'text-slate-900');
+                            t.classList.remove('border', 'border-slate-200', 'bg-slate-50/60', 'text-slate-700');
+                            if (icon) { icon.classList.add('text-primary-600'); icon.classList.remove('text-slate-400'); }
+                            if (dot) { dot.classList.add('bg-primary-500'); dot.classList.remove('bg-transparent'); }
+                        } else {
+                            t.classList.remove('border-2', 'border-primary-500', 'bg-primary-50/60', 'text-slate-900');
+                            t.classList.add('border', 'border-slate-200', 'bg-slate-50/60', 'text-slate-700');
+                            if (icon) { icon.classList.remove('text-primary-600'); icon.classList.add('text-slate-400'); }
+                            if (dot) { dot.classList.remove('bg-primary-500'); dot.classList.add('bg-transparent'); }
+                        }
+                    });
+
+                    if (pillarBadge) pillarBadge.textContent = data.badge;
+                    if (pillarMetric) pillarMetric.textContent = data.metric;
+                    if (pillarHeading) pillarHeading.textContent = data.heading;
+                    if (pillarDesc) pillarDesc.textContent = data.desc;
+                    if (pillarCta) pillarCta.setAttribute('onclick', `selectInquiry('${data.inquiry}')`);
+                });
+            });
+
+            /* 3. Interactive Services Dropdowns + Mobile Horizontal Carousel */
+            const serviceCards = document.querySelectorAll('.service-card');
+            serviceCards.forEach(card => {
+                const toggleBtn = card.querySelector('.service-toggle');
+                const body = card.querySelector('.service-body');
+                const chevron = card.querySelector('.service-chevron');
+                const hint = card.querySelector('.service-hint span');
+
+                toggleBtn.addEventListener('click', () => {
+                    const isExpanded = toggleBtn.getAttribute('aria-expanded') === 'true';
+                    const nextState = !isExpanded;
+
+                    toggleBtn.setAttribute('aria-expanded', String(nextState));
+                    body.classList.toggle('hidden', !nextState);
+
+                    if (nextState) {
+                        chevron.classList.add('rotate-180', 'bg-primary-50', 'text-primary-600');
+                        chevron.classList.remove('bg-slate-100', 'text-slate-600');
+                        card.classList.add('border-primary-300', 'ring-1', 'ring-primary-500/10');
+                        if (hint) hint.textContent = 'Hide details';
+                    } else {
+                        chevron.classList.remove('rotate-180', 'bg-primary-50', 'text-primary-600');
+                        chevron.classList.add('bg-slate-100', 'text-slate-600');
+                        card.classList.remove('border-primary-300', 'ring-1', 'ring-primary-500/10');
+                        if (hint) hint.textContent = 'Tap to expand';
+                    }
+                });
+            });
+
+            const carousel = document.getElementById('services-carousel');
+            const serviceDots = document.querySelectorAll('.service-dot');
+            const prevBtn = document.getElementById('service-prev');
+            const nextBtn = document.getElementById('service-next');
+
+            function updateCarouselDots() {
+                if (!carousel || serviceCards.length === 0) return;
+                const scrollLeft = carousel.scrollLeft;
+                let closestIdx = 0;
+                let minDiff = Infinity;
+
+                serviceCards.forEach((card, idx) => {
+                    const diff = Math.abs(card.offsetLeft - carousel.offsetLeft - scrollLeft);
+                    if (diff < minDiff) {
+                        minDiff = diff;
+                        closestIdx = idx;
+                    }
+                });
+
+                serviceDots.forEach((dot, idx) => {
+                    if (idx === closestIdx) {
+                        dot.classList.add('w-6', 'bg-primary-500');
+                        dot.classList.remove('w-2', 'bg-slate-300');
+                    } else {
+                        dot.classList.remove('w-6', 'bg-primary-500');
+                        dot.classList.add('w-2', 'bg-slate-300');
+                    }
+                });
+            }
+
+            function scrollToServiceSlide(index) {
+                if (!carousel || !serviceCards[index]) return;
+                const targetCard = serviceCards[index];
+                carousel.scrollTo({
+                    left: targetCard.offsetLeft - carousel.offsetLeft,
+                    behavior: 'smooth'
+                });
+            }
+
+            if (carousel) {
+                carousel.addEventListener('scroll', updateCarouselDots, { passive: true });
+                serviceDots.forEach(dot => {
+                    dot.addEventListener('click', () => {
+                        const idx = parseInt(dot.getAttribute('data-slide'), 10);
+                        scrollToServiceSlide(idx);
+                    });
+                });
+                if (prevBtn && nextBtn) {
+                    prevBtn.addEventListener('click', () => {
+                        const cardWidth = serviceCards[0].offsetWidth + 16;
+                        carousel.scrollBy({ left: -cardWidth, behavior: 'smooth' });
+                    });
+                    nextBtn.addEventListener('click', () => {
+                        const cardWidth = serviceCards[0].offsetWidth + 16;
+                        carousel.scrollBy({ left: cardWidth, behavior: 'smooth' });
+                    });
+                }
+            }
+
+            /* 4. Interactive 3-Step Process Stepper */
+            const processTabs = document.querySelectorAll('.process-tab');
+            const processDots = document.querySelectorAll('.process-dot');
+            const processStage = document.getElementById('process-stage');
+            const processCounter = document.getElementById('process-step-counter');
+            const processProgressBar = document.getElementById('process-progress-bar');
+            const processPhaseTag = document.getElementById('process-phase-tag');
+            const processTitle = document.getElementById('process-title');
+            const processDesc = document.getElementById('process-desc');
+            const processDeliverables = document.getElementById('process-deliverables');
+            const processPrevBtn = document.getElementById('process-prev-btn');
+            const processNextBtn = document.getElementById('process-next-btn');
+            const processNextLabel = document.getElementById('process-next-label');
+
+            const processStepsData = [
+                {
+                    tag: 'STEP 01 • INFRASTRUCTURE & COMPLIANCE',
+                    title: 'Infrastructure & Readiness Audit',
+                    desc: 'We modernize outdated web and CRM systems (or launch your new entity\'s digital stack from scratch) and align SAM.gov, CAGE codes, NAICS positioning, and executive capability decks so you pass prime buyer due diligence immediately.',
+                    deliverables: [
+                        'Modern web footprint & capability statement',
+                        'SAM.gov, NAICS & vendor portal verification',
+                        'CRM & automated intake workflow setup'
+                    ],
+                    nextLabel: 'Next: Bid Capture'
+                },
+                {
+                    tag: 'STEP 02 • BUSINESS DEVELOPMENT & CAPTURE',
+                    title: 'Business Development & Bid Capture',
+                    desc: 'Our team drives targeted B2B and prime buyer outreach, qualifies high-fit RFIs and RFPs early, structures teaming agreements, and packages compliant technical and pricing proposals.',
+                    deliverables: [
+                        'Direct prime & agency buyer introductions',
+                        'RFI / Sources Sought early positioning',
+                        'Full RFP compliance matrix & pricing package'
+                    ],
+                    nextLabel: 'Next: Award & Delivery'
+                },
+                {
+                    tag: 'STEP 03 • EXECUTION & SCALE',
+                    title: 'Contract Award & Scalable Delivery',
+                    desc: 'From contract negotiation and prime vendor portal onboarding to automated operational workflows, we ensure your business executes cleanly and converts initial wins into repeat awards.',
+                    deliverables: [
+                        'Subcontract & SLA negotiation support',
+                        'Prime vendor portal & compliance onboarding',
+                        'Repeatable pipeline & renewal tracking'
+                    ],
+                    nextLabel: 'Book Your Consultation'
+                }
+            ];
+
+            let currentProcessStep = 0;
+
+            function renderProcessStep(stepIdx) {
+                currentProcessStep = stepIdx;
+                const data = processStepsData[stepIdx];
+                if (!data) return;
+
+                if (processCounter) processCounter.textContent = `Phase ${stepIdx + 1} of 3`;
+                if (processProgressBar) processProgressBar.style.width = `${((stepIdx + 1) / 3) * 100}%`;
+                if (processPhaseTag) processPhaseTag.textContent = data.tag;
+                if (processTitle) processTitle.textContent = data.title;
+                if (processDesc) processDesc.textContent = data.desc;
+
+                if (processDeliverables) {
+                    processDeliverables.innerHTML = data.deliverables
+                        .map(item => `<li class="flex items-start gap-2.5"><i class="fas fa-check-circle text-primary-500 mt-0.5"></i><span>${item}</span></li>`)
+                        .join('');
+                }
+
+                if (processStage) {
+                    processStage.classList.remove('step-animate');
+                    void processStage.offsetWidth;
+                    processStage.classList.add('step-animate');
+                }
+
+                processTabs.forEach((tab, idx) => {
+                    const isSelected = idx === stepIdx;
+                    const badge = tab.querySelector('.step-badge');
+                    const titleEl = tab.querySelector('p');
+                    tab.setAttribute('aria-selected', String(isSelected));
+
+                    if (isSelected) {
+                        tab.classList.add('border-primary-500', 'bg-white');
+                        tab.classList.remove('border-transparent');
+                        if (badge) { badge.classList.add('bg-primary-500', 'text-white'); badge.classList.remove('bg-slate-200', 'text-slate-600'); }
+                        if (titleEl) { titleEl.classList.add('text-slate-900'); titleEl.classList.remove('text-slate-600'); }
+                    } else {
+                        tab.classList.remove('border-primary-500', 'bg-white');
+                        tab.classList.add('border-transparent');
+                        if (badge) { badge.classList.remove('bg-primary-500', 'text-white'); badge.classList.add('bg-slate-200', 'text-slate-600'); }
+                        if (titleEl) { titleEl.classList.remove('text-slate-900'); titleEl.classList.add('text-slate-600'); }
+                    }
+                });
+
+                processDots.forEach((dot, idx) => {
+                    if (idx === stepIdx) {
+                        dot.classList.add('w-6', 'bg-primary-500');
+                        dot.classList.remove('w-2', 'bg-slate-300');
+                    } else {
+                        dot.classList.remove('w-6', 'bg-primary-500');
+                        dot.classList.add('w-2', 'bg-slate-300');
+                    }
+                });
+
+                if (processPrevBtn) {
+                    processPrevBtn.disabled = stepIdx === 0;
+                    if (stepIdx === 0) {
+                        processPrevBtn.classList.add('text-slate-400');
+                        processPrevBtn.classList.remove('text-slate-700', 'hover:border-primary-400');
+                    } else {
+                        processPrevBtn.classList.remove('text-slate-400');
+                        processPrevBtn.classList.add('text-slate-700', 'hover:border-primary-400');
+                    }
+                }
+
+                if (processNextLabel) {
+                    processNextLabel.textContent = data.nextLabel;
+                }
+            }
+
+            processTabs.forEach((tab, idx) => {
+                tab.addEventListener('click', () => renderProcessStep(idx));
+            });
+
+            if (processPrevBtn) {
+                processPrevBtn.addEventListener('click', () => {
+                    if (currentProcessStep > 0) renderProcessStep(currentProcessStep - 1);
+                });
+            }
+
+            if (processNextBtn) {
+                processNextBtn.addEventListener('click', () => {
+                    if (currentProcessStep < processStepsData.length - 1) {
+                        renderProcessStep(currentProcessStep + 1);
+                    } else {
+                        selectInquiry('a Free Consultation regarding the 3-Phase Acquisition & Modernization Roadmap');
+                        const contactEl = document.getElementById('contact');
+                        if (contactEl) {
+                            const navHeight = navbar ? navbar.offsetHeight : 64;
+                            const topPos = contactEl.getBoundingClientRect().top + window.scrollY - navHeight - 6;
+                            window.scrollTo({ top: Math.max(0, topPos), behavior: 'smooth' });
+                        }
+                    }
+                });
+            }
+
+            /* 5. Engagement Mode Segmented Control & Mobile Tier Switcher */
+            const engagementSwitch = document.getElementById('engagement-switch');
+            const labelSprint = document.getElementById('label-sprint');
+            const labelRetainer = document.getElementById('label-retainer');
+            const modeTitles = document.querySelectorAll('.mode-title');
+            const modeSubs = document.querySelectorAll('.mode-sub');
+
+            const modes = {
+                sprint: [
+                    { title: 'Modernize or Launch', sub: 'Fixed-scope web architecture, CRM automation, and SAM.gov readiness.' },
+                    { title: 'Pipeline & RFI / RFP Capture', sub: 'Solicitation-specific brokerage, BizDev outreach, and bid submission.' },
+                    { title: 'Pre-Submission Red Team', sub: 'Targeted pricing, margin, and FAR/DFARS compliance review.' }
+                ],
+                retainer: [
+                    { title: 'Digital & Ops Evolution', sub: 'Ongoing systems modernization, portal updates, and compliance audits.' },
+                    { title: 'Dedicated Capture & BizDev', sub: 'Continuous federal/prime prospecting, pipeline management, and bid execution.' },
+                    { title: 'Executive Leadership', sub: 'Ongoing fractional procurement, vendor strategy, and growth advisory.' }
+                ]
+            };
+
+            function setEngagementMode(isRetainer) {
+                if (engagementSwitch) engagementSwitch.checked = isRetainer;
+                const activeData = isRetainer ? modes.retainer : modes.sprint;
+
+                modeTitles.forEach((el, idx) => {
+                    if (activeData[idx]) el.textContent = activeData[idx].title;
+                });
+                modeSubs.forEach((el, idx) => {
+                    if (activeData[idx]) el.textContent = activeData[idx].sub;
+                });
+
+                if (isRetainer) {
+                    labelRetainer.classList.add('bg-white', 'text-slate-900', 'shadow-sm', 'font-bold');
+                    labelRetainer.classList.remove('text-slate-600', 'font-semibold');
+                    labelSprint.classList.remove('bg-white', 'text-slate-900', 'shadow-sm', 'font-bold');
+                    labelSprint.classList.add('text-slate-600', 'font-semibold');
+                } else {
+                    labelSprint.classList.add('bg-white', 'text-slate-900', 'shadow-sm', 'font-bold');
+                    labelSprint.classList.remove('text-slate-600', 'font-semibold');
+                    labelRetainer.classList.remove('bg-white', 'text-slate-900', 'shadow-sm', 'font-bold');
+                    labelRetainer.classList.add('text-slate-600', 'font-semibold');
+                }
+            }
+
+            if (labelSprint && labelRetainer) {
+                labelSprint.addEventListener('click', () => setEngagementMode(false));
+                labelRetainer.addEventListener('click', () => setEngagementMode(true));
+            }
+
+            const tierTabs = document.querySelectorAll('.tier-tab');
+            const tierCards = document.querySelectorAll('.tier-card');
+
+            tierTabs.forEach(tab => {
+                tab.addEventListener('click', () => {
+                    const selectedTier = tab.getAttribute('data-tier');
+                    tierTabs.forEach(t => {
+                        const isMatch = t === tab;
+                        if (isMatch) {
+                            t.classList.add('bg-primary-500', 'text-white', 'font-extrabold', 'shadow-xs');
+                            t.classList.remove('text-slate-600', 'font-bold');
+                        } else {
+                            t.classList.remove('bg-primary-500', 'text-white', 'font-extrabold', 'shadow-xs');
+                            t.classList.add('text-slate-600', 'font-bold');
+                        }
+                    });
+
+                    tierCards.forEach(card => {
+                        if (card.getAttribute('data-tier-card') === selectedTier) {
+                            card.classList.remove('hidden');
+                            card.classList.add('flex', 'step-animate');
+                        } else {
+                            card.classList.add('hidden');
+                            card.classList.remove('flex', 'step-animate');
+                        }
+                    });
+                });
+            });
+
+            /* 6. Formspree AJAX Submission */
+            const contactForm = document.getElementById('contactForm');
+            const submitBtn = document.getElementById('submitBtn');
+
+            if (contactForm) {
+                contactForm.addEventListener('submit', async (e) => {
+                    e.preventDefault();
+                    const originalText = submitBtn.textContent;
+                    submitBtn.disabled = true;
+                    submitBtn.textContent = 'Sending...';
+
+                    try {
+                        const response = await fetch(contactForm.action, {
+                            method: 'POST',
+                            body: new FormData(contactForm),
+                            headers: { 'Accept': 'application/json' }
+                        });
+
+                        if (response.ok) {
+                            contactForm.reset();
+                            showToast('Inquiry received! Our team will follow up shortly.');
+                        } else {
+                            const data = await response.json().catch(() => ({}));
+                            const errorMsg = data.errors ? data.errors.map(err => err.message).join(', ') : 'Submission failed. Please try again.';
+                            showToast(errorMsg, 'error');
+                        }
+                    } catch (err) {
+                        showToast('Network error. Please email business@meganfrench.tech directly.', 'error');
+                    } finally {
+                        submitBtn.disabled = false;
+                        submitBtn.textContent = originalText;
+                    }
+                });
+            }
         });
     </script>
-    <!-- Load the Formspree AJAX library -->
-    <script src="https://unpkg.com/@formspree/ajax@1" defer></script>
 </body>
 </html>
