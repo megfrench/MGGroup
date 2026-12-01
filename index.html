@@ -805,7 +805,7 @@
                             <button type="button" onclick="copyEmail()" class="w-full flex items-center justify-between p-3.5 rounded-2xl bg-slate-800 hover:bg-slate-700/80 active:scale-[0.99] transition-all text-left group">
                                 <div class="flex items-center gap-3">
                                     <i class="fas fa-envelope text-indigo-400"></i>
-                                    <span class="text-slate-100 font-medium">inquiries@megandgreg.us</span>
+                                    <span id="display-email" class="text-slate-100 font-medium">contact@megandgreggroup.com</span>
                                 </div>
                                 <span class="text-xs font-semibold text-indigo-400 group-hover:underline">Copy</span>
                             </button>
@@ -832,7 +832,7 @@
                         <a href="https://meganfrench.tech/" target="_blank" rel="noopener noreferrer" aria-label="meganfrench.tech" class="w-11 h-11 rounded-xl bg-slate-800 hover:bg-primary-500 flex items-center justify-center transition-colors">
                             <i class="fas fa-globe text-base"></i>
                         </a>
-                        <a href="mailto:contact@megandgreg.us" aria-label="Email" class="w-11 h-11 rounded-xl bg-slate-800 hover:bg-primary-500 flex items-center justify-center transition-colors">
+                        <a id="footer-mailto" href="mailto:contact@megandgreggroup.com" aria-label="Email" class="w-11 h-11 rounded-xl bg-slate-800 hover:bg-primary-500 flex items-center justify-center transition-colors">
                             <i class="fas fa-envelope text-base"></i>
                         </a>
                     </div>
@@ -840,8 +840,9 @@
 
                 <!-- Right Formspree AJAX Form -->
                 <div class="lg:col-span-7 bg-white p-7 sm:p-10">
-                    <form id="contactForm" action="https://formspree.io/f/xeagadpj" method="POST" class="space-y-4">
-                        <input type="hidden" name="_subject" value="New Package / RFQ Inquiry from megandgreg.us">
+                    <form id="contactForm" action="https://formspree.io/f/xyewrkzz" method="POST" class="space-y-4">
+                        <input type="hidden" id="form-subject" name="_subject" value="New Package / RFQ Inquiry from megandgreggroup.com">
+                        <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" class="hidden" aria-hidden="true">
 
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                             <div>
@@ -969,14 +970,16 @@
             }, 3800);
         }
 
+        const activeDomain = window.location.hostname.includes('megandgreg.us') ? 'megandgreg.us' : 'megandgreggroup.com';
+        const activeEmail = 'contact@megandgreggroup.com';
+
         function copyEmail() {
-            const email = 'contact@megandgreg.us';
             if (navigator.clipboard && navigator.clipboard.writeText) {
-                navigator.clipboard.writeText(email).then(() => {
-                    showToast('Copied contact@megandgreg.us to clipboard');
-                }).catch(() => fallbackCopy(email));
+                navigator.clipboard.writeText(activeEmail).then(() => {
+                    showToast(`Copied ${activeEmail} to clipboard`);
+                }).catch(() => fallbackCopy(activeEmail));
             } else {
-                fallbackCopy(email);
+                fallbackCopy(activeEmail);
             }
         }
 
@@ -987,7 +990,7 @@
             tempInput.select();
             document.execCommand('copy');
             document.body.removeChild(tempInput);
-            showToast('Copied contact@megandgreg.us to clipboard');
+            showToast(`Copied ${email} to clipboard`);
         }
 
         function selectInquiry(topic, sectorValue) {
@@ -1004,6 +1007,14 @@
 
         document.addEventListener('DOMContentLoaded', () => {
             document.getElementById('year').textContent = new Date().getFullYear();
+
+            // Match displayed email, mailto link, and Formspree subject to active domain (.com vs .us)
+            const displayEmailEl = document.getElementById('display-email');
+            const footerMailtoEl = document.getElementById('footer-mailto');
+            const formSubjectEl = document.getElementById('form-subject');
+            if (displayEmailEl) displayEmailEl.textContent = activeEmail;
+            if (footerMailtoEl) footerMailtoEl.href = `mailto:${activeEmail}`;
+            if (formSubjectEl) formSubjectEl.value = `New Package / RFQ Inquiry from ${activeDomain}`;
 
             /* 1. Sticky Navbar Elevation & Mobile Bottom Nav Active Tracking */
             const navbar = document.getElementById('navbar');
@@ -1536,11 +1547,11 @@
                             showToast('Inquiry received! Megan will reply by email within one business day.');
                         } else {
                             const data = await response.json().catch(() => ({}));
-                            const errorMsg = data.errors ? data.errors.map(err => err.message).join(', ') : 'Submission failed. Please try again.';
+                            const errorMsg = data.errors ? data.errors.map(err => err.message).join(', ') : (data.error || 'Submission failed. Please check Formspree allowed domains.');
                             showToast(errorMsg, 'error');
                         }
                     } catch (err) {
-                        showToast('Network error. Please email contact@megandgreg.us directly.', 'error');
+                        showToast(`Network error. Please email ${activeEmail} directly.`, 'error');
                     } finally {
                         submitBtn.disabled = false;
                         submitBtn.textContent = originalText;
