@@ -316,7 +316,7 @@
         </div>
     </section>
 
-    <!-- Packages & Pricing Section (Moved High Up for Immediate Conversion) -->
+    <!-- Packages & Pricing Section -->
     <section id="engagement" class="py-12 md:py-24 bg-slate-50 border-y border-slate-100 transition-colors">
         <div class="max-w-5xl mx-auto px-4 sm:px-6">
             <div class="max-w-2xl mb-6 md:mb-12">
@@ -337,7 +337,7 @@
 
                 <!-- Mobile Tier Switcher Tabs -->
                 <div role="tablist" aria-label="Package Selector" class="grid md:hidden grid-cols-3 gap-1.5 mt-3 bg-slate-200/70 p-1 rounded-2xl">
-                    <button type="button" data-tier="0" class="tier-tab py-2 px-2 rounded-xl text-[11px] font-extrabold bg-primary-500 text-white shadow-xs transition-all active:scale-95">
+                    <button type="button" data-tier="0" id="mobile-tier-tab-0" class="tier-tab py-2 px-2 rounded-xl text-[11px] font-extrabold bg-primary-500 text-white shadow-xs transition-all active:scale-95">
                         Digital Upgrade
                     </button>
                     <button type="button" data-tier="1" class="tier-tab py-2 px-2 rounded-xl text-[11px] font-bold text-slate-600 transition-all active:scale-95">
@@ -350,13 +350,13 @@
             </div>
 
             <div class="grid grid-cols-1 md:grid-cols-3 gap-5 sm:gap-6 items-stretch">
-                <!-- Package 1: Modern Manufacturer Digital Upgrade Pack -->
+                <!-- Package 1: Modern Manufacturer Digital Upgrade Pack / Monthly Care Plan -->
                 <div data-tier-card="0" class="tier-card flex rounded-2xl bg-white border-2 border-primary-500 p-6 sm:p-7 flex-col justify-between shadow-lg relative">
                     <div>
-                        <div class="inline-block self-start px-3 py-1 rounded-lg bg-primary-50 text-primary-700 text-[11px] font-extrabold uppercase tracking-wider mb-3">
+                        <div class="inline-block self-start px-3 py-1 rounded-lg bg-primary-50 text-primary-700 text-[11px] font-extrabold uppercase tracking-wider mb-3 mode-badge">
                             Most Popular &bull; 5-Day Turnaround
                         </div>
-                        <h4 class="text-lg font-bold text-slate-900">Modern Manufacturer Digital Upgrade Pack</h4>
+                        <h4 class="text-lg font-bold text-slate-900 mode-title">Modern Manufacturer Digital Upgrade Pack</h4>
                         <div class="my-3 flex items-baseline gap-2">
                             <span class="text-3xl font-extrabold text-slate-900 mode-price">$950</span>
                             <span class="text-xs font-bold uppercase tracking-wider text-slate-400 mode-cadence">Flat Rate (50% Upfront)</span>
@@ -369,7 +369,7 @@
                             <li class="flex items-start gap-2.5"><i class="fas fa-check text-primary-500 mt-1"></i><span>Optional new vector-based logo &amp; SVG: a crisp digital design with clear visibility across all digital domains, screen sizes, and icons</span></li>
                         </ul>
                     </div>
-                    <a href="modern_manufacturer_checkout.html" onclick="selectInquiry('the Modern Manufacturer Digital Upgrade Pack ($950 flat rate)', 'Modern Manufacturer Digital Upgrade Pack ($950 Flat Rate)')" class="block text-center py-3.5 px-5 rounded-xl bg-primary-500 hover:bg-primary-600 active:bg-primary-700 text-white font-bold text-sm transition-colors shadow-sm">
+                    <a href="modern_manufacturer_checkout.html" class="mode-cta block text-center py-3.5 px-5 rounded-xl bg-primary-500 hover:bg-primary-600 active:bg-primary-700 text-white font-bold text-sm transition-colors shadow-sm">
                         Book Digital Upgrade Pack
                     </a>
                 </div>
@@ -377,10 +377,10 @@
                 <!-- Package 2: 90-Day Diversification & Capture Pilot -->
                 <div data-tier-card="1" class="tier-card hidden md:flex rounded-2xl bg-white border border-slate-200 p-6 sm:p-7 flex-col justify-between">
                     <div>
-                        <div class="inline-block self-start px-3 py-1 rounded-lg bg-slate-100 text-slate-700 text-[11px] font-extrabold uppercase tracking-wider mb-3">
+                        <div class="inline-block self-start px-3 py-1 rounded-lg bg-slate-100 text-slate-700 text-[11px] font-extrabold uppercase tracking-wider mb-3 mode-badge">
                             WOSB Capture Partner
                         </div>
-                        <h4 class="text-lg font-bold text-slate-900">90-Day Diversification Pilot</h4>
+                        <h4 class="text-lg font-bold text-slate-900 mode-title">90-Day Diversification Pilot</h4>
                         <div class="my-3 flex items-baseline gap-2">
                             <span class="text-3xl font-extrabold text-slate-900 mode-price">$1,200</span>
                             <span class="text-xs font-bold uppercase tracking-wider text-slate-400 mode-cadence">/ month (90-Day Pilot)</span>
@@ -393,7 +393,7 @@
                             <li class="flex items-start gap-2.5"><i class="fas fa-check text-primary-500 mt-1"></i><span>Transparent quote math: your shop keeps full target production rates</span></li>
                         </ul>
                     </div>
-                    <a href="#contact" onclick="selectInquiry('the 90-Day Diversification & Capture Pilot ($1,200/mo)', '90-Day Defense & Diversification Pilot')" class="block text-center py-3.5 px-5 rounded-xl border border-slate-300 text-slate-800 hover:border-primary-500 hover:text-primary-600 active:bg-slate-50 font-semibold text-sm transition-colors">
+                    <a href="#contact" onclick="selectInquiry('the 90-Day Diversification & Capture Pilot ($1,200/mo)', '90-Day Defense & Diversification Pilot')" class="mode-cta block text-center py-3.5 px-5 rounded-xl border border-slate-300 text-slate-800 hover:border-primary-500 hover:text-primary-600 active:bg-slate-50 font-semibold text-sm transition-colors">
                         Request Pilot Terms
                     </a>
                 </div>
@@ -401,10 +401,10 @@
                 <!-- Package 3: Site Support Logistics & Administrative Management -->
                 <div data-tier-card="2" class="tier-card hidden md:flex rounded-2xl bg-white border border-slate-200 p-6 sm:p-7 flex-col justify-between">
                     <div>
-                        <div class="inline-block self-start px-3 py-1 rounded-lg bg-amber-50 text-amber-800 border border-amber-200/70 text-[11px] font-extrabold uppercase tracking-wider mb-3">
+                        <div class="inline-block self-start px-3 py-1 rounded-lg bg-amber-50 text-amber-800 border border-amber-200/70 text-[11px] font-extrabold uppercase tracking-wider mb-3 mode-badge">
                             Field Office &amp; Project-Site Support
                         </div>
-                        <h4 class="text-lg font-bold text-slate-900">Site Support Logistics</h4>
+                        <h4 class="text-lg font-bold text-slate-900 mode-title">Site Support Logistics</h4>
                         <div class="my-3 flex items-baseline gap-2">
                             <span class="text-3xl font-extrabold text-slate-900 mode-price">Per-Site</span>
                             <span class="text-xs font-bold uppercase tracking-wider text-slate-400 mode-cadence">Project-Based / P-Card Ready</span>
@@ -417,7 +417,7 @@
                             <li class="flex items-start gap-2.5"><i class="fas fa-check text-primary-500 mt-1"></i><span>Single WOSB point of contact with P-Card billing up to $15,000</span></li>
                         </ul>
                     </div>
-                    <a href="#contact" onclick="selectInquiry('Site Support Logistics & Administrative Management (catering, sanitation, temporary facilities, cleaning, or site admin)', 'Site Support Logistics & Administrative Management')" class="block text-center py-3.5 px-5 rounded-xl border border-slate-300 text-slate-800 hover:border-primary-500 hover:text-primary-600 active:bg-slate-50 font-semibold text-sm transition-colors">
+                    <a href="#contact" onclick="selectInquiry('Site Support Logistics & Administrative Management (catering, sanitation, temporary facilities, cleaning, or site admin)', 'Site Support Logistics & Administrative Management')" class="mode-cta block text-center py-3.5 px-5 rounded-xl border border-slate-300 text-slate-800 hover:border-primary-500 hover:text-primary-600 active:bg-slate-50 font-semibold text-sm transition-colors">
                         Request Site Support
                     </a>
                 </div>
@@ -1430,43 +1430,114 @@
             const engagementSwitch = document.getElementById('engagement-switch');
             const labelSprint = document.getElementById('label-sprint');
             const labelRetainer = document.getElementById('label-retainer');
+            const mobileTierTab0 = document.getElementById('mobile-tier-tab-0');
+            const modeBadges = document.querySelectorAll('.mode-badge');
+            const modeTitles = document.querySelectorAll('.mode-title');
             const modePrices = document.querySelectorAll('.mode-price');
             const modeCadences = document.querySelectorAll('.mode-cadence');
             const modeSubs = document.querySelectorAll('.mode-sub');
+            const modeLists = document.querySelectorAll('.mode-list');
+            const modeCtas = document.querySelectorAll('.mode-cta');
 
             const modes = {
                 sprint: [
                     {
+                        badge: 'Most Popular • 5-Day Turnaround',
+                        title: 'Modern Manufacturer Digital Upgrade Pack',
                         price: '$950',
                         cadence: 'Flat Rate (50% Upfront)',
-                        sub: 'Everything a machine shop, molder, or fabricator needs to look credible to Tier-1 & defense buyers online, including an optional brand-new vector logo and SVG that stays crisp across every screen size.'
+                        sub: 'Everything a machine shop, molder, or fabricator needs to look credible to Tier-1 & defense buyers online, including an optional brand-new vector logo and SVG that stays crisp across every screen size.',
+                        list: [
+                            'Clean, mobile-ready shop website showcasing equipment, tolerances & ISO/IATF certs',
+                            '1-page Defense & Tier-1 Capability Statement PDF (ready to email to buyers)',
+                            'LinkedIn Company Page optimization for buyer & AI search discovery',
+                            'Optional new vector-based logo & SVG: a crisp digital design with clear visibility across all digital domains, screen sizes, and icons'
+                        ],
+                        ctaHref: 'modern_manufacturer_checkout.html',
+                        ctaText: 'Book Digital Upgrade Pack',
+                        ctaOnclick: null
                     },
                     {
+                        badge: 'WOSB Capture Partner',
+                        title: '90-Day Diversification Pilot',
                         price: '$1,200',
                         cadence: '/ month (90-Day Pilot)',
-                        sub: 'Hands-off defense, DLA, sUAS, and commercial OEM pipeline capture with zero added W-2 sales payroll.'
+                        sub: 'Hands-off defense, DLA, sUAS, and commercial OEM pipeline capture with zero added W-2 sales payroll.',
+                        list: [
+                            'Prime supplier portal, EDI, SAM.gov & OhioBuys alignment',
+                            'Active RFI responses & WOSB-backed RFQ bidding under CAGE 23WQ7',
+                            'Targeted non-automotive commercial & regional OEM outreach',
+                            'Transparent quote math: your shop keeps full target production rates'
+                        ],
+                        ctaHref: '#contact',
+                        ctaText: 'Request Pilot Terms',
+                        ctaOnclick: "selectInquiry('the 90-Day Diversification & Capture Pilot ($1,200/mo)', '90-Day Defense & Diversification Pilot')"
                     },
                     {
+                        badge: 'Field Office & Project-Site Support',
+                        title: 'Site Support Logistics',
                         price: 'Per-Site',
                         cadence: 'Project-Based / P-Card Ready',
-                        sub: 'We source and manage local vendors for catering, sanitation, temporary facilities, and cleaning, while providing Administrative Management for on-the-ground workflows, document control, and vendor compliance tracking.'
+                        sub: 'We source and manage local vendors for catering, sanitation, temporary facilities, and cleaning, while providing Administrative Management for on-the-ground workflows, document control, and vendor compliance tracking.',
+                        list: [
+                            'Local vendor sourcing for catering, sanitation, temporary facilities & cleaning',
+                            'Administrative Management: on-the-ground workflows & document control',
+                            'Vendor COI, badge, safety & compliance tracking for project sites',
+                            'Single WOSB point of contact with P-Card billing up to $15,000'
+                        ],
+                        ctaHref: '#contact',
+                        ctaText: 'Request Site Support',
+                        ctaOnclick: "selectInquiry('Site Support Logistics & Administrative Management (catering, sanitation, temporary facilities, cleaning, or site admin)', 'Site Support Logistics & Administrative Management')"
                     }
                 ],
                 retainer: [
                     {
+                        badge: 'Optional Care Plan • Monthly',
+                        title: 'Digital Maintenance & Care Plan',
                         price: '$350',
                         cadence: '/ month (Optional Care Plan)',
-                        sub: 'Ongoing website updates, new equipment additions, capability sheet revisions, and monthly LinkedIn visibility posts.'
+                        sub: 'Ongoing website updates, new equipment additions, capability sheet revisions, and monthly LinkedIn visibility posts.',
+                        list: [
+                            'Ongoing website updates, new machine additions & tolerance/cert refreshes',
+                            'Updated 1-page Defense & Tier-1 Capability Statement PDF revisions',
+                            'Monthly LinkedIn Company Page visibility posts for industrial buyers',
+                            'Priority email turnaround & routine site health checks'
+                        ],
+                        ctaHref: 'maintenance_checkout.html',
+                        ctaText: 'Start Monthly Care Plan ($350/mo)',
+                        ctaOnclick: null
                     },
                     {
+                        badge: 'WOSB Capture Partner',
+                        title: 'Ongoing Capture & Scale Program',
                         price: 'Retainer + %',
                         cadence: 'Post-Pilot Scale Agreement',
-                        sub: 'Continuous prime portal management, active DIBBS & sUAS RFQ bidding, and commercial account expansion.'
+                        sub: 'Continuous prime portal management, active DIBBS & sUAS RFQ bidding, and commercial account expansion.',
+                        list: [
+                            'Prime supplier portal, EDI, SAM.gov & OhioBuys alignment',
+                            'Active RFI responses & WOSB-backed RFQ bidding under CAGE 23WQ7',
+                            'Targeted non-automotive commercial & regional OEM outreach',
+                            'Transparent quote math: your shop keeps full target production rates'
+                        ],
+                        ctaHref: '#contact',
+                        ctaText: 'Request Scale Terms',
+                        ctaOnclick: "selectInquiry('the Ongoing Capture & Scale Program (Retainer + %)', '90-Day Defense & Diversification Pilot')"
                     },
                     {
+                        badge: 'Field Office & Project-Site Support',
+                        title: 'Dedicated Multi-Site Support',
                         price: 'Dedicated',
                         cadence: 'Multi-Site Support Contract',
-                        sub: 'Recurring site support logistics, vendor compliance tracking, and document control across active project sites.'
+                        sub: 'Recurring site support logistics, vendor compliance tracking, and document control across active project sites.',
+                        list: [
+                            'Local vendor sourcing for catering, sanitation, temporary facilities & cleaning',
+                            'Administrative Management: on-the-ground workflows & document control',
+                            'Vendor COI, badge, safety & compliance tracking for project sites',
+                            'Single WOSB point of contact with P-Card billing up to $15,000'
+                        ],
+                        ctaHref: '#contact',
+                        ctaText: 'Request Multi-Site Support',
+                        ctaOnclick: "selectInquiry('a Dedicated Multi-Site Support Contract', 'Site Support Logistics & Administrative Management')"
                     }
                 ]
             };
@@ -1475,6 +1546,16 @@
                 if (engagementSwitch) engagementSwitch.checked = isRetainer;
                 const activeData = isRetainer ? modes.retainer : modes.sprint;
 
+                if (mobileTierTab0) {
+                    mobileTierTab0.textContent = isRetainer ? 'Care Plan' : 'Digital Upgrade';
+                }
+
+                modeBadges.forEach((el, idx) => {
+                    if (activeData[idx]) el.textContent = activeData[idx].badge;
+                });
+                modeTitles.forEach((el, idx) => {
+                    if (activeData[idx]) el.textContent = activeData[idx].title;
+                });
                 modePrices.forEach((el, idx) => {
                     if (activeData[idx]) el.textContent = activeData[idx].price;
                 });
@@ -1483,6 +1564,24 @@
                 });
                 modeSubs.forEach((el, idx) => {
                     if (activeData[idx]) el.textContent = activeData[idx].sub;
+                });
+                modeLists.forEach((el, idx) => {
+                    if (activeData[idx] && activeData[idx].list) {
+                        el.innerHTML = activeData[idx].list
+                            .map(item => `<li class="flex items-start gap-2.5"><i class="fas fa-check text-primary-500 mt-1"></i><span>${item}</span></li>`)
+                            .join('');
+                    }
+                });
+                modeCtas.forEach((el, idx) => {
+                    if (activeData[idx]) {
+                        el.setAttribute('href', activeData[idx].ctaHref);
+                        el.textContent = activeData[idx].ctaText;
+                        if (activeData[idx].ctaOnclick) {
+                            el.setAttribute('onclick', activeData[idx].ctaOnclick);
+                        } else {
+                            el.removeAttribute('onclick');
+                        }
+                    }
                 });
 
                 if (isRetainer) {
