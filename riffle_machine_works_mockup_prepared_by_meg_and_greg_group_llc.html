@@ -1,0 +1,1185 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Custom Website & Capability Statement Mockup prepared exclusively for Riffle Machine Works, Inc. (Chillicothe, OH) by MEG AND GREG GROUP, LLC.">
+    <title>Riffle Machine Works, Inc. | Website &amp; Capability Mockup by MEG AND GREG GROUP, LLC</title>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <script>
+        /* Tailwind custom theme configuration pairing Riffle's industrial steel/crimson palette with MEG & GREG preview accents */
+        if (typeof tailwind !== 'undefined') {
+            tailwind.config = {
+                theme: {
+                    extend: {
+                        fontFamily: {
+                            sans: ['Inter', 'sans-serif'],
+                        },
+                        colors: {
+                            rmw: {
+                                dark: '#0B1120',
+                                steel: '#1E293B',
+                                slate: '#334155',
+                                red: '#B91C1C',
+                                brightred: '#DC2626',
+                                silver: '#E2E8F0',
+                                amber: '#D97706',
+                            },
+                            mgg: {
+                                navy: '#13294B',
+                                blue: '#4f74a8',
+                                gold: '#eab308',
+                                brightgold: '#facc15',
+                            }
+                        }
+                    }
+                }
+            };
+        }
+    </script>
+
+    <style>
+        html, body {
+            overflow-x: hidden;
+            -webkit-tap-highlight-color: transparent;
+        }
+        @keyframes fadeSlideIn {
+            0% { opacity: 0; transform: translateY(10px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+        .panel-enter {
+            animation: fadeSlideIn 0.3s ease-out forwards;
+        }
+        @keyframes floatSlow {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-6px); }
+        }
+        .floating-badge {
+            animation: floatSlow 5.5s ease-in-out infinite;
+        }
+        /* Clean print styling for the 1-Page Capability Statement view */
+        @media print {
+            .no-print {
+                display: none !important;
+            }
+            body {
+                background: #ffffff !important;
+            }
+            #cap-sheet-printable {
+                box-shadow: none !important;
+                border: none !important;
+                margin: 0 !important;
+                max-width: 100% !important;
+            }
+        }
+    </style>
+</head>
+<body class="font-sans text-slate-800 bg-slate-100 antialiased selection:bg-rmw-red selection:text-white">
+
+    <!-- Toast Notification Container -->
+    <div id="toast-container" aria-live="polite" class="no-print fixed bottom-5 right-4 left-4 sm:left-auto z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+    <!-- Floating Re-Open Preview Bar Button (Only visible when presenter hides the top bar) -->
+    <button type="button" id="restore-presenter-bar" class="no-print hidden fixed bottom-5 left-5 z-50 cursor-pointer inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-mgg-navy text-white border border-mgg-gold/60 shadow-2xl text-xs font-extrabold hover:bg-mgg-blue transition-all">
+        <i class="fas fa-sliders-h text-mgg-brightgold"></i>
+        <span>Show Meeting Controls</span>
+    </button>
+
+    <!-- =====================================================================
+         MEETING PRESENTER CONTROL BAR (MEG AND GREG GROUP, LLC)
+         Lets Megan switch live between Website Mockup, 1-Page Capability Sheet,
+         and Before-vs-After Upgrade Audit during the Riffle meeting.
+         ===================================================================== -->
+    <header id="presenter-bar" class="no-print sticky top-0 z-50 bg-mgg-navy text-white border-b border-white/15 shadow-xl">
+        <div class="max-w-7xl mx-auto px-3 sm:px-6 py-2.5 flex flex-col lg:flex-row lg:items-center justify-between gap-2.5">
+            <!-- Prepared By Label -->
+            <div class="flex items-center justify-between gap-3">
+                <div class="flex items-center gap-2.5 min-w-0">
+                    <span class="px-2.5 py-1 rounded-md bg-mgg-gold text-mgg-navy text-[10px] font-black uppercase tracking-wider shrink-0">
+                        Client Concept Preview
+                    </span>
+                    <p class="text-xs sm:text-sm font-bold text-slate-100 truncate">
+                        Prepared for <span class="text-mgg-brightgold">Riffle Machine Works, Inc.</span>
+                        <span class="hidden sm:inline text-slate-400 font-normal"> &bull; by MEG AND GREG GROUP, LLC</span>
+                    </p>
+                </div>
+
+                <!-- Mobile Hide Bar Button -->
+                <button type="button" id="hide-bar-mobile" title="Hide control bar for full-screen demo" class="lg:hidden cursor-pointer px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-[11px] font-bold text-slate-200 shrink-0">
+                    <i class="fas fa-expand mr-1"></i>Full Screen
+                </button>
+            </div>
+
+            <!-- Interactive Deliverable Tabs -->
+            <div class="flex flex-wrap items-center gap-1.5 sm:gap-2" role="tablist" aria-label="Mockup Views">
+                <button type="button" role="tab" aria-selected="true" data-view="website"
+                    class="view-tab cursor-pointer inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-mgg-gold text-mgg-navy text-xs font-extrabold shadow-md transition-all active:scale-95">
+                    <i class="fas fa-desktop text-[11px]"></i>
+                    <span>1. Live Website Mockup</span>
+                </button>
+                <button type="button" role="tab" aria-selected="false" data-view="capability"
+                    class="view-tab cursor-pointer inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white border border-white/15 text-xs font-bold transition-all active:scale-95">
+                    <i class="fas fa-file-pdf text-[11px] text-mgg-brightgold"></i>
+                    <span>2. 1-Page Capability PDF</span>
+                </button>
+                <button type="button" role="tab" aria-selected="false" data-view="audit"
+                    class="view-tab cursor-pointer inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white border border-white/15 text-xs font-bold transition-all active:scale-95">
+                    <i class="fas fa-chart-line text-[11px] text-mgg-brightgold"></i>
+                    <span>3. Before vs. After Upgrade</span>
+                </button>
+                <button type="button" id="hide-bar-desktop" title="Hide top presenter bar for clean full-screen viewing"
+                    class="hidden lg:inline-flex cursor-pointer items-center gap-1.5 px-3 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-slate-200 text-xs font-semibold transition-all ml-1">
+                    <i class="fas fa-expand text-[11px]"></i>
+                    <span>Full Screen</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- =====================================================================
+         VIEW 1: FULL MODERN WEBSITE MOCKUP FOR RIFFLE MACHINE WORKS, INC.
+         ===================================================================== -->
+    <main id="view-website" class="panel-enter">
+        <div class="bg-white">
+
+            <!-- Top Operational Utility Bar (Real Chillicothe Locations, Phones & Shipping Hours) -->
+            <div class="bg-rmw-dark text-slate-300 text-[11px] sm:text-xs border-b border-white/10">
+                <div class="max-w-6xl mx-auto px-4 sm:px-6 py-2 flex flex-wrap items-center justify-between gap-2">
+                    <div class="flex flex-wrap items-center gap-x-4 gap-y-1">
+                        <span class="inline-flex items-center gap-1.5 font-semibold text-white">
+                            <i class="fas fa-certificate text-rmw-brightred"></i>
+                            <span>ISO 9001:2015 Certified</span>
+                        </span>
+                        <span class="hidden sm:inline text-slate-600">|</span>
+                        <span class="inline-flex items-center gap-1.5">
+                            <i class="fas fa-clock text-slate-400"></i>
+                            <span>Shipping/Receiving: <strong class="text-white">Sun 11pm – Fri 12pm</strong></span>
+                        </span>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-x-4 gap-y-1 font-semibold">
+                        <a href="tel:7407753059" class="hover:text-white transition-colors">
+                            <i class="fas fa-phone text-rmw-brightred mr-1"></i>Main Office: (740) 775-3059
+                        </a>
+                        <a href="tel:7407752838" class="hidden md:inline hover:text-white transition-colors">
+                            <i class="fas fa-wrench text-rmw-brightred mr-1"></i>Machine Shop: (740) 775-2838
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Main Site Navigation -->
+            <nav class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-xs">
+                <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 sm:h-20 flex items-center justify-between gap-4">
+                    <!-- Custom Crisp Vector Logo Concept for Riffle Machine Works -->
+                    <a href="#rmw-hero" class="flex items-center gap-3 min-w-0 group">
+                        <svg class="h-11 w-11 sm:h-12 sm:w-12 shrink-0 transition-transform duration-200 group-hover:scale-105" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Riffle Machine Works Custom Vector Emblem">
+                            <!-- Precision Industrial Gear Outer Ring -->
+                            <rect x="6" y="6" width="108" height="108" rx="22" fill="#0B1120"/>
+                            <path d="M60 18 L66 26 L76 23 L78 33 L88 34 L86 44 L95 49 L90 58 L97 66 L89 72 L92 82 L82 85 L81 95 L71 94 L66 102 L58 98 L50 102 L45 94 L35 95 L34 85 L24 82 L27 72 L19 66 L26 58 L21 49 L30 44 L28 34 L38 33 L40 23 L50 26 Z" fill="#1E293B" stroke="#475569" stroke-width="1.5"/>
+                            <!-- Inner Metallic Core -->
+                            <circle cx="60" cy="60" r="30" fill="#0B1120" stroke="#B91C1C" stroke-width="3.5"/>
+                            <!-- Precision Crosshair Ticks -->
+                            <line x1="60" y1="24" x2="60" y2="32" stroke="#E2E8F0" stroke-width="2" stroke-linecap="round"/>
+                            <line x1="60" y1="88" x2="60" y2="96" stroke="#E2E8F0" stroke-width="2" stroke-linecap="round"/>
+                            <line x1="24" y1="60" x2="32" y2="60" stroke="#E2E8F0" stroke-width="2" stroke-linecap="round"/>
+                            <line x1="88" y1="60" x2="96" y2="60" stroke="#E2E8F0" stroke-width="2" stroke-linecap="round"/>
+                            <!-- RMW Monogram -->
+                            <text x="60" y="66" text-anchor="middle" fill="#FFFFFF" font-family="Inter, Arial Black, sans-serif" font-weight="900" font-size="21" letter-spacing="0.5">RMW</text>
+                            <rect x="44" y="72" width="32" height="3" rx="1.5" fill="#DC2626"/>
+                        </svg>
+                        <div class="leading-none min-w-0">
+                            <span class="block text-sm sm:text-lg font-black tracking-tight text-rmw-dark uppercase truncate">
+                                RIFFLE <span class="text-rmw-red">MACHINE WORKS</span>
+                            </span>
+                            <span class="block text-[10px] font-bold uppercase tracking-widest text-slate-500 mt-0.5 truncate">
+                                Est. 1980 &bull; Chillicothe, Ohio &bull; ISO 9001:2015
+                            </span>
+                        </div>
+                    </a>
+
+                    <!-- Mobile Menu Toggle -->
+                    <button type="button" id="rmw-mobile-btn" aria-label="Toggle Menu" class="lg:hidden cursor-pointer w-10 h-10 rounded-xl border border-slate-200 text-rmw-dark flex items-center justify-center shrink-0">
+                        <i class="fas fa-bars"></i>
+                    </button>
+
+                    <!-- Desktop Links -->
+                    <ul class="hidden lg:flex items-center gap-6 text-sm font-semibold text-slate-700 shrink-0">
+                        <li><a href="#rmw-divisions" class="hover:text-rmw-red transition-colors">Capabilities</a></li>
+                        <li><a href="#rmw-wms" class="hover:text-rmw-red transition-colors">3PL &amp; WMS Tech</a></li>
+                        <li><a href="#rmw-about" class="hover:text-rmw-red transition-colors">45+ Years</a></li>
+                        <li><a href="#rmw-careers" class="hover:text-rmw-red transition-colors">Careers</a></li>
+                        <li><a href="#rmw-locations" class="hover:text-rmw-red transition-colors">Locations</a></li>
+                        <li>
+                            <a href="#rmw-rfq" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-rmw-red hover:bg-rmw-brightred text-white font-bold text-xs uppercase tracking-wider shadow-md transition-all">
+                                <span>Request a Quote</span>
+                                <i class="fas fa-arrow-right text-[10px]"></i>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Mobile Dropdown -->
+                <div id="rmw-mobile-menu" class="hidden lg:hidden bg-slate-50 border-t border-slate-200 px-5 py-4 space-y-2.5 text-sm font-semibold text-slate-700">
+                    <a href="#rmw-divisions" class="block py-1.5 hover:text-rmw-red">Capabilities &amp; Divisions</a>
+                    <a href="#rmw-wms" class="block py-1.5 hover:text-rmw-red">3PL, Pick-to-Light &amp; WMS</a>
+                    <a href="#rmw-about" class="block py-1.5 hover:text-rmw-red">Our 45+ Year Heritage</a>
+                    <a href="#rmw-careers" class="block py-1.5 hover:text-rmw-red">Careers &amp; Apply Online</a>
+                    <a href="#rmw-locations" class="block py-1.5 hover:text-rmw-red">Chillicothe Locations &amp; Dock Hours</a>
+                    <a href="#rmw-rfq" class="block text-center py-3 rounded-xl bg-rmw-red text-white font-bold">Request a Quote / RFQ</a>
+                </div>
+            </nav>
+
+            <!-- 1. HERO SECTION -->
+            <section id="rmw-hero" class="relative bg-rmw-dark text-white overflow-hidden">
+                <!-- Background Industrial Visual -->
+                <img src="https://images.unsplash.com/photo-1565043589221-1a6fd9ae45c7?auto=format&fit=crop&w=1600&q=80"
+                     onerror="this.src='https://placehold.co/1600x800/0B1120/FFFFFF?text=Riffle+Machine+Works+Chillicothe+Ohio'"
+                     alt="Precision CNC machining and heavy industrial manufacturing floor"
+                     class="absolute inset-0 w-full h-full object-cover opacity-25">
+                <div class="absolute inset-0 bg-gradient-to-r from-rmw-dark via-rmw-dark/90 to-rmw-dark/60"></div>
+
+                <div class="max-w-6xl mx-auto px-4 sm:px-6 py-16 sm:py-24 relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+                    <div class="lg:col-span-7 space-y-6">
+                        <div class="inline-flex flex-wrap items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/15 text-xs font-bold text-slate-100">
+                            <span class="w-2 h-2 rounded-full bg-rmw-brightred"></span>
+                            <span>ISO 9001:2015 Certified</span>
+                            <span class="text-slate-500">&bull;</span>
+                            <span>400,000+ Sq. Ft.</span>
+                            <span class="text-slate-500">&bull;</span>
+                            <span>Chillicothe, OH</span>
+                        </div>
+
+                        <h1 class="text-3xl sm:text-5xl lg:text-[3.35rem] font-black leading-[1.08] tracking-tight">
+                            Precision Machining, Sub-Assembly &amp; <span class="text-rmw-brightred">JIT 3PL Logistics</span> Built for Heavy Industry.
+                        </h1>
+
+                        <p class="text-base sm:text-lg text-slate-300 leading-relaxed max-w-2xl">
+                            For over 45 years, Riffle Machine Works has partnered with leading transportation and industrial OEMs across Ohio—delivering CNC machining, custom fabrication, mirror metal polishing, and Manhattan WMS-powered Just-In-Time sequencing under one trusted roof.
+                        </p>
+
+                        <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5 pt-1">
+                            <a href="#rmw-rfq" class="text-center px-7 py-4 rounded-xl bg-rmw-red hover:bg-rmw-brightred text-white font-extrabold text-sm shadow-lg shadow-rmw-red/30 transition-all">
+                                Submit an RFQ or 3PL Inquiry
+                            </a>
+                            <button type="button" onclick="switchPresenterView('capability')" class="cursor-pointer text-center px-7 py-4 rounded-xl bg-white/10 hover:bg-white/15 border border-white/20 text-white font-bold text-sm transition-all">
+                                <i class="fas fa-file-pdf text-mgg-brightgold mr-2"></i>View 1-Page Capability Statement
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Right Hero Proof Card (Highlights Riffle's Huge Scale Immediately Above the Fold) -->
+                    <div class="lg:col-span-5">
+                        <div class="rounded-3xl bg-rmw-steel/85 backdrop-blur-md border border-white/15 p-6 sm:p-7 shadow-2xl space-y-5 floating-badge">
+                            <div class="flex items-center justify-between border-b border-white/10 pb-4">
+                                <div>
+                                    <span class="text-[10px] font-extrabold uppercase tracking-widest text-rmw-brightred">Verified Operational Footprint</span>
+                                    <h2 class="text-lg font-extrabold text-white mt-0.5">Southern Ohio OEM Partner</h2>
+                                </div>
+                                <span class="px-2.5 py-1 rounded-lg bg-emerald-500/20 text-emerald-300 border border-emerald-400/30 text-[11px] font-extrabold">
+                                    ISO 9001:2015
+                                </span>
+                            </div>
+
+                            <div class="grid grid-cols-2 gap-3.5">
+                                <div class="p-4 rounded-2xl bg-rmw-dark/70 border border-white/10">
+                                    <p class="text-2xl sm:text-3xl font-black text-white">400K+</p>
+                                    <p class="text-xs font-semibold text-slate-400 mt-0.5">Sq. Ft. Manufacturing &amp; 3PL Space</p>
+                                </div>
+                                <div class="p-4 rounded-2xl bg-rmw-dark/70 border border-white/10">
+                                    <p class="text-2xl sm:text-3xl font-black text-rmw-brightred">5 Sites</p>
+                                    <p class="text-xs font-semibold text-slate-400 mt-0.5">Chillicothe, OH Operations</p>
+                                </div>
+                                <div class="p-4 rounded-2xl bg-rmw-dark/70 border border-white/10">
+                                    <p class="text-2xl sm:text-3xl font-black text-white">45+ Yrs</p>
+                                    <p class="text-xs font-semibold text-slate-400 mt-0.5">Family Founded in 1980</p>
+                                </div>
+                                <div class="p-4 rounded-2xl bg-rmw-dark/70 border border-white/10">
+                                    <p class="text-2xl sm:text-3xl font-black text-emerald-400">24/5</p>
+                                    <p class="text-xs font-semibold text-slate-400 mt-0.5">JIT Sequencing &amp; Fleet Delivery</p>
+                                </div>
+                            </div>
+
+                            <div class="pt-1 flex flex-wrap items-center gap-2 text-[11px] font-bold text-slate-300">
+                                <span class="px-2.5 py-1 rounded-lg bg-white/5 border border-white/10"><i class="fas fa-microchip text-rmw-brightred mr-1"></i>Manhattan WMS</span>
+                                <span class="px-2.5 py-1 rounded-lg bg-white/5 border border-white/10"><i class="fas fa-lightbulb text-amber-400 mr-1"></i>Pick-to-Light</span>
+                                <span class="px-2.5 py-1 rounded-lg bg-white/5 border border-white/10"><i class="fas fa-truck text-sky-400 mr-1"></i>USDOT #3290872</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 2. THREE CORE OPERATING DIVISIONS (Interactive Explorer + Full Specs) -->
+            <section id="rmw-divisions" class="py-16 sm:py-24 px-4 sm:px-6 bg-white">
+                <div class="max-w-6xl mx-auto">
+                    <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-12">
+                        <div class="max-w-2xl">
+                            <span class="text-xs font-extrabold uppercase tracking-widest text-rmw-red">Core Operating Divisions</span>
+                            <h2 class="text-2xl sm:text-4xl font-extrabold text-rmw-dark mt-1 mb-2">
+                                End-to-End Manufacturing, Finishing &amp; Dedicated 3PL
+                            </h2>
+                            <p class="text-slate-600 text-sm sm:text-base">
+                                Built to eliminate supply chain handoffs—from raw metal fabrication and mirror polishing to sequenced line-side OEM delivery.
+                            </p>
+                        </div>
+                        <a href="#rmw-rfq" class="inline-flex items-center gap-2 text-sm font-extrabold text-rmw-red hover:text-rmw-dark transition-colors shrink-0">
+                            <span>Request Multi-Division Quote</span>
+                            <i class="fas fa-arrow-right text-xs"></i>
+                        </a>
+                    </div>
+
+                    <!-- 3 Primary Division Cards -->
+                    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                        <!-- Division 1: Dedicated Warehousing & 3PL Sequencing -->
+                        <div class="rounded-3xl border border-slate-200 bg-white overflow-hidden shadow-sm hover:shadow-xl hover:border-rmw-red/40 transition-all flex flex-col justify-between group">
+                            <div>
+                                <div class="relative h-52 overflow-hidden bg-rmw-dark">
+                                    <img src="https://images.unsplash.com/photo-1553413077-190dd305871c?auto=format&fit=crop&w=900&q=80"
+                                         onerror="this.src='https://placehold.co/700x420/1E293B/FFFFFF?text=Dedicated+Warehousing+%26+JIT+3PL'"
+                                         alt="Dedicated 3PL warehousing, material handling, and JIT kitting"
+                                         class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 opacity-90">
+                                    <div class="absolute top-4 left-4 px-3 py-1 rounded-full bg-rmw-dark/85 backdrop-blur-sm text-white text-[11px] font-extrabold uppercase tracking-wider border border-white/15">
+                                        Division 01 &bull; 3PL &amp; Assembly
+                                    </div>
+                                </div>
+                                <div class="p-6 sm:p-7 space-y-3">
+                                    <h3 class="text-xl font-extrabold text-rmw-dark">Dedicated Warehousing, Kitting &amp; JIT Sequencing</h3>
+                                    <p class="text-sm text-slate-600 leading-relaxed">
+                                        Over 400,000 sq. ft. of material management powered by Manhattan WMS and Pick-to-Light verification—supporting heavy truck exhaust sub-assemblies, sequenced line delivery, and dedicated QA staging.
+                                    </p>
+                                    <ul class="space-y-2 pt-2 text-xs font-semibold text-slate-700">
+                                        <li class="flex items-center gap-2"><i class="fas fa-check text-rmw-red"></i><span>Just-In-Time (JIT) Kitting &amp; Line Sequencing</span></li>
+                                        <li class="flex items-center gap-2"><i class="fas fa-check text-rmw-red"></i><span>Sub-Assembly &amp; Incoming Quality Assurance</span></li>
+                                        <li class="flex items-center gap-2"><i class="fas fa-check text-rmw-red"></i><span>Dedicated Intrastate Fleet (10 Power Units)</span></li>
+                                    </ul>
+                                </div>
+                            </div>
+                            <div class="px-6 sm:px-7 pb-6">
+                                <button type="button" onclick="prefillRmwQuote('Dedicated Warehousing / 3PL / JIT Kitting')" class="cursor-pointer w-full py-3 rounded-xl bg-slate-100 hover:bg-rmw-dark hover:text-white text-rmw-dark font-bold text-xs uppercase tracking-wider transition-all">
+                                    Inquire About 3PL Capacity &rarr;
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Division 2: Custom Machining, Tooling & Fabrication -->
+                        <div class="rounded-3xl border-2 border-rmw-dark bg-white overflow-hidden shadow-lg hover:shadow-2xl transition-all flex flex-col justify-between group">
+                            <div>
+                                <div class="relative h-52 overflow-hidden bg-rmw-dark">
+                                    <img src="https://images.unsplash.com/photo-1537462715879-360eeb61a0ad?auto=format&fit=crop&w=900&q=80"
+                                         onerror="this.src='https://placehold.co/700x420/0B1120/FFFFFF?text=Custom+Machining+%26+Tooling'"
+                                         alt="Custom CNC machining, tooling, fixtures, and metal fabrication"
+                                         class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 opacity-90">
+                                    <div class="absolute top-4 left-4 px-3 py-1 rounded-full bg-rmw-red text-white text-[11px] font-extrabold uppercase tracking-wider shadow-md">
+                                        Division 02 &bull; Machine Shop
+                                    </div>
+                                </div>
+                                <div class="p-6 sm:p-7 space-y-3">
+                                    <h3 class="text-xl font-extrabold text-rmw-dark">Custom Machining, Tooling &amp; Fabrication</h3>
+                                    <p class="text-sm text-slate-600 leading-relaxed">
+                                        Operating from our dedicated Chillicothe Machine Shop (4815 OH-159), we build custom fixtures, production tooling, precision machined components, prototypes, and heavy welded fabrications.
+                                    </p>
+                                    <ul class="space-y-2 pt-2 text-xs font-semibold text-slate-700">
+                                        <li class="flex items-center gap-2"><i class="fas fa-check text-rmw-red"></i><span>Custom CNC &amp; Conventional Machining</span></li>
+                                        <li class="flex items-center gap-2"><i class="fas fa-check text-rmw-red"></i><span>Production Tooling, Jigs &amp; Assembly Fixtures</span></li>
+                                        <li class="flex items-center gap-2"><i class="fas fa-check text-rmw-red"></i><span>Metal Fabrication, Welding &amp; Rapid Prototyping</span></li>
+                                    </ul>
+                                </div>
+                            </div>
+                            <div class="px-6 sm:px-7 pb-6">
+                                <button type="button" onclick="prefillRmwQuote('Custom Machining, Tooling & Fabrication')" class="cursor-pointer w-full py-3 rounded-xl bg-rmw-red hover:bg-rmw-brightred text-white font-bold text-xs uppercase tracking-wider transition-all shadow-sm">
+                                    Send a Print / Machining RFQ &rarr;
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Division 3: Industrial Buffing & Mirror Polishing -->
+                        <div class="rounded-3xl border border-slate-200 bg-white overflow-hidden shadow-sm hover:shadow-xl hover:border-rmw-red/40 transition-all flex flex-col justify-between group">
+                            <div>
+                                <div class="relative h-52 overflow-hidden bg-rmw-dark">
+                                    <img src="https://images.unsplash.com/photo-1504917595217-d4dc5ebe6122?auto=format&fit=crop&w=900&q=80"
+                                         onerror="this.src='https://placehold.co/700x420/334155/FFFFFF?text=Industrial+Buffing+%26+Mirror+Polishing'"
+                                         alt="High-end industrial metal buffing and mirror polishing"
+                                         class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 opacity-90">
+                                    <div class="absolute top-4 left-4 px-3 py-1 rounded-full bg-rmw-dark/85 backdrop-blur-sm text-white text-[11px] font-extrabold uppercase tracking-wider border border-white/15">
+                                        Division 03 &bull; Surface Finishing
+                                    </div>
+                                </div>
+                                <div class="p-6 sm:p-7 space-y-3">
+                                    <h3 class="text-xl font-extrabold text-rmw-dark">Industrial Buffing &amp; Mirror Polishing</h3>
+                                    <p class="text-sm text-slate-600 leading-relaxed">
+                                        Showroom-grade cosmetic finishing and high-luster mirror polishing for heavy commercial truck fuel tanks, exhaust components, stainless enclosures, and aluminum hardware.
+                                    </p>
+                                    <ul class="space-y-2 pt-2 text-xs font-semibold text-slate-700">
+                                        <li class="flex items-center gap-2"><i class="fas fa-check text-rmw-red"></i><span>High-Luster Mirror Polishing on Aluminum &amp; Stainless</span></li>
+                                        <li class="flex items-center gap-2"><i class="fas fa-check text-rmw-red"></i><span>Heavy-Duty Commercial Tank &amp; Exhaust Finishing</span></li>
+                                        <li class="flex items-center gap-2"><i class="fas fa-check text-rmw-red"></i><span>ISO 9001 Visual Inspection &amp; Protective Wrapping</span></li>
+                                    </ul>
+                                </div>
+                            </div>
+                            <div class="px-6 sm:px-7 pb-6">
+                                <button type="button" onclick="prefillRmwQuote('Industrial Buffing & Mirror Polishing')" class="cursor-pointer w-full py-3 rounded-xl bg-slate-100 hover:bg-rmw-dark hover:text-white text-rmw-dark font-bold text-xs uppercase tracking-wider transition-all">
+                                    Quote Buffing &amp; Polishing &rarr;
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Full 8-Service Quick Pill Bar (Matches every service listed on Riffle's current site cleanly) -->
+                    <div class="mt-10 p-5 sm:p-6 rounded-2xl bg-slate-50 border border-slate-200/80 flex flex-wrap items-center justify-between gap-3">
+                        <span class="text-xs font-extrabold uppercase tracking-wider text-slate-500">Full Scope Under ISO 9001:2015:</span>
+                        <div class="flex flex-wrap gap-2 text-xs font-bold text-rmw-dark">
+                            <span class="px-3 py-1.5 rounded-lg bg-white border border-slate-200">Machining</span>
+                            <span class="px-3 py-1.5 rounded-lg bg-white border border-slate-200">Tooling</span>
+                            <span class="px-3 py-1.5 rounded-lg bg-white border border-slate-200">Fixtures</span>
+                            <span class="px-3 py-1.5 rounded-lg bg-white border border-slate-200">Prototypes</span>
+                            <span class="px-3 py-1.5 rounded-lg bg-white border border-slate-200">Fab &amp; Welding</span>
+                            <span class="px-3 py-1.5 rounded-lg bg-white border border-slate-200">Buffing &amp; Polishing</span>
+                            <span class="px-3 py-1.5 rounded-lg bg-white border border-slate-200">Sub-Assembly</span>
+                            <span class="px-3 py-1.5 rounded-lg bg-white border border-slate-200">3PL Warehousing &amp; Sequencing</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 3. TECHNOLOGY & ISO QUALITY SPOTLIGHT (Manhattan WMS, Pick-to-Light, ISO 9001:2015) -->
+            <section id="rmw-wms" class="py-16 sm:py-24 px-4 sm:px-6 bg-slate-900 text-white border-y border-white/10">
+                <div class="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+                    <div class="lg:col-span-6 space-y-5">
+                        <span class="text-xs font-extrabold uppercase tracking-widest text-rmw-brightred">Enterprise 3PL Systems &amp; Quality</span>
+                        <h2 class="text-2xl sm:text-4xl font-extrabold leading-tight">
+                            Zero-Error Material Control Powered by Manhattan WMS &amp; Pick-to-Light
+                        </h2>
+                        <p class="text-sm sm:text-base text-slate-300 leading-relaxed">
+                            Tier-1 transportation and industrial OEMs cannot afford line stoppages. Riffle Machine Works pairs enterprise-grade inventory systems with strict ISO 9001:2015 continuous improvement protocols so the exact kit arrives in exact build sequence.
+                        </p>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
+                            <div class="p-4 rounded-2xl bg-white/5 border border-white/10">
+                                <div class="text-rmw-brightred text-lg mb-2"><i class="fas fa-server"></i></div>
+                                <h3 class="text-sm font-extrabold text-white">Manhattan WMS Integration</h3>
+                                <p class="text-xs text-slate-300 mt-1 leading-relaxed">Real-time lot visibility, cycle-count accuracy, and automated ASN/EDI inventory tracking across all 5 Chillicothe facilities.</p>
+                            </div>
+                            <div class="p-4 rounded-2xl bg-white/5 border border-white/10">
+                                <div class="text-amber-400 text-lg mb-2"><i class="fas fa-lightbulb"></i></div>
+                                <h3 class="text-sm font-extrabold text-white">Pick-to-Light Verification</h3>
+                                <p class="text-xs text-slate-300 mt-1 leading-relaxed">Error-proofed visual picking guides material handlers for high-velocity kitting and line-side build sequencing.</p>
+                            </div>
+                            <div class="p-4 rounded-2xl bg-white/5 border border-white/10">
+                                <div class="text-emerald-400 text-lg mb-2"><i class="fas fa-award"></i></div>
+                                <h3 class="text-sm font-extrabold text-white">ISO 9001:2015 Certified QMS</h3>
+                                <p class="text-xs text-slate-300 mt-1 leading-relaxed">Certified across Warehousing, Sub-Assembly, Fabrication, Buffing, Kitting, and Sequencing with documented QA audits.</p>
+                            </div>
+                            <div class="p-4 rounded-2xl bg-white/5 border border-white/10">
+                                <div class="text-sky-400 text-lg mb-2"><i class="fas fa-truck-fast"></i></div>
+                                <h3 class="text-sm font-extrabold text-white">In-House Fleet (USDOT 3290872)</h3>
+                                <p class="text-xs text-slate-300 mt-1 leading-relaxed">Dedicated company tractors and trailers providing reliable intrastate shuttles and dock-to-dock JIT replenishment.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="lg:col-span-6 space-y-5">
+                        <div class="rounded-3xl overflow-hidden border border-white/15 shadow-2xl">
+                            <img src="https://images.unsplash.com/photo-1581092160562-40aa08e78837?auto=format&fit=crop&w=1000&q=80"
+                                 onerror="this.src='https://placehold.co/800x520/1E293B/FFFFFF?text=ISO+9001+Quality+Control+%26+WMS'"
+                                 alt="ISO 9001 quality inspection and enterprise manufacturing systems"
+                                 class="w-full h-72 sm:h-80 object-cover">
+                        </div>
+
+                        <!-- Corrected ISO Quality Policy Quote (Fixes the typo "continues" -> "continuous") -->
+                        <div class="p-6 rounded-2xl bg-rmw-steel/80 border-l-4 border-rmw-red">
+                            <p class="text-xs font-extrabold uppercase tracking-wider text-slate-400 mb-1.5">Riffle Machine Works Quality Policy</p>
+                            <p class="text-sm italic text-slate-100 leading-relaxed">
+                                "Riffle Machine Works is committed to manufacturing and delivering superior products through continuous improvement that meets or exceeds the needs and expectations of our customers."
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 4. HERITAGE & COMMUNITY (1980 - Present) -->
+            <section id="rmw-about" class="py-16 sm:py-24 px-4 sm:px-6 bg-white">
+                <div class="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+                    <div class="lg:col-span-6 space-y-4">
+                        <span class="text-xs font-extrabold uppercase tracking-widest text-rmw-red">Ross County Heritage Since 1980</span>
+                        <h2 class="text-2xl sm:text-4xl font-extrabold text-rmw-dark leading-tight">
+                            From a Family Machine Shop to a 400,000+ Sq. Ft. Regional Powerhouse
+                        </h2>
+                        <p class="text-sm sm:text-base text-slate-600 leading-relaxed">
+                            Founded in 1980 by Robert and Grace Riffle as a family-run machine and fabrication shop, Riffle Machine Works grew alongside Southern Ohio's industrial corridor. In 2000, we launched our long-standing partnership supporting heavy commercial truck manufacturing with exhaust sub-assemblies, dedicated warehousing, and Just-In-Time (JIT) kitting.
+                        </p>
+                        <p class="text-sm sm:text-base text-slate-600 leading-relaxed">
+                            Today, spanning <strong>five Chillicothe facilities</strong> and more than <strong>400,000 square feet</strong>, we remain committed to hands-on partnership, Ross County community involvement, and expanding capacity for commercial transportation, industrial equipment, and domestic defense supply chains.
+                        </p>
+                    </div>
+
+                    <!-- Timeline Milestones -->
+                    <div class="lg:col-span-6 space-y-3.5">
+                        <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200 flex items-start gap-4">
+                            <span class="px-3 py-1.5 rounded-xl bg-rmw-dark text-white font-black text-xs shrink-0">1980</span>
+                            <div>
+                                <h3 class="text-sm font-extrabold text-rmw-dark">Founded in Chillicothe, Ohio</h3>
+                                <p class="text-xs text-slate-600 mt-0.5">Robert and Grace Riffle establish Riffle Machine Works, delivering precision machining and fabrication to Ross County.</p>
+                            </div>
+                        </div>
+                        <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200 flex items-start gap-4">
+                            <span class="px-3 py-1.5 rounded-xl bg-rmw-red text-white font-black text-xs shrink-0">2000</span>
+                            <div>
+                                <h3 class="text-sm font-extrabold text-rmw-dark">Heavy Transportation &amp; JIT 3PL Launch</h3>
+                                <p class="text-xs text-slate-600 mt-0.5">Expanded into exhaust sub-assemblies, dedicated warehousing, and sequenced JIT kitting for major commercial truck production.</p>
+                            </div>
+                        </div>
+                        <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200 flex items-start gap-4">
+                            <span class="px-3 py-1.5 rounded-xl bg-rmw-dark text-white font-black text-xs shrink-0">TODAY</span>
+                            <div>
+                                <h3 class="text-sm font-extrabold text-rmw-dark">5 Facilities &bull; 400,000+ Sq. Ft. &bull; ISO 9001:2015</h3>
+                                <p class="text-xs text-slate-600 mt-0.5">Equipped with Manhattan WMS, Pick-to-Light, in-house trucking fleet, mirror buffing, and custom CNC machining ready for new OEM partners.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 5. CAREERS / FAST 2-MINUTE LOCAL RECRUITING SECTION -->
+            <section id="rmw-careers" class="py-16 sm:py-20 px-4 sm:px-6 bg-slate-50 border-y border-slate-200/80">
+                <div class="max-w-6xl mx-auto">
+                    <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+                        <div>
+                            <span class="text-xs font-extrabold uppercase tracking-widest text-rmw-red">Join Our Chillicothe Team</span>
+                            <h2 class="text-2xl sm:text-4xl font-extrabold text-rmw-dark mt-1">Career Opportunities</h2>
+                            <p class="text-sm text-slate-600 mt-1">Direct, mobile-friendly applications so Ross County talent can apply in under 2 minutes.</p>
+                        </div>
+                        <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-bold self-start md:self-auto">
+                            <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+                            <span>Now Hiring Across 5 Chillicothe Sites</span>
+                        </span>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+                        <div class="p-5 rounded-2xl bg-white border border-slate-200 hover:border-rmw-red/50 transition-all flex flex-col justify-between gap-4">
+                            <div>
+                                <span class="text-[10px] font-extrabold uppercase tracking-wider text-rmw-red">Machine Shop</span>
+                                <h3 class="text-base font-extrabold text-rmw-dark mt-1">CNC Machinist / Fabricator</h3>
+                                <p class="text-xs text-slate-500 mt-1">4815 OH-159 &bull; Full-Time &bull; Tooling, Welding &amp; Prototypes</p>
+                            </div>
+                            <button type="button" onclick="openApplyModal('CNC Machinist / Fabricator')" class="cursor-pointer w-full py-2.5 rounded-xl bg-rmw-dark hover:bg-rmw-red text-white font-bold text-xs transition-all">
+                                Quick Apply &rarr;
+                            </button>
+                        </div>
+
+                        <div class="p-5 rounded-2xl bg-white border border-slate-200 hover:border-rmw-red/50 transition-all flex flex-col justify-between gap-4">
+                            <div>
+                                <span class="text-[10px] font-extrabold uppercase tracking-wider text-rmw-red">3PL &amp; Warehousing</span>
+                                <h3 class="text-base font-extrabold text-rmw-dark mt-1">Forklift / Material Handler</h3>
+                                <p class="text-xs text-slate-500 mt-1">Chillicothe, OH &bull; 1st &amp; 2nd Shift &bull; Manhattan WMS</p>
+                            </div>
+                            <button type="button" onclick="openApplyModal('Forklift Operator / Material Handler')" class="cursor-pointer w-full py-2.5 rounded-xl bg-rmw-dark hover:bg-rmw-red text-white font-bold text-xs transition-all">
+                                Quick Apply &rarr;
+                            </button>
+                        </div>
+
+                        <div class="p-5 rounded-2xl bg-white border border-slate-200 hover:border-rmw-red/50 transition-all flex flex-col justify-between gap-4">
+                            <div>
+                                <span class="text-[10px] font-extrabold uppercase tracking-wider text-rmw-red">Sub-Assembly</span>
+                                <h3 class="text-base font-extrabold text-rmw-dark mt-1">Production Assembler / Kitter</h3>
+                                <p class="text-xs text-slate-500 mt-1">Chillicothe, OH &bull; Pick-to-Light &amp; JIT Sequencing</p>
+                            </div>
+                            <button type="button" onclick="openApplyModal('Production Assembler / Kitter')" class="cursor-pointer w-full py-2.5 rounded-xl bg-rmw-dark hover:bg-rmw-red text-white font-bold text-xs transition-all">
+                                Quick Apply &rarr;
+                            </button>
+                        </div>
+
+                        <div class="p-5 rounded-2xl bg-white border border-slate-200 hover:border-rmw-red/50 transition-all flex flex-col justify-between gap-4">
+                            <div>
+                                <span class="text-[10px] font-extrabold uppercase tracking-wider text-rmw-red">Surface Finishing</span>
+                                <h3 class="text-base font-extrabold text-rmw-dark mt-1">Metal Buffer &amp; Polisher</h3>
+                                <p class="text-xs text-slate-500 mt-1">Chillicothe, OH &bull; Full-Time &bull; Paid Training</p>
+                            </div>
+                            <button type="button" onclick="openApplyModal('Metal Buffer & Polisher')" class="cursor-pointer w-full py-2.5 rounded-xl bg-rmw-dark hover:bg-rmw-red text-white font-bold text-xs transition-all">
+                                Quick Apply &rarr;
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 6. LOCATIONS, DOCK HOURS & DIRECT RFQ FORM -->
+            <section id="rmw-rfq" class="py-16 sm:py-24 px-4 sm:px-6 bg-white">
+                <div id="rmw-locations" class="max-w-6xl mx-auto rounded-3xl overflow-hidden shadow-xl border border-slate-200 grid grid-cols-1 lg:grid-cols-12">
+                    <!-- Left Location & Dock Info Panel -->
+                    <div class="lg:col-span-5 bg-rmw-dark text-white p-7 sm:p-10 flex flex-col justify-between space-y-6">
+                        <div class="space-y-5">
+                            <div>
+                                <span class="text-xs font-extrabold uppercase tracking-wider text-rmw-brightred">Chillicothe, Ohio Facilities</span>
+                                <h3 class="text-2xl sm:text-3xl font-extrabold mt-1">Request a Quote or Schedule a Plant Tour</h3>
+                                <p class="text-slate-300 text-sm mt-2 leading-relaxed">
+                                    Direct buyer routing for 3PL warehousing space, JIT sequencing programs, CNC prints, and mirror polishing projects.
+                                </p>
+                            </div>
+
+                            <div class="space-y-3 text-sm">
+                                <div class="p-4 rounded-2xl bg-white/5 border border-white/10">
+                                    <p class="text-[11px] font-extrabold uppercase tracking-wider text-rmw-brightred">Main Office &amp; 3PL Headquarters</p>
+                                    <p class="font-bold text-white mt-0.5">5746 OH-159, Chillicothe, OH 45601</p>
+                                    <p class="text-xs text-slate-300 mt-1"><i class="fas fa-phone mr-1.5 text-slate-400"></i>(740) 775-3059</p>
+                                </div>
+
+                                <div class="p-4 rounded-2xl bg-white/5 border border-white/10">
+                                    <p class="text-[11px] font-extrabold uppercase tracking-wider text-rmw-brightred">Machine Shop &amp; Fabrication</p>
+                                    <p class="font-bold text-white mt-0.5">4815 OH-159, Chillicothe, OH 45601</p>
+                                    <p class="text-xs text-slate-300 mt-1"><i class="fas fa-phone mr-1.5 text-slate-400"></i>(740) 775-2838</p>
+                                </div>
+
+                                <div class="p-4 rounded-2xl bg-white/5 border border-white/10 text-xs space-y-1">
+                                    <p class="font-extrabold uppercase tracking-wider text-slate-400">Operating &amp; Dock Hours</p>
+                                    <p class="text-slate-200"><strong class="text-white">Business Office:</strong> Mon – Fri, 7:00 AM – 5:00 PM</p>
+                                    <p class="text-slate-200"><strong class="text-white">Shipping / Receiving:</strong> Sun 11:00 PM – Fri 12:00 PM</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="pt-4 border-t border-white/10 flex items-center justify-between text-xs text-slate-400">
+                            <span>ISO 9001:2015 Certified</span>
+                            <span>USDOT #3290872</span>
+                        </div>
+                    </div>
+
+                    <!-- Right Buyer RFQ Form -->
+                    <div class="lg:col-span-7 bg-white p-7 sm:p-10">
+                        <form id="rmwRfqForm" class="space-y-4">
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <div>
+                                    <label for="rmw-name" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">Full Name &amp; Title *</label>
+                                    <input type="text" id="rmw-name" placeholder="Alex Buyer, Supply Chain Manager" required
+                                        class="w-full px-4 py-3 rounded-xl border border-slate-200 bg-slate-50/70 text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-rmw-red">
+                                </div>
+                                <div>
+                                    <label for="rmw-email" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">Work Email *</label>
+                                    <input type="email" id="rmw-email" placeholder="buyer@oemcompany.com" required
+                                        class="w-full px-4 py-3 rounded-xl border border-slate-200 bg-slate-50/70 text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-rmw-red">
+                                </div>
+                            </div>
+
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <div>
+                                    <label for="rmw-company" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">Company Name</label>
+                                    <input type="text" id="rmw-company" placeholder="Midwest Heavy Equipment OEM"
+                                        class="w-full px-4 py-3 rounded-xl border border-slate-200 bg-slate-50/70 text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-rmw-red">
+                                </div>
+                                <div>
+                                    <label for="rmw-division" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">Service Division *</label>
+                                    <select id="rmw-division" required
+                                        class="w-full px-4 py-3 rounded-xl border border-slate-200 bg-slate-50/70 text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-rmw-red">
+                                        <option value="Dedicated Warehousing / 3PL / JIT Kitting">Dedicated Warehousing / 3PL / JIT Kitting</option>
+                                        <option value="Custom Machining, Tooling & Fabrication">Custom Machining, Tooling &amp; Fabrication</option>
+                                        <option value="Industrial Buffing & Mirror Polishing">Industrial Buffing &amp; Mirror Polishing</option>
+                                        <option value="Sub-Assembly & Line Sequencing">Sub-Assembly &amp; Line Sequencing</option>
+                                        <option value="Multi-Service OEM Partnership">Multi-Service OEM Partnership</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div>
+                                <label for="rmw-details" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">Project Specs, Pallet/Sq-Ft Needs, or Print Summary *</label>
+                                <textarea id="rmw-details" rows="4" required placeholder="Share part dimensions, alloy, annual volumes, or warehousing/kitting timeline..."
+                                    class="w-full px-4 py-3 rounded-xl border border-slate-200 bg-slate-50/70 text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-rmw-red"></textarea>
+                            </div>
+
+                            <button type="submit" class="cursor-pointer w-full py-4 px-6 rounded-xl bg-rmw-red hover:bg-rmw-brightred text-white font-extrabold text-sm shadow-lg shadow-rmw-red/20 transition-all">
+                                Submit RFQ Inquiry (Mockup Demo)
+                            </button>
+                            <p class="text-[11px] text-center text-slate-400">
+                                On the live site, this form routes directly to Riffle Machine Works' estimating &amp; 3PL inbox with zero spam.
+                            </p>
+                        </form>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 7. FOOTER (Clean, Current Year, No "Created with Wix.com") -->
+            <footer class="bg-rmw-dark text-slate-400 py-10 px-4 sm:px-6 border-t border-white/10">
+                <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6 text-xs">
+                    <div>
+                        <p class="text-base font-black text-white uppercase tracking-tight">RIFFLE <span class="text-rmw-brightred">MACHINE WORKS</span>, INC.</p>
+                        <p class="mt-1">5746 OH-159 &amp; 4815 OH-159, Chillicothe, OH 45601 &bull; ISO 9001:2015 Certified</p>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-4 font-semibold">
+                        <a href="#rmw-divisions" class="hover:text-white transition-colors">Services</a>
+                        <a href="#rmw-wms" class="hover:text-white transition-colors">3PL &amp; WMS</a>
+                        <a href="#rmw-careers" class="hover:text-white transition-colors">Careers</a>
+                        <a href="#rmw-rfq" class="hover:text-white transition-colors">Request Quote</a>
+                        <span class="text-slate-600">|</span>
+                        <span>&copy; <span id="rmw-year"></span> Riffle Machine Works, Inc.</span>
+                    </div>
+                </div>
+            </footer>
+        </div>
+    </main>
+
+    <!-- =====================================================================
+         VIEW 2: PRINT-READY 1-PAGE CAPABILITY STATEMENT PDF PREVIEW
+         (Included deliverable in MEG AND GREG GROUP's $950 Upgrade Pack)
+         ===================================================================== -->
+    <section id="view-capability" class="hidden panel-enter py-8 sm:py-12 px-4 sm:px-6">
+        <div class="max-w-4xl mx-auto space-y-5">
+            <!-- Action Bar -->
+            <div class="no-print flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-white p-4 rounded-2xl border border-slate-200 shadow-sm">
+                <div>
+                    <span class="text-[11px] font-extrabold uppercase tracking-wider text-mgg-blue">Included in the $950 Digital Upgrade Pack</span>
+                    <p class="text-sm font-bold text-rmw-dark">1-Page Defense &amp; Tier-1 OEM Capability Statement (Print / Save as PDF)</p>
+                </div>
+                <button type="button" onclick="window.print()" class="cursor-pointer inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-mgg-navy hover:bg-mgg-blue text-white text-xs font-extrabold shadow-sm transition-all">
+                    <i class="fas fa-print"></i>
+                    <span>Print / Save Sample PDF</span>
+                </button>
+            </div>
+
+            <!-- 1-Page Executive Sheet (Letter Proportions) -->
+            <div id="cap-sheet-printable" class="bg-white rounded-3xl shadow-2xl border border-slate-200 overflow-hidden">
+                <!-- Header Band -->
+                <div class="bg-rmw-dark text-white p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b-4 border-rmw-red">
+                    <div class="flex items-center gap-4">
+                        <svg class="h-14 w-14 shrink-0" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Riffle Machine Works Emblem">
+                            <rect x="6" y="6" width="108" height="108" rx="22" fill="#1E293B"/>
+                            <circle cx="60" cy="60" r="34" fill="#0B1120" stroke="#DC2626" stroke-width="4"/>
+                            <text x="60" y="66" text-anchor="middle" fill="#FFFFFF" font-family="Inter, Arial Black, sans-serif" font-weight="900" font-size="22">RMW</text>
+                        </svg>
+                        <div>
+                            <h2 class="text-xl sm:text-2xl font-black uppercase tracking-tight">Riffle Machine Works, Inc.</h2>
+                            <p class="text-xs sm:text-sm font-semibold text-slate-300">Precision Machining &bull; Sub-Assembly &bull; Mirror Polishing &bull; JIT 3PL Warehousing</p>
+                        </div>
+                    </div>
+                    <div class="text-left sm:text-right text-xs space-y-0.5 shrink-0">
+                        <span class="inline-block px-3 py-1 rounded-md bg-rmw-red text-white font-black uppercase tracking-wider mb-1">CAPABILITY STATEMENT</span>
+                        <p class="font-bold text-white">ISO 9001:2015 Certified</p>
+                        <p class="text-slate-300">Est. 1980 &bull; Chillicothe, Ohio</p>
+                    </div>
+                </div>
+
+                <!-- Corporate Data Strip -->
+                <div class="bg-slate-50 border-b border-slate-200 px-6 sm:px-8 py-4 grid grid-cols-2 sm:grid-cols-4 gap-4 text-xs">
+                    <div>
+                        <span class="block text-[10px] font-extrabold uppercase text-slate-400">Footprint</span>
+                        <strong class="text-rmw-dark">400,000+ Sq. Ft. (5 Sites)</strong>
+                    </div>
+                    <div>
+                        <span class="block text-[10px] font-extrabold uppercase text-slate-400">Quality System</span>
+                        <strong class="text-rmw-dark">ISO 9001:2015 Certified</strong>
+                    </div>
+                    <div>
+                        <span class="block text-[10px] font-extrabold uppercase text-slate-400">WMS / Fleet</span>
+                        <strong class="text-rmw-dark">Manhattan WMS &bull; USDOT 3290872</strong>
+                    </div>
+                    <div>
+                        <span class="block text-[10px] font-extrabold uppercase text-slate-400">Target NAICS</span>
+                        <strong class="text-rmw-dark">332710 &bull; 493110 &bull; 332813 &bull; 488991</strong>
+                    </div>
+                </div>
+
+                <!-- Two-Column Spec Body -->
+                <div class="p-6 sm:p-8 grid grid-cols-1 md:grid-cols-12 gap-6 text-xs sm:text-sm">
+                    <!-- Left 7 Cols -->
+                    <div class="md:col-span-7 space-y-5">
+                        <div>
+                            <h3 class="text-xs font-black uppercase tracking-wider text-rmw-red border-b border-slate-200 pb-1 mb-2">Company Overview</h3>
+                            <p class="text-slate-700 leading-relaxed">
+                                Founded in 1980 in Chillicothe, Ohio, <strong>Riffle Machine Works, Inc.</strong> is an ISO 9001:2015 certified contract manufacturer and Third-Party Logistics (3PL) provider serving the commercial transportation and industrial equipment sectors. With over 400,000 sq. ft. across five local facilities, Riffle seamlessly combines in-house machining, fabrication, mirror polishing, sub-assembly, and Manhattan WMS-driven Just-In-Time (JIT) sequencing.
+                            </p>
+                        </div>
+
+                        <div>
+                            <h3 class="text-xs font-black uppercase tracking-wider text-rmw-red border-b border-slate-200 pb-1 mb-2">Core Competencies</h3>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs text-slate-700">
+                                <ul class="space-y-1.5">
+                                    <li><i class="fas fa-caret-right text-rmw-red mr-1.5"></i><strong>Dedicated 3PL Warehousing &amp; JIT Kitting</strong></li>
+                                    <li><i class="fas fa-caret-right text-rmw-red mr-1.5"></i><strong>Pick-to-Light Line Sequencing</strong></li>
+                                    <li><i class="fas fa-caret-right text-rmw-red mr-1.5"></i><strong>Heavy Vehicle Exhaust Sub-Assemblies</strong></li>
+                                    <li><i class="fas fa-caret-right text-rmw-red mr-1.5"></i><strong>Dedicated Intrastate Shuttle Fleet</strong></li>
+                                </ul>
+                                <ul class="space-y-1.5">
+                                    <li><i class="fas fa-caret-right text-rmw-red mr-1.5"></i><strong>Custom CNC &amp; Conventional Machining</strong></li>
+                                    <li><i class="fas fa-caret-right text-rmw-red mr-1.5"></i><strong>Tooling, Jigs, Fixtures &amp; Prototypes</strong></li>
+                                    <li><i class="fas fa-caret-right text-rmw-red mr-1.5"></i><strong>Structural Metal Fabrication &amp; Welding</strong></li>
+                                    <li><i class="fas fa-caret-right text-rmw-red mr-1.5"></i><strong>High-Luster Industrial Buffing &amp; Polishing</strong></li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div>
+                            <h3 class="text-xs font-black uppercase tracking-wider text-rmw-red border-b border-slate-200 pb-1 mb-2">Past Performance Highlights</h3>
+                            <ul class="space-y-1.5 text-xs text-slate-700">
+                                <li><i class="fas fa-check text-emerald-600 mr-1.5"></i><strong>25+ Years Heavy Truck OEM Support:</strong> Continuous Tier-1 partner providing exhaust sub-assemblies, material management, and sequenced JIT line delivery in Ross County, OH.</li>
+                                <li><i class="fas fa-check text-emerald-600 mr-1.5"></i><strong>Regional Industrial &amp; Custom Tooling:</strong> 45+ years supplying custom machined fixtures, welded fabrications, and mirror-polished assemblies to Midwest manufacturers.</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Right 5 Cols -->
+                    <div class="md:col-span-5 space-y-5">
+                        <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-2.5">
+                            <h3 class="text-xs font-black uppercase tracking-wider text-rmw-dark">Key Differentiators</h3>
+                            <ul class="space-y-2 text-xs text-slate-700">
+                                <li class="flex items-start gap-2"><i class="fas fa-shield-halved text-rmw-red mt-0.5"></i><span><strong>Single-Source Efficiency:</strong> Machine, polish, assemble, warehouse, and deliver without extra freight hops.</span></li>
+                                <li class="flex items-start gap-2"><i class="fas fa-microchip text-rmw-red mt-0.5"></i><span><strong>Enterprise Tech Stack:</strong> Manhattan WMS &amp; Pick-to-Light accuracy for zero-defect sequencing.</span></li>
+                                <li class="flex items-start gap-2"><i class="fas fa-clock text-rmw-red mt-0.5"></i><span><strong>Extended Dock Windows:</strong> Receiving &amp; shipping Sun 11pm – Fri 12pm for 24/5 OEM schedules.</span></li>
+                            </ul>
+                        </div>
+
+                        <div class="p-4 rounded-2xl bg-rmw-dark text-white space-y-2 text-xs">
+                            <h3 class="text-xs font-black uppercase tracking-wider text-rmw-brightred">Direct Contact &amp; Facilities</h3>
+                            <p><strong>Main Office / 3PL HQ:</strong><br>5746 OH-159, Chillicothe, OH 45601<br>Phone: (740) 775-3059</p>
+                            <p class="pt-1"><strong>Machine Shop &amp; Fabrication:</strong><br>4815 OH-159, Chillicothe, OH 45601<br>Phone: (740) 775-2838</p>
+                            <p class="pt-1 text-slate-300"><strong>Web:</strong> www.rifflemachineworks.com</p>
+                            <p class="text-[10px] text-slate-400 pt-2 border-t border-white/10">UEI / CAGE / SAM.gov details can be added here prior to final PDF export.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- =====================================================================
+         VIEW 3: BEFORE VS. AFTER UPGRADE BRIEF (FOR MEETING DISCUSSION)
+         ===================================================================== -->
+    <section id="view-audit" class="hidden panel-enter py-8 sm:py-12 px-4 sm:px-6">
+        <div class="max-w-5xl mx-auto space-y-6">
+            <div class="bg-mgg-navy text-white rounded-3xl p-6 sm:p-8 shadow-xl flex flex-col md:flex-row md:items-center justify-between gap-6">
+                <div class="space-y-2 max-w-2xl">
+                    <span class="inline-block px-3 py-1 rounded-full bg-mgg-gold/20 text-mgg-brightgold text-xs font-extrabold uppercase tracking-wider">
+                        Executive Meeting Brief &bull; MEG AND GREG GROUP, LLC
+                    </span>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold">Why Upgrading Riffle's Digital Presence Pays Off Immediately</h2>
+                    <p class="text-sm text-slate-300 leading-relaxed">
+                        Riffle Machine Works already has an extraordinary 400,000+ sq. ft. operation, ISO 9001:2015 certification, Manhattan WMS, and Pick-to-Light. Your current website simply undersells the scale and professionalism you already deliver on the floor.
+                    </p>
+                </div>
+                <div class="shrink-0 bg-white/10 border border-white/15 rounded-2xl p-5 text-center min-w-[200px]">
+                    <span class="block text-[10px] font-extrabold uppercase tracking-wider text-mgg-brightgold">Turnkey 5-Day Upgrade</span>
+                    <span class="block text-3xl font-black text-white mt-1">$950</span>
+                    <span class="block text-xs text-slate-300">Flat Rate &bull; Full Ownership</span>
+                </div>
+            </div>
+
+            <!-- Before vs After Table -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <!-- Current Site Gaps -->
+                <div class="bg-white rounded-3xl border border-slate-200 p-6 sm:p-7 shadow-sm space-y-4">
+                    <div class="flex items-center gap-2.5 pb-3 border-b border-slate-100">
+                        <span class="w-8 h-8 rounded-xl bg-rose-50 text-rose-600 flex items-center justify-center"><i class="fas fa-triangle-exclamation"></i></span>
+                        <div>
+                            <h3 class="text-base font-extrabold text-slate-900">Current Site Gaps (rifflemachineworks.com)</h3>
+                            <p class="text-xs text-slate-500">What new OEM &amp; Defense buyers see today</p>
+                        </div>
+                    </div>
+                    <ul class="space-y-3 text-sm text-slate-600">
+                        <li class="flex items-start gap-2.5">
+                            <i class="fas fa-times-circle text-rose-500 mt-1 shrink-0"></i>
+                            <span><strong>Outdated 2023 Wix Footer:</strong> Displays <em>"&copy; 2023 ... Proudly created with Wix.com"</em>, making a 45-year, 400K sq. ft. supplier look smaller than it is.</span>
+                        </li>
+                        <li class="flex items-start gap-2.5">
+                            <i class="fas fa-times-circle text-rose-500 mt-1 shrink-0"></i>
+                            <span><strong>Visible Nav &amp; Copy Typos:</strong> Live site currently shows <em>"Carreer Opportnities"</em>, <em>"continues improvement"</em>, and raw image filenames (<em>Picture1.jpg</em>, <em>13.jpg</em>, <em>Beige Podium</em>).</span>
+                        </li>
+                        <li class="flex items-start gap-2.5">
+                            <i class="fas fa-times-circle text-rose-500 mt-1 shrink-0"></i>
+                            <span><strong>Buried Differentiators:</strong> 400,000+ sq. ft., 5 sites, Manhattan WMS, Pick-to-Light, and ISO 9001:2015 are hidden several clicks deep instead of front-and-center.</span>
+                        </li>
+                        <li class="flex items-start gap-2.5">
+                            <i class="fas fa-times-circle text-rose-500 mt-1 shrink-0"></i>
+                            <span><strong>No Downloadable Capability PDF or Fast RFQ:</strong> Procurement engineers have to call or hunt across pages to vet Riffle for new commercial or defense contracts.</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- After MEG & GREG Upgrade -->
+                <div class="bg-white rounded-3xl border-2 border-emerald-500/60 p-6 sm:p-7 shadow-md space-y-4">
+                    <div class="flex items-center gap-2.5 pb-3 border-b border-slate-100">
+                        <span class="w-8 h-8 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center"><i class="fas fa-check-double"></i></span>
+                        <div>
+                            <h3 class="text-base font-extrabold text-slate-900">After 5-Day Upgrade (Included for $950)</h3>
+                            <p class="text-xs text-slate-500">Ready for Tier-1 OEM, Defense &amp; Local Recruiting</p>
+                        </div>
+                    </div>
+                    <ul class="space-y-3 text-sm text-slate-700">
+                        <li class="flex items-start gap-2.5">
+                            <i class="fas fa-check-circle text-emerald-600 mt-1 shrink-0"></i>
+                            <span><strong>Zero Wix Bloat &amp; 100% Ownership:</strong> Lightning-fast custom HTML website tailored to Riffle's real Chillicothe operations—no ongoing Wix subscription traps.</span>
+                        </li>
+                        <li class="flex items-start gap-2.5">
+                            <i class="fas fa-check-circle text-emerald-600 mt-1 shrink-0"></i>
+                            <span><strong>Instant Enterprise Credibility:</strong> ISO 9001:2015, 400,000+ sq. ft., 5 facilities, Manhattan WMS, Pick-to-Light, and USDOT fleet featured right above the fold.</span>
+                        </li>
+                        <li class="flex items-start gap-2.5">
+                            <i class="fas fa-check-circle text-emerald-600 mt-1 shrink-0"></i>
+                            <span><strong>1-Page Capability Statement PDF &amp; Vector Logo:</strong> Ready to attach to OEM vendor portals, RFIs, and LinkedIn company outreach immediately.</span>
+                        </li>
+                        <li class="flex items-start gap-2.5">
+                            <i class="fas fa-check-circle text-emerald-600 mt-1 shrink-0"></i>
+                            <span><strong>Direct RFQ &amp; 2-Minute Mobile Recruiting:</strong> Clean quote intake for new customers plus faster local hiring for machinists, assemblers, and forklift operators.</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Optional Next-Phase Growth Synergy Card (90-Day Diversification / WOSB Teaming) -->
+            <div class="bg-white rounded-3xl border border-slate-200 p-6 sm:p-7 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-5">
+                <div class="space-y-1.5 max-w-2xl">
+                    <span class="text-[11px] font-extrabold uppercase tracking-wider text-mgg-blue">Phase 2 Synergy (Optional)</span>
+                    <h3 class="text-lg font-extrabold text-mgg-navy">Diversification &amp; WOSB Teaming Beyond Single-OEM Reliance</h3>
+                    <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                        Once Riffle's digital foundation is live, <strong>MEG AND GREG GROUP, LLC (WOSB &bull; CAGE: 23WQ7)</strong> can also team with Riffle on non-automotive commercial OEM outreach, DLA/defense kitting &amp; machining RFQs, and OhioBuys procurement—keeping your presses, welders, and warehouse bays full without adding W-2 sales overhead.
+                    </p>
+                </div>
+                <button type="button" onclick="switchPresenterView('website')" class="cursor-pointer shrink-0 px-6 py-3.5 rounded-xl bg-mgg-navy hover:bg-mgg-blue text-white font-bold text-xs uppercase tracking-wider transition-all">
+                    Return to Website Preview &rarr;
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Quick-Apply Modal for Riffle Careers Section -->
+    <div id="rmw-apply-modal" class="no-print hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-2xl border border-slate-200 relative space-y-4">
+            <button type="button" id="rmw-apply-close" aria-label="Close Application Modal" class="cursor-pointer absolute top-5 right-5 w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center font-bold">
+                &times;
+            </button>
+
+            <div>
+                <span class="text-[11px] font-extrabold uppercase tracking-wider text-rmw-red">Chillicothe, OH &bull; Direct Hire</span>
+                <h3 class="text-xl font-extrabold text-rmw-dark mt-0.5">2-Minute Quick Application</h3>
+                <p id="rmw-apply-role-label" class="text-xs font-semibold text-slate-500 mt-1">Applying for: Production Team</p>
+            </div>
+
+            <form id="rmwApplyForm" class="space-y-3.5">
+                <input type="hidden" id="rmw-apply-role-input" value="">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-[11px] font-bold uppercase text-slate-600 mb-1">Full Name *</label>
+                        <input type="text" required placeholder="Jordan Smith" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-rmw-red">
+                    </div>
+                    <div>
+                        <label class="block text-[11px] font-bold uppercase text-slate-600 mb-1">Phone Number *</label>
+                        <input type="tel" required placeholder="(740) 555-0148" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-rmw-red">
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-[11px] font-bold uppercase text-slate-600 mb-1">Preferred Shift</label>
+                    <select class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-rmw-red">
+                        <option>1st Shift</option>
+                        <option>2nd Shift</option>
+                        <option>3rd Shift / Shipping &amp; Receiving</option>
+                        <option>Open to Any Shift</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-[11px] font-bold uppercase text-slate-600 mb-1">Experience Summary *</label>
+                    <textarea rows="3" required placeholder="Briefly share forklift, CNC, welding, buffing, or warehouse experience..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-rmw-red"></textarea>
+                </div>
+                <button type="submit" class="cursor-pointer w-full py-3.5 rounded-xl bg-rmw-red hover:bg-rmw-brightred text-white font-extrabold text-sm shadow-md transition-all">
+                    Submit Demo Application
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        /**
+         * Displays a transient toast notification in the bottom-right corner.
+         * @param {string} message - Text to show.
+         */
+        function showToast(message) {
+            try {
+                const container = document.getElementById('toast-container');
+                if (!container) return;
+                const toast = document.createElement('div');
+                toast.className = 'pointer-events-auto flex items-center gap-2.5 px-4 py-3 rounded-2xl border-l-4 border-mgg-gold bg-mgg-navy text-white text-xs sm:text-sm shadow-2xl transition-opacity duration-300';
+                const icon = document.createElement('i');
+                icon.className = 'fas fa-check-circle text-mgg-brightgold';
+                const span = document.createElement('span');
+                span.textContent = message;
+                toast.appendChild(icon);
+                toast.appendChild(span);
+                container.appendChild(toast);
+
+                setTimeout(() => {
+                    toast.style.opacity = '0';
+                    setTimeout(() => toast.remove(), 300);
+                }, 3600);
+            } catch (err) {
+                console.error('Toast error:', err);
+            }
+        }
+
+        /**
+         * Switches between the 3 meeting presentation views: 'website', 'capability', and 'audit'.
+         * @param {string} viewKey
+         */
+        function switchPresenterView(viewKey) {
+            try {
+                const views = {
+                    website: document.getElementById('view-website'),
+                    capability: document.getElementById('view-capability'),
+                    audit: document.getElementById('view-audit')
+                };
+
+                Object.keys(views).forEach(key => {
+                    if (views[key]) {
+                        views[key].classList.toggle('hidden', key !== viewKey);
+                    }
+                });
+
+                document.querySelectorAll('.view-tab').forEach(tab => {
+                    const isActive = tab.getAttribute('data-view') === viewKey;
+                    tab.setAttribute('aria-selected', String(isActive));
+                    const icon = tab.querySelector('i');
+
+                    if (isActive) {
+                        tab.className = 'view-tab cursor-pointer inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-mgg-gold text-mgg-navy text-xs font-extrabold shadow-md transition-all active:scale-95';
+                        if (icon) icon.classList.remove('text-mgg-brightgold');
+                    } else {
+                        tab.className = 'view-tab cursor-pointer inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white border border-white/15 text-xs font-bold transition-all active:scale-95';
+                        if (icon) icon.classList.add('text-mgg-brightgold');
+                    }
+                });
+
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            } catch (err) {
+                console.error('View switch error:', err);
+            }
+        }
+
+        /**
+         * Pre-selects a division in the Riffle RFQ form and scrolls cleanly to it.
+         * @param {string} divisionValue
+         */
+        function prefillRmwQuote(divisionValue) {
+            try {
+                const select = document.getElementById('rmw-division');
+                const rfqSection = document.getElementById('rmw-rfq');
+                if (select && divisionValue) {
+                    select.value = divisionValue;
+                }
+                if (rfqSection) {
+                    rfqSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+                showToast(`Selected "${divisionValue}" in the RFQ form.`);
+            } catch (err) {
+                console.error('RFQ prefill error:', err);
+            }
+        }
+
+        /**
+         * Opens the 2-minute Quick Apply modal prefilled with the selected Chillicothe role.
+         * @param {string} roleTitle
+         */
+        function openApplyModal(roleTitle) {
+            try {
+                const modal = document.getElementById('rmw-apply-modal');
+                const roleLabel = document.getElementById('rmw-apply-role-label');
+                const roleInput = document.getElementById('rmw-apply-role-input');
+                if (roleLabel) roleLabel.textContent = `Applying for: ${roleTitle}`;
+                if (roleInput) roleInput.value = roleTitle;
+                if (modal) {
+                    modal.classList.remove('hidden');
+                    modal.classList.add('flex');
+                }
+            } catch (err) {
+                console.error('Modal open error:', err);
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            // Dynamic current year (fixes the "© 2023" issue on their current Wix site)
+            const yearEl = document.getElementById('rmw-year');
+            if (yearEl) yearEl.textContent = new Date().getFullYear();
+
+            // Presenter view switcher buttons
+            document.querySelectorAll('.view-tab').forEach(tab => {
+                tab.addEventListener('click', () => switchPresenterView(tab.getAttribute('data-view')));
+            });
+
+            // Hide / Restore Presenter Bar for clean full-screen client demo
+            const presenterBar = document.getElementById('presenter-bar');
+            const restoreBtn = document.getElementById('restore-presenter-bar');
+            const hideBarBtns = [document.getElementById('hide-bar-desktop'), document.getElementById('hide-bar-mobile')];
+
+            hideBarBtns.forEach(btn => {
+                if (btn && presenterBar && restoreBtn) {
+                    btn.addEventListener('click', () => {
+                        presenterBar.classList.add('hidden');
+                        restoreBtn.classList.remove('hidden');
+                        showToast('Full-screen demo mode enabled. Click "Show Meeting Controls" anytime.');
+                    });
+                }
+            });
+
+            if (restoreBtn && presenterBar) {
+                restoreBtn.addEventListener('click', () => {
+                    presenterBar.classList.remove('hidden');
+                    restoreBtn.classList.add('hidden');
+                });
+            }
+
+            // Mobile menu toggle inside Riffle website
+            const mobileBtn = document.getElementById('rmw-mobile-btn');
+            const mobileMenu = document.getElementById('rmw-mobile-menu');
+            if (mobileBtn && mobileMenu) {
+                mobileBtn.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
+                mobileMenu.querySelectorAll('a').forEach(link => {
+                    link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+                });
+            }
+
+            // Demo RFQ Form Handler
+            const rfqForm = document.getElementById('rmwRfqForm');
+            if (rfqForm) {
+                rfqForm.addEventListener('submit', (e) => {
+                    e.preventDefault();
+                    const division = document.getElementById('rmw-division')?.value || 'Inquiry';
+                    rfqForm.reset();
+                    showToast(`Demo RFQ captured for ${division}! On the live site, this emails Riffle's team instantly.`);
+                });
+            }
+
+            // Quick Apply Modal Close & Submit
+            const applyModal = document.getElementById('rmw-apply-modal');
+            const applyClose = document.getElementById('rmw-apply-close');
+            const applyForm = document.getElementById('rmwApplyForm');
+
+            const closeApplyModal = () => {
+                if (applyModal) {
+                    applyModal.classList.add('hidden');
+                    applyModal.classList.remove('flex');
+                }
+            };
+
+            if (applyClose) applyClose.addEventListener('click', closeApplyModal);
+            if (applyModal) {
+                applyModal.addEventListener('click', (e) => {
+                    if (e.target === applyModal) closeApplyModal();
+                });
+            }
+
+            if (applyForm) {
+                applyForm.addEventListener('submit', (e) => {
+                    e.preventDefault();
+                    const role = document.getElementById('rmw-apply-role-input')?.value || 'Open Role';
+                    applyForm.reset();
+                    closeApplyModal();
+                    showToast(`Demo application received for ${role}! Ready to route directly to Riffle HR.`);
+                });
+            }
+        });
+    </script>
+</body>
+</html>
