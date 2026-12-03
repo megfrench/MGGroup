@@ -128,15 +128,20 @@
                     <i class="fas fa-desktop text-[11px]"></i>
                     <span>1. Live Website Mockup</span>
                 </button>
+                <button type="button" role="tab" aria-selected="false" data-view="careers"
+                    class="view-tab cursor-pointer inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white border border-white/15 text-xs font-bold transition-all active:scale-95">
+                    <i class="fas fa-briefcase text-[11px] text-mgg-brightgold"></i>
+                    <span>2. Career Portal</span>
+                </button>
                 <button type="button" role="tab" aria-selected="false" data-view="capability"
                     class="view-tab cursor-pointer inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white border border-white/15 text-xs font-bold transition-all active:scale-95">
                     <i class="fas fa-file-pdf text-[11px] text-mgg-brightgold"></i>
-                    <span>2. 1-Page Capability PDF</span>
+                    <span>3. 1-Page Capability PDF</span>
                 </button>
                 <button type="button" role="tab" aria-selected="false" data-view="audit"
                     class="view-tab cursor-pointer inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white border border-white/15 text-xs font-bold transition-all active:scale-95">
                     <i class="fas fa-chart-line text-[11px] text-mgg-brightgold"></i>
-                    <span>3. Before vs. After Upgrade</span>
+                    <span>4. Before vs. After Upgrade</span>
                 </button>
                 <button type="button" id="hide-bar-desktop" title="Hide top presenter bar for clean full-screen viewing"
                     class="hidden lg:inline-flex cursor-pointer items-center gap-1.5 px-3 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-slate-200 text-xs font-semibold transition-all ml-1">
@@ -557,12 +562,18 @@
                         <div>
                             <span class="text-xs font-extrabold uppercase tracking-widest text-rmw-red">Join Our Chillicothe Team</span>
                             <h2 class="text-2xl sm:text-4xl font-extrabold text-rmw-dark mt-1">Career Opportunities</h2>
-                            <p class="text-sm text-slate-600 mt-1">Direct, mobile-friendly applications so Ross County talent can apply in under 2 minutes.</p>
+                            <p class="text-sm text-slate-600 mt-1">Direct, mobile-friendly applications routed straight to HR so Ross County talent can apply in under 2 minutes.</p>
                         </div>
-                        <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-bold self-start md:self-auto">
-                            <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
-                            <span>Now Hiring Across 5 Chillicothe Sites</span>
-                        </span>
+                        <div class="flex flex-wrap items-center gap-2.5 self-start md:self-auto">
+                            <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-bold">
+                                <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+                                <span>Now Hiring Across 5 Chillicothe Sites</span>
+                            </span>
+                            <button type="button" onclick="switchPresenterView('careers')" class="cursor-pointer inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-rmw-red hover:bg-rmw-brightred text-white text-xs font-extrabold shadow-sm transition-all">
+                                <span>Open Full Career Portal</span>
+                                <i class="fas fa-arrow-right text-[10px]"></i>
+                            </button>
+                        </div>
                     </div>
 
                     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
@@ -572,8 +583,8 @@
                                 <h3 class="text-base font-extrabold text-rmw-dark mt-1">CNC Machinist / Fabricator</h3>
                                 <p class="text-xs text-slate-500 mt-1">4815 OH-159 &bull; Full-Time &bull; Tooling, Welding &amp; Prototypes</p>
                             </div>
-                            <button type="button" onclick="openApplyModal('CNC Machinist / Fabricator')" class="cursor-pointer w-full py-2.5 rounded-xl bg-rmw-dark hover:bg-rmw-red text-white font-bold text-xs transition-all">
-                                Quick Apply &rarr;
+                            <button type="button" onclick="goToCareerPortalApply('CNC Machinist / Fabricator')" class="cursor-pointer w-full py-2.5 rounded-xl bg-rmw-dark hover:bg-rmw-red text-white font-bold text-xs transition-all">
+                                Apply Online &rarr;
                             </button>
                         </div>
 
@@ -583,8 +594,8 @@
                                 <h3 class="text-base font-extrabold text-rmw-dark mt-1">Forklift / Material Handler</h3>
                                 <p class="text-xs text-slate-500 mt-1">Chillicothe, OH &bull; 1st &amp; 2nd Shift &bull; Manhattan WMS</p>
                             </div>
-                            <button type="button" onclick="openApplyModal('Forklift Operator / Material Handler')" class="cursor-pointer w-full py-2.5 rounded-xl bg-rmw-dark hover:bg-rmw-red text-white font-bold text-xs transition-all">
-                                Quick Apply &rarr;
+                            <button type="button" onclick="goToCareerPortalApply('Forklift Operator / Material Handler')" class="cursor-pointer w-full py-2.5 rounded-xl bg-rmw-dark hover:bg-rmw-red text-white font-bold text-xs transition-all">
+                                Apply Online &rarr;
                             </button>
                         </div>
 
@@ -594,8 +605,8 @@
                                 <h3 class="text-base font-extrabold text-rmw-dark mt-1">Production Assembler / Kitter</h3>
                                 <p class="text-xs text-slate-500 mt-1">Chillicothe, OH &bull; Pick-to-Light &amp; JIT Sequencing</p>
                             </div>
-                            <button type="button" onclick="openApplyModal('Production Assembler / Kitter')" class="cursor-pointer w-full py-2.5 rounded-xl bg-rmw-dark hover:bg-rmw-red text-white font-bold text-xs transition-all">
-                                Quick Apply &rarr;
+                            <button type="button" onclick="goToCareerPortalApply('Production Assembler / Kitter')" class="cursor-pointer w-full py-2.5 rounded-xl bg-rmw-dark hover:bg-rmw-red text-white font-bold text-xs transition-all">
+                                Apply Online &rarr;
                             </button>
                         </div>
 
@@ -605,8 +616,8 @@
                                 <h3 class="text-base font-extrabold text-rmw-dark mt-1">Metal Buffer &amp; Polisher</h3>
                                 <p class="text-xs text-slate-500 mt-1">Chillicothe, OH &bull; Full-Time &bull; Paid Training</p>
                             </div>
-                            <button type="button" onclick="openApplyModal('Metal Buffer & Polisher')" class="cursor-pointer w-full py-2.5 rounded-xl bg-rmw-dark hover:bg-rmw-red text-white font-bold text-xs transition-all">
-                                Quick Apply &rarr;
+                            <button type="button" onclick="goToCareerPortalApply('Metal Buffer & Polisher')" class="cursor-pointer w-full py-2.5 rounded-xl bg-rmw-dark hover:bg-rmw-red text-white font-bold text-xs transition-all">
+                                Apply Online &rarr;
                             </button>
                         </div>
                     </div>
@@ -716,7 +727,7 @@
                     <div class="flex flex-wrap items-center gap-4 font-semibold">
                         <a href="#rmw-divisions" class="hover:text-white transition-colors">Services</a>
                         <a href="#rmw-wms" class="hover:text-white transition-colors">3PL &amp; WMS</a>
-                        <a href="#rmw-careers" class="hover:text-white transition-colors">Careers</a>
+                        <button type="button" onclick="switchPresenterView('careers')" class="cursor-pointer hover:text-white transition-colors">Career Portal</button>
                         <a href="#rmw-rfq" class="hover:text-white transition-colors">Request Quote</a>
                         <span class="text-slate-600">|</span>
                         <span>&copy; <span id="rmw-year"></span> Riffle Machine Works, Inc.</span>
@@ -727,7 +738,446 @@
     </main>
 
     <!-- =====================================================================
-         VIEW 2: PRINT-READY 1-PAGE CAPABILITY STATEMENT PDF PREVIEW
+         VIEW 2: DEDICATED CAREER PORTAL & FORMSPREE APPLICATION FORM
+         Standalone Chillicothe hiring hub that routes directly to Formspree.
+         ===================================================================== -->
+    <section id="view-careers" class="hidden panel-enter bg-white">
+        <!-- Career Portal Top Bar -->
+        <nav class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-xs">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 sm:h-20 flex items-center justify-between gap-3">
+                <button type="button" onclick="switchPresenterView('website')" class="cursor-pointer flex items-center gap-3 min-w-0 text-left group">
+                    <svg class="h-10 w-10 sm:h-11 sm:w-11 shrink-0 transition-transform duration-200 group-hover:scale-105" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Riffle Machine Works Careers Emblem">
+                        <rect x="6" y="6" width="108" height="108" rx="22" fill="#0B1120"/>
+                        <circle cx="60" cy="60" r="32" fill="#0B1120" stroke="#B91C1C" stroke-width="3.5"/>
+                        <text x="60" y="66" text-anchor="middle" fill="#FFFFFF" font-family="Inter, Arial Black, sans-serif" font-weight="900" font-size="21" letter-spacing="0.5">RMW</text>
+                        <rect x="44" y="72" width="32" height="3" rx="1.5" fill="#DC2626"/>
+                    </svg>
+                    <div class="leading-none min-w-0">
+                        <span class="block text-sm sm:text-base font-black tracking-tight text-rmw-dark uppercase truncate">
+                            RIFFLE <span class="text-rmw-red">CAREERS</span>
+                        </span>
+                        <span class="block text-[10px] font-bold uppercase tracking-widest text-slate-500 mt-0.5 truncate">
+                            Chillicothe, OH &bull; 5 Local Facilities
+                        </span>
+                    </div>
+                </button>
+
+                <div class="flex items-center gap-2 sm:gap-3 shrink-0">
+                    <button type="button" onclick="switchPresenterView('website')" class="cursor-pointer inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-slate-200 hover:border-rmw-dark text-slate-700 text-xs font-bold transition-all">
+                        <i class="fas fa-arrow-left text-[10px]"></i>
+                        <span class="hidden sm:inline">Main Website</span>
+                        <span class="sm:hidden">Back</span>
+                    </button>
+                    <a href="#career-openings" class="hidden md:inline-flex items-center px-3.5 py-2 rounded-xl text-xs font-bold text-slate-700 hover:text-rmw-red transition-colors">
+                        Open Positions (6)
+                    </a>
+                    <a href="#career-apply-section" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-rmw-red hover:bg-rmw-brightred text-white text-xs font-extrabold uppercase tracking-wider shadow-sm transition-all">
+                        <span>Apply Now</span>
+                        <i class="fas fa-arrow-down text-[10px]"></i>
+                    </a>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Career Portal Hero -->
+        <div class="relative bg-rmw-dark text-white overflow-hidden">
+            <img src="https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=1600&q=80"
+                 onerror="this.src='https://placehold.co/1600x650/0B1120/FFFFFF?text=Riffle+Machine+Works+Careers+Chillicothe+OH'"
+                 alt="Riffle Machine Works Chillicothe team and manufacturing floor"
+                 class="absolute inset-0 w-full h-full object-cover opacity-20">
+            <div class="absolute inset-0 bg-gradient-to-r from-rmw-dark via-rmw-dark/90 to-rmw-dark/70"></div>
+
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 py-14 sm:py-20 relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                <div class="lg:col-span-7 space-y-5">
+                    <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/15 text-xs font-bold text-slate-100">
+                        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                        <span>Direct Hire &bull; Ross County, Ohio &bull; No Temp Agency Needed</span>
+                    </span>
+
+                    <h1 class="text-3xl sm:text-5xl font-black leading-[1.08] tracking-tight">
+                        Build a Long-Term Career With a <span class="text-rmw-brightred">45-Year Local Leader.</span>
+                    </h1>
+
+                    <p class="text-sm sm:text-lg text-slate-300 leading-relaxed max-w-2xl">
+                        Join our Chillicothe machining, welding, mirror polishing, warehousing, and local fleet teams. Apply right from your phone in under 2 minutes—your application goes straight to Riffle Machine Works HR.
+                    </p>
+
+                    <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 pt-1">
+                        <a href="#career-openings" class="text-center px-7 py-3.5 rounded-xl bg-rmw-red hover:bg-rmw-brightred text-white font-extrabold text-sm shadow-lg transition-all">
+                            Browse Open Roles (6)
+                        </a>
+                        <a href="#career-apply-section" class="text-center px-7 py-3.5 rounded-xl bg-white/10 hover:bg-white/15 border border-white/20 text-white font-bold text-sm transition-all">
+                            Jump to Online Application
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Hiring Benefits Quick Grid -->
+                <div class="lg:col-span-5 grid grid-cols-2 gap-3">
+                    <div class="p-4 rounded-2xl bg-rmw-steel/85 border border-white/10 space-y-1">
+                        <i class="fas fa-calendar-check text-rmw-brightred text-lg"></i>
+                        <h3 class="text-sm font-extrabold text-white">45+ Years Stable</h3>
+                        <p class="text-xs text-slate-300">Family-founded in 1980 with 5 Chillicothe locations.</p>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-rmw-steel/85 border border-white/10 space-y-1">
+                        <i class="fas fa-clock text-amber-400 text-lg"></i>
+                        <h3 class="text-sm font-extrabold text-white">1st, 2nd &amp; 3rd Shift</h3>
+                        <p class="text-xs text-slate-300">Consistent schedules across production &amp; 3PL docks.</p>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-rmw-steel/85 border border-white/10 space-y-1">
+                        <i class="fas fa-heart-pulse text-emerald-400 text-lg"></i>
+                        <h3 class="text-sm font-extrabold text-white">Full Benefits</h3>
+                        <p class="text-xs text-slate-300">Health coverage, paid holidays, PTO &amp; retirement options.</p>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-rmw-steel/85 border border-white/10 space-y-1">
+                        <i class="fas fa-graduation-cap text-sky-400 text-lg"></i>
+                        <h3 class="text-sm font-extrabold text-white">Paid Training</h3>
+                        <p class="text-xs text-slate-300">Advance from entry-level into CNC, WMS, or team lead roles.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Filterable Job Board -->
+        <div id="career-openings" class="py-14 sm:py-20 px-4 sm:px-6 bg-slate-50 border-b border-slate-200/80">
+            <div class="max-w-6xl mx-auto">
+                <div class="flex flex-col md:flex-row md:items-end justify-between gap-5 mb-8">
+                    <div>
+                        <span class="text-xs font-extrabold uppercase tracking-widest text-rmw-red">Open Positions</span>
+                        <h2 class="text-2xl sm:text-4xl font-extrabold text-rmw-dark mt-1">Current Chillicothe Openings</h2>
+                        <p class="text-sm text-slate-600 mt-1">Filter by department and click <strong>Apply for This Role</strong> to pre-fill the application form below.</p>
+                    </div>
+
+                    <!-- Department Filter Pills -->
+                    <div class="flex flex-wrap gap-2" role="group" aria-label="Filter Jobs by Department">
+                        <button type="button" data-career-dept="all" class="career-dept-btn cursor-pointer px-4 py-2 rounded-full bg-rmw-dark text-white text-xs font-extrabold transition-all">All Roles (6)</button>
+                        <button type="button" data-career-dept="machining" class="career-dept-btn cursor-pointer px-4 py-2 rounded-full bg-white border border-slate-200 hover:border-rmw-dark text-slate-700 text-xs font-bold transition-all">Machine Shop &amp; Fab</button>
+                        <button type="button" data-career-dept="logistics" class="career-dept-btn cursor-pointer px-4 py-2 rounded-full bg-white border border-slate-200 hover:border-rmw-dark text-slate-700 text-xs font-bold transition-all">3PL &amp; Warehousing</button>
+                        <button type="button" data-career-dept="finishing" class="career-dept-btn cursor-pointer px-4 py-2 rounded-full bg-white border border-slate-200 hover:border-rmw-dark text-slate-700 text-xs font-bold transition-all">Assembly &amp; Polishing</button>
+                        <button type="button" data-career-dept="fleet" class="career-dept-btn cursor-pointer px-4 py-2 rounded-full bg-white border border-slate-200 hover:border-rmw-dark text-slate-700 text-xs font-bold transition-all">Fleet &amp; QA</button>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+                    <!-- Role 1 -->
+                    <article class="career-job-card bg-white rounded-3xl border border-slate-200 p-6 shadow-sm hover:border-rmw-red/60 hover:shadow-lg transition-all flex flex-col justify-between gap-5" data-dept="machining">
+                        <div class="space-y-3">
+                            <div class="flex items-center justify-between gap-2">
+                                <span class="px-2.5 py-1 rounded-lg bg-red-50 text-rmw-red text-[10px] font-extrabold uppercase tracking-wider">Machine Shop &amp; Fab</span>
+                                <span class="text-xs font-extrabold text-emerald-700">Full-Time</span>
+                            </div>
+                            <h3 class="text-lg font-extrabold text-rmw-dark">CNC Machinist / Fabricator</h3>
+                            <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">Set up and run CNC/conventional machines, build custom tooling and assembly fixtures, and fabricate precision metal prototypes from blueprints.</p>
+                            <div class="flex flex-wrap gap-x-4 gap-y-1 text-xs font-semibold text-slate-500 pt-1">
+                                <span><i class="fas fa-location-dot text-rmw-red mr-1"></i>4815 OH-159</span>
+                                <span><i class="fas fa-clock text-slate-400 mr-1"></i>1st Shift</span>
+                            </div>
+                        </div>
+                        <button type="button" onclick="selectCareerPortalRole('CNC Machinist / Fabricator')" class="cursor-pointer w-full py-3 rounded-xl bg-rmw-dark hover:bg-rmw-red text-white font-bold text-xs uppercase tracking-wider transition-all">
+                            Apply for This Role &rarr;
+                        </button>
+                    </article>
+
+                    <!-- Role 2 -->
+                    <article class="career-job-card bg-white rounded-3xl border border-slate-200 p-6 shadow-sm hover:border-rmw-red/60 hover:shadow-lg transition-all flex flex-col justify-between gap-5" data-dept="logistics">
+                        <div class="space-y-3">
+                            <div class="flex items-center justify-between gap-2">
+                                <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-rmw-dark text-[10px] font-extrabold uppercase tracking-wider">3PL &amp; Warehousing</span>
+                                <span class="text-xs font-extrabold text-emerald-700">Multiple Shifts</span>
+                            </div>
+                            <h3 class="text-lg font-extrabold text-rmw-dark">Forklift Operator / Material Handler</h3>
+                            <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">Stage OEM inventory, scan inbound/outbound pallets using Manhattan WMS, and keep Just-In-Time production lines supplied accurately.</p>
+                            <div class="flex flex-wrap gap-x-4 gap-y-1 text-xs font-semibold text-slate-500 pt-1">
+                                <span><i class="fas fa-location-dot text-rmw-red mr-1"></i>5746 OH-159 / Sites</span>
+                                <span><i class="fas fa-clock text-slate-400 mr-1"></i>1st, 2nd &amp; 3rd Shift</span>
+                            </div>
+                        </div>
+                        <button type="button" onclick="selectCareerPortalRole('Forklift Operator / Material Handler')" class="cursor-pointer w-full py-3 rounded-xl bg-rmw-dark hover:bg-rmw-red text-white font-bold text-xs uppercase tracking-wider transition-all">
+                            Apply for This Role &rarr;
+                        </button>
+                    </article>
+
+                    <!-- Role 3 -->
+                    <article class="career-job-card bg-white rounded-3xl border border-slate-200 p-6 shadow-sm hover:border-rmw-red/60 hover:shadow-lg transition-all flex flex-col justify-between gap-5" data-dept="finishing">
+                        <div class="space-y-3">
+                            <div class="flex items-center justify-between gap-2">
+                                <span class="px-2.5 py-1 rounded-lg bg-amber-50 text-amber-800 text-[10px] font-extrabold uppercase tracking-wider">Assembly &amp; Kitting</span>
+                                <span class="text-xs font-extrabold text-emerald-700">Entry Level OK</span>
+                            </div>
+                            <h3 class="text-lg font-extrabold text-rmw-dark">Production Assembler / Kitter</h3>
+                            <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">Build heavy truck exhaust sub-assemblies and pick sequenced build kits using error-proofed Pick-to-Light stations. Paid training provided.</p>
+                            <div class="flex flex-wrap gap-x-4 gap-y-1 text-xs font-semibold text-slate-500 pt-1">
+                                <span><i class="fas fa-location-dot text-rmw-red mr-1"></i>Chillicothe, OH</span>
+                                <span><i class="fas fa-clock text-slate-400 mr-1"></i>1st &amp; 2nd Shift</span>
+                            </div>
+                        </div>
+                        <button type="button" onclick="selectCareerPortalRole('Production Assembler / Kitter')" class="cursor-pointer w-full py-3 rounded-xl bg-rmw-dark hover:bg-rmw-red text-white font-bold text-xs uppercase tracking-wider transition-all">
+                            Apply for This Role &rarr;
+                        </button>
+                    </article>
+
+                    <!-- Role 4 -->
+                    <article class="career-job-card bg-white rounded-3xl border border-slate-200 p-6 shadow-sm hover:border-rmw-red/60 hover:shadow-lg transition-all flex flex-col justify-between gap-5" data-dept="finishing">
+                        <div class="space-y-3">
+                            <div class="flex items-center justify-between gap-2">
+                                <span class="px-2.5 py-1 rounded-lg bg-amber-50 text-amber-800 text-[10px] font-extrabold uppercase tracking-wider">Surface Finishing</span>
+                                <span class="text-xs font-extrabold text-emerald-700">Paid Training</span>
+                            </div>
+                            <h3 class="text-lg font-extrabold text-rmw-dark">Metal Buffer &amp; Mirror Polisher</h3>
+                            <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">Deliver showroom-grade mirror finishes on heavy commercial aluminum fuel tanks, stainless components, and custom fabricated hardware.</p>
+                            <div class="flex flex-wrap gap-x-4 gap-y-1 text-xs font-semibold text-slate-500 pt-1">
+                                <span><i class="fas fa-location-dot text-rmw-red mr-1"></i>Chillicothe, OH</span>
+                                <span><i class="fas fa-clock text-slate-400 mr-1"></i>1st Shift</span>
+                            </div>
+                        </div>
+                        <button type="button" onclick="selectCareerPortalRole('Metal Buffer & Polisher')" class="cursor-pointer w-full py-3 rounded-xl bg-rmw-dark hover:bg-rmw-red text-white font-bold text-xs uppercase tracking-wider transition-all">
+                            Apply for This Role &rarr;
+                        </button>
+                    </article>
+
+                    <!-- Role 5 -->
+                    <article class="career-job-card bg-white rounded-3xl border border-slate-200 p-6 shadow-sm hover:border-rmw-red/60 hover:shadow-lg transition-all flex flex-col justify-between gap-5" data-dept="fleet">
+                        <div class="space-y-3">
+                            <div class="flex items-center justify-between gap-2">
+                                <span class="px-2.5 py-1 rounded-lg bg-sky-50 text-sky-800 text-[10px] font-extrabold uppercase tracking-wider">Local Fleet</span>
+                                <span class="text-xs font-extrabold text-emerald-700">Home Daily</span>
+                            </div>
+                            <h3 class="text-lg font-extrabold text-rmw-dark">CDL-A Local Shuttle Driver</h3>
+                            <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">Operate company tractors (USDOT #3290872) running reliable intrastate JIT shuttles between Riffle Chillicothe warehouses and local OEM docks.</p>
+                            <div class="flex flex-wrap gap-x-4 gap-y-1 text-xs font-semibold text-slate-500 pt-1">
+                                <span><i class="fas fa-location-dot text-rmw-red mr-1"></i>Chillicothe, OH</span>
+                                <span><i class="fas fa-clock text-slate-400 mr-1"></i>Local Routes</span>
+                            </div>
+                        </div>
+                        <button type="button" onclick="selectCareerPortalRole('CDL-A Local Shuttle Driver')" class="cursor-pointer w-full py-3 rounded-xl bg-rmw-dark hover:bg-rmw-red text-white font-bold text-xs uppercase tracking-wider transition-all">
+                            Apply for This Role &rarr;
+                        </button>
+                    </article>
+
+                    <!-- Role 6 -->
+                    <article class="career-job-card bg-white rounded-3xl border border-slate-200 p-6 shadow-sm hover:border-rmw-red/60 hover:shadow-lg transition-all flex flex-col justify-between gap-5" data-dept="fleet">
+                        <div class="space-y-3">
+                            <div class="flex items-center justify-between gap-2">
+                                <span class="px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-800 text-[10px] font-extrabold uppercase tracking-wider">Quality Assurance</span>
+                                <span class="text-xs font-extrabold text-emerald-700">ISO 9001:2015</span>
+                            </div>
+                            <h3 class="text-lg font-extrabold text-rmw-dark">Quality Control Inspector</h3>
+                            <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">Perform incoming part verification, in-process assembly audits, and final cosmetic/dimensional inspections under ISO 9001:2015 standards.</p>
+                            <div class="flex flex-wrap gap-x-4 gap-y-1 text-xs font-semibold text-slate-500 pt-1">
+                                <span><i class="fas fa-location-dot text-rmw-red mr-1"></i>Chillicothe, OH</span>
+                                <span><i class="fas fa-clock text-slate-400 mr-1"></i>1st or 2nd Shift</span>
+                            </div>
+                        </div>
+                        <button type="button" onclick="selectCareerPortalRole('Quality Control Inspector')" class="cursor-pointer w-full py-3 rounded-xl bg-rmw-dark hover:bg-rmw-red text-white font-bold text-xs uppercase tracking-wider transition-all">
+                            Apply for This Role &rarr;
+                        </button>
+                    </article>
+                </div>
+            </div>
+        </div>
+
+        <!-- Formspree-Routed Online Employment Application Section -->
+        <div id="career-apply-section" class="py-14 sm:py-20 px-4 sm:px-6 bg-white">
+            <div class="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                <!-- Left HR Info & Formspree Integration Info -->
+                <div class="lg:col-span-4 space-y-5">
+                    <div class="p-6 sm:p-7 rounded-3xl bg-rmw-dark text-white space-y-5 shadow-xl">
+                        <div>
+                            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-rmw-red/25 border border-rmw-red/50 text-red-200 text-[10px] font-extrabold uppercase tracking-wider">
+                                <i class="fas fa-paper-plane"></i>
+                                <span>Direct HR Inbox Routing</span>
+                            </span>
+                            <h2 class="text-2xl font-extrabold mt-2.5">Online Application</h2>
+                            <p class="text-xs sm:text-sm text-slate-300 mt-1.5 leading-relaxed">
+                                No complicated logins or third-party portals. Submit your details here and your application routes straight to Riffle Machine Works' HR inbox.
+                            </p>
+                        </div>
+
+                        <div class="space-y-3 text-xs border-t border-white/10 pt-4">
+                            <div class="flex items-start gap-3">
+                                <i class="fas fa-building text-rmw-brightred mt-0.5"></i>
+                                <div>
+                                    <p class="font-bold text-white">Walk-In / Main Office</p>
+                                    <p class="text-slate-300">5746 OH-159, Chillicothe, OH 45601</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start gap-3">
+                                <i class="fas fa-phone text-rmw-brightred mt-0.5"></i>
+                                <div>
+                                    <p class="font-bold text-white">HR / Main Office Line</p>
+                                    <p class="text-slate-300">(740) 775-3059 &bull; Mon–Fri, 7am–5pm</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start gap-3">
+                                <i class="fas fa-wrench text-rmw-brightred mt-0.5"></i>
+                                <div>
+                                    <p class="font-bold text-white">Machine Shop Line</p>
+                                    <p class="text-slate-300">(740) 775-2838 &bull; 4815 OH-159</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div id="career-routing-badge" class="p-3.5 rounded-2xl bg-white/5 border border-white/10 text-[11px] text-slate-300 leading-relaxed">
+                            <strong class="text-mgg-brightgold block mb-0.5"><i class="fas fa-bolt mr-1"></i>Fast Local Review:</strong>
+                            Completed applications go straight to Riffle Machine Works HR in Chillicothe for prompt interview scheduling.
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Complete Employment Application Form (Formspree Structured) -->
+                <div class="lg:col-span-8 rounded-3xl bg-slate-50 border border-slate-200 p-6 sm:p-9 shadow-sm">
+                    <!-- Success State Banner (Shown after submission) -->
+                    <div id="career-submit-success" class="hidden mb-6 p-5 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-900 flex items-start gap-3">
+                        <i class="fas fa-check-circle text-emerald-600 text-xl mt-0.5 shrink-0"></i>
+                        <div class="text-xs sm:text-sm">
+                            <p class="font-extrabold">Application Submitted Successfully!</p>
+                            <p id="career-success-detail" class="text-emerald-800 mt-0.5">Thank you for applying to Riffle Machine Works, Inc. Our Chillicothe hiring team will review your information shortly.</p>
+                        </div>
+                    </div>
+
+                    <form id="rmwCareerPortalForm" action="https://formspree.io/f/REPLACE_WITH_RIFFLE_FORMSPREE_ID" method="POST" class="space-y-5">
+                        <!-- Formspree Metadata & Spam Protection -->
+                        <input type="hidden" id="career-form-subject" name="_subject" value="New Job Application — Riffle Machine Works Career Portal">
+                        <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" class="hidden" aria-hidden="true">
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label for="career-fullname" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">Full Name *</label>
+                                <input type="text" id="career-fullname" name="full_name" required placeholder="Jordan Taylor"
+                                    class="w-full px-4 py-3 rounded-xl border border-slate-200 bg-white text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-rmw-red">
+                            </div>
+                            <div>
+                                <label for="career-phone" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">Phone Number *</label>
+                                <input type="tel" id="career-phone" name="phone" required placeholder="(740) 555-0192"
+                                    class="w-full px-4 py-3 rounded-xl border border-slate-200 bg-white text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-rmw-red">
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label for="career-email" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">Email Address *</label>
+                                <input type="email" id="career-email" name="email" required placeholder="jordan.taylor@email.com"
+                                    class="w-full px-4 py-3 rounded-xl border border-slate-200 bg-white text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-rmw-red">
+                            </div>
+                            <div>
+                                <label for="career-city" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">City / ZIP Code *</label>
+                                <input type="text" id="career-city" name="city_zip" required placeholder="Chillicothe, OH 45601"
+                                    class="w-full px-4 py-3 rounded-xl border border-slate-200 bg-white text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-rmw-red">
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label for="career-position" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">Position Applying For *</label>
+                                <select id="career-position" name="position" required
+                                    class="w-full px-4 py-3 rounded-xl border border-slate-200 bg-white text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-rmw-red">
+                                    <option value="CNC Machinist / Fabricator">CNC Machinist / Fabricator</option>
+                                    <option value="Forklift Operator / Material Handler">Forklift Operator / Material Handler</option>
+                                    <option value="Production Assembler / Kitter">Production Assembler / Kitter</option>
+                                    <option value="Metal Buffer & Polisher">Metal Buffer &amp; Polisher</option>
+                                    <option value="CDL-A Local Shuttle Driver">CDL-A Local Shuttle Driver</option>
+                                    <option value="Quality Control Inspector">Quality Control Inspector</option>
+                                    <option value="General Application / Any Open Role">General Application / Any Open Role</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label for="career-shift" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">Preferred Shift *</label>
+                                <select id="career-shift" name="preferred_shift" required
+                                    class="w-full px-4 py-3 rounded-xl border border-slate-200 bg-white text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-rmw-red">
+                                    <option value="1st Shift (Days)">1st Shift (Days)</option>
+                                    <option value="2nd Shift (Afternoons)">2nd Shift (Afternoons)</option>
+                                    <option value="3rd Shift / Shipping & Receiving">3rd Shift / Shipping &amp; Receiving</option>
+                                    <option value="Open to Any Shift">Open to Any Shift</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label for="career-experience" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">Relevant Experience</label>
+                                <select id="career-experience" name="years_experience"
+                                    class="w-full px-4 py-3 rounded-xl border border-slate-200 bg-white text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-rmw-red">
+                                    <option value="Entry Level / Willing to Train">Entry Level / Willing to Train</option>
+                                    <option value="1–2 Years">1–2 Years</option>
+                                    <option value="3–5 Years">3–5 Years</option>
+                                    <option value="5+ Years Experienced / Lead">5+ Years Experienced / Lead</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label for="career-start-date" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">Available Start Date</label>
+                                <input type="date" id="career-start-date" name="availability_date"
+                                    class="w-full px-4 py-3 rounded-xl border border-slate-200 bg-white text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-rmw-red">
+                            </div>
+                        </div>
+
+                        <!-- Relevant Skills / Certifications Multi-Select -->
+                        <div>
+                            <span class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-2">Skills &amp; Certifications <span class="font-normal normal-case text-slate-400">(Check all that apply)</span></span>
+                            <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5 text-xs font-semibold text-slate-700">
+                                <label class="flex items-center gap-2 p-2.5 rounded-xl bg-white border border-slate-200 cursor-pointer hover:border-rmw-red/50">
+                                    <input type="checkbox" name="skills" value="Forklift Certified" class="accent-rmw-red rounded">
+                                    <span>Forklift Certified</span>
+                                </label>
+                                <label class="flex items-center gap-2 p-2.5 rounded-xl bg-white border border-slate-200 cursor-pointer hover:border-rmw-red/50">
+                                    <input type="checkbox" name="skills" value="CNC / Machining" class="accent-rmw-red rounded">
+                                    <span>CNC / Machining</span>
+                                </label>
+                                <label class="flex items-center gap-2 p-2.5 rounded-xl bg-white border border-slate-200 cursor-pointer hover:border-rmw-red/50">
+                                    <input type="checkbox" name="skills" value="MIG / TIG Welding" class="accent-rmw-red rounded">
+                                    <span>MIG / TIG Welding</span>
+                                </label>
+                                <label class="flex items-center gap-2 p-2.5 rounded-xl bg-white border border-slate-200 cursor-pointer hover:border-rmw-red/50">
+                                    <input type="checkbox" name="skills" value="WMS / RF Scanner" class="accent-rmw-red rounded">
+                                    <span>WMS / RF Scanner</span>
+                                </label>
+                                <label class="flex items-center gap-2 p-2.5 rounded-xl bg-white border border-slate-200 cursor-pointer hover:border-rmw-red/50">
+                                    <input type="checkbox" name="skills" value="CDL-A License" class="accent-rmw-red rounded">
+                                    <span>CDL-A License</span>
+                                </label>
+                                <label class="flex items-center gap-2 p-2.5 rounded-xl bg-white border border-slate-200 cursor-pointer hover:border-rmw-red/50">
+                                    <input type="checkbox" name="skills" value="ISO 9001 / QA" class="accent-rmw-red rounded">
+                                    <span>ISO 9001 / QA</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label for="career-summary" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">Recent Work History &amp; Equipment Experience *</label>
+                            <textarea id="career-summary" name="experience_summary" rows="4" required
+                                placeholder="List recent employers, machines/forklifts operated, or why you want to join Riffle Machine Works..."
+                                class="w-full px-4 py-3 rounded-xl border border-slate-200 bg-white text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-rmw-red"></textarea>
+                        </div>
+
+                        <label class="flex items-start gap-2.5 text-xs text-slate-600 cursor-pointer">
+                            <input type="checkbox" name="work_authorized" value="Yes" required class="mt-0.5 accent-rmw-red rounded">
+                            <span>I confirm I am legally authorized to work in the United States and that the information provided above is accurate.</span>
+                        </label>
+
+                        <button type="submit" id="careerSubmitBtn" class="cursor-pointer w-full py-4 px-6 rounded-xl bg-rmw-red hover:bg-rmw-brightred text-white font-extrabold text-sm shadow-lg shadow-rmw-red/20 transition-all flex items-center justify-center gap-2">
+                            <i class="fas fa-paper-plane text-xs"></i>
+                            <span>Submit Application to Riffle HR</span>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <!-- Career Portal Footer -->
+        <footer class="bg-rmw-dark text-slate-400 py-8 px-4 sm:px-6 border-t border-white/10 text-xs">
+            <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+                <div>
+                    <p class="font-black text-white uppercase">RIFFLE <span class="text-rmw-brightred">MACHINE WORKS</span>, INC. &bull; CAREERS</p>
+                    <p class="mt-0.5">Equal Opportunity Employer &bull; 5746 OH-159 &amp; 4815 OH-159, Chillicothe, OH 45601</p>
+                </div>
+                <button type="button" onclick="switchPresenterView('website')" class="cursor-pointer px-4 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white font-bold transition-colors">
+                    &larr; Return to Main Website Mockup
+                </button>
+            </div>
+        </footer>
+    </section>
+
+    <!-- =====================================================================
+         VIEW 3: PRINT-READY 1-PAGE CAPABILITY STATEMENT PDF PREVIEW
          (Included deliverable in MEG AND GREG GROUP's $950 Upgrade Pack)
          ===================================================================== -->
     <section id="view-capability" class="hidden panel-enter py-8 sm:py-12 px-4 sm:px-6">
@@ -836,145 +1286,129 @@
                         </div>
 
                         <div class="p-4 rounded-2xl bg-rmw-dark text-white space-y-2 text-xs">
-                            <h3 class="text-xs font-black uppercase tracking-wider text-rmw-brightred">Direct Contact &amp; Facilities</h3>
-                            <p><strong>Main Office / 3PL HQ:</strong><br>5746 OH-159, Chillicothe, OH 45601<br>Phone: (740) 775-3059</p>
-                            <p class="pt-1"><strong>Machine Shop &amp; Fabrication:</strong><br>4815 OH-159, Chillicothe, OH 45601<br>Phone: (740) 775-2838</p>
-                            <p class="pt-1 text-slate-300"><strong>Web:</strong> www.rifflemachineworks.com</p>
-                            <p class="text-[10px] text-slate-400 pt-2 border-t border-white/10">UEI / CAGE / SAM.gov details can be added here prior to final PDF export.</p>
+                            <h3 class="text-xs font-black uppercase tracking-wider text-rmw-brightred">Chillicothe Facilities &amp; Contacts</h3>
+                            <p><strong class="text-white">Main Office &amp; 3PL HQ:</strong><br>5746 OH-159, Chillicothe, OH 45601<br>Phone: (740) 775-3059</p>
+                            <p class="pt-1"><strong class="text-white">Machine Shop &amp; Fabrication:</strong><br>4815 OH-159, Chillicothe, OH 45601<br>Phone: (740) 775-2838</p>
+                            <p class="pt-1 text-slate-300"><strong class="text-white">Shipping/Receiving:</strong> Sun 11pm – Fri 12pm</p>
+                        </div>
+
+                        <div class="p-4 rounded-2xl bg-mgg-navy/5 border border-mgg-blue/25 text-xs space-y-1">
+                            <p class="font-extrabold text-mgg-navy uppercase tracking-wider text-[10px]">Optional WOSB Teaming Ready</p>
+                            <p class="text-slate-600 leading-relaxed">
+                                Eligible to team with WOSB prime/capture partner <strong>MEG AND GREG GROUP, LLC</strong> (CAGE: 23WQ7) for federal DLA, DOD, and OEM diversity sourcing goals.
+                            </p>
                         </div>
                     </div>
+                </div>
+
+                <!-- Sheet Footer -->
+                <div class="bg-slate-100 border-t border-slate-200 px-6 sm:px-8 py-3 flex flex-wrap items-center justify-between gap-2 text-[11px] font-semibold text-slate-500">
+                    <span>Riffle Machine Works, Inc. &bull; www.rifflemachineworks.com</span>
+                    <span>ISO 9001:2015 Certified &bull; Chillicothe, Ohio</span>
                 </div>
             </div>
         </div>
     </section>
 
     <!-- =====================================================================
-         VIEW 3: BEFORE VS. AFTER UPGRADE BRIEF (FOR MEETING DISCUSSION)
+         VIEW 4: BEFORE VS. AFTER UPGRADE BRIEF (FOR YOUR MEETING PITCH)
          ===================================================================== -->
     <section id="view-audit" class="hidden panel-enter py-8 sm:py-12 px-4 sm:px-6">
         <div class="max-w-5xl mx-auto space-y-6">
-            <div class="bg-mgg-navy text-white rounded-3xl p-6 sm:p-8 shadow-xl flex flex-col md:flex-row md:items-center justify-between gap-6">
-                <div class="space-y-2 max-w-2xl">
-                    <span class="inline-block px-3 py-1 rounded-full bg-mgg-gold/20 text-mgg-brightgold text-xs font-extrabold uppercase tracking-wider">
-                        Executive Meeting Brief &bull; MEG AND GREG GROUP, LLC
-                    </span>
-                    <h2 class="text-2xl sm:text-3xl font-extrabold">Why Upgrading Riffle's Digital Presence Pays Off Immediately</h2>
-                    <p class="text-sm text-slate-300 leading-relaxed">
-                        Riffle Machine Works already has an extraordinary 400,000+ sq. ft. operation, ISO 9001:2015 certification, Manhattan WMS, and Pick-to-Light. Your current website simply undersells the scale and professionalism you already deliver on the floor.
-                    </p>
-                </div>
-                <div class="shrink-0 bg-white/10 border border-white/15 rounded-2xl p-5 text-center min-w-[200px]">
-                    <span class="block text-[10px] font-extrabold uppercase tracking-wider text-mgg-brightgold">Turnkey 5-Day Upgrade</span>
-                    <span class="block text-3xl font-black text-white mt-1">$950</span>
-                    <span class="block text-xs text-slate-300">Flat Rate &bull; Full Ownership</span>
-                </div>
+            <div class="rounded-3xl bg-mgg-navy text-white p-7 sm:p-10 shadow-xl">
+                <span class="inline-block px-3 py-1 rounded-full bg-mgg-gold text-mgg-navy text-[11px] font-black uppercase tracking-wider mb-3">
+                    Meeting Brief &bull; Prepared by MEG AND GREG GROUP, LLC
+                </span>
+                <h2 class="text-2xl sm:text-4xl font-extrabold leading-tight">
+                    Why This Upgrade Pays for Itself on the Very First New OEM Inquiry
+                </h2>
+                <p class="text-slate-300 text-sm sm:text-base mt-2 max-w-3xl leading-relaxed">
+                    Riffle Machine Works already has an extraordinary 45-year track record, 400,000+ sq. ft. across 5 facilities, Manhattan WMS, Pick-to-Light, and ISO 9001:2015 certification—but your current 2023 Wix site hides almost all of it from outside buyers.
+                </p>
             </div>
 
-            <!-- Before vs After Table -->
+            <!-- Side-by-Side Comparison Cards -->
             <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-                <!-- Current Site Gaps -->
-                <div class="bg-white rounded-3xl border border-slate-200 p-6 sm:p-7 shadow-sm space-y-4">
-                    <div class="flex items-center gap-2.5 pb-3 border-b border-slate-100">
-                        <span class="w-8 h-8 rounded-xl bg-rose-50 text-rose-600 flex items-center justify-center"><i class="fas fa-triangle-exclamation"></i></span>
-                        <div>
-                            <h3 class="text-base font-extrabold text-slate-900">Current Site Gaps (rifflemachineworks.com)</h3>
-                            <p class="text-xs text-slate-500">What new OEM &amp; Defense buyers see today</p>
-                        </div>
+                <!-- Current State -->
+                <div class="bg-white rounded-3xl border border-slate-200 p-6 sm:p-8 shadow-sm space-y-4">
+                    <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+                        <h3 class="text-lg font-extrabold text-slate-900">Current Site Gaps</h3>
+                        <span class="px-2.5 py-1 rounded-lg bg-rose-50 text-rose-700 text-[11px] font-extrabold uppercase">Holding Back Buyers</span>
                     </div>
                     <ul class="space-y-3 text-sm text-slate-600">
-                        <li class="flex items-start gap-2.5">
-                            <i class="fas fa-times-circle text-rose-500 mt-1 shrink-0"></i>
-                            <span><strong>Outdated 2023 Wix Footer:</strong> Displays <em>"&copy; 2023 ... Proudly created with Wix.com"</em>, making a 45-year, 400K sq. ft. supplier look smaller than it is.</span>
-                        </li>
-                        <li class="flex items-start gap-2.5">
-                            <i class="fas fa-times-circle text-rose-500 mt-1 shrink-0"></i>
-                            <span><strong>Visible Nav &amp; Copy Typos:</strong> Live site currently shows <em>"Carreer Opportnities"</em>, <em>"continues improvement"</em>, and raw image filenames (<em>Picture1.jpg</em>, <em>13.jpg</em>, <em>Beige Podium</em>).</span>
-                        </li>
-                        <li class="flex items-start gap-2.5">
-                            <i class="fas fa-times-circle text-rose-500 mt-1 shrink-0"></i>
-                            <span><strong>Buried Differentiators:</strong> 400,000+ sq. ft., 5 sites, Manhattan WMS, Pick-to-Light, and ISO 9001:2015 are hidden several clicks deep instead of front-and-center.</span>
-                        </li>
-                        <li class="flex items-start gap-2.5">
-                            <i class="fas fa-times-circle text-rose-500 mt-1 shrink-0"></i>
-                            <span><strong>No Downloadable Capability PDF or Fast RFQ:</strong> Procurement engineers have to call or hunt across pages to vet Riffle for new commercial or defense contracts.</span>
-                        </li>
+                        <li class="flex items-start gap-2.5"><i class="fas fa-times-circle text-rose-500 mt-1"></i><span><strong>Outdated Branding Signals:</strong> Footer displays <code>© 2023</code> and <code>Proudly created with Wix.com</code>, which raises red flags during Tier-1 supplier due diligence.</span></li>
+                        <li class="flex items-start gap-2.5"><i class="fas fa-times-circle text-rose-500 mt-1"></i><span><strong>Visible Typos &amp; Raw Filenames:</strong> Menu shows <em>"Carreer Opportnities"</em>, quality policy reads <em>"continues improvement"</em>, and raw filenames like <code>Picture1.jpg</code> &amp; <code>13.jpg</code> appear on the Services page.</span></li>
+                        <li class="flex items-start gap-2.5"><i class="fas fa-times-circle text-rose-500 mt-1"></i><span><strong>Hidden Enterprise Scale:</strong> Your 400,000+ sq. ft. footprint, Manhattan WMS, Pick-to-Light, and dedicated truck fleet aren't showcased upfront.</span></li>
+                        <li class="flex items-start gap-2.5"><i class="fas fa-times-circle text-rose-500 mt-1"></i><span><strong>Heavy Single-Customer Positioning:</strong> Copy leads by naming one anchor customer instead of inviting new commercial, industrial, and defense OEM buyers.</span></li>
                     </ul>
                 </div>
 
-                <!-- After MEG & GREG Upgrade -->
-                <div class="bg-white rounded-3xl border-2 border-emerald-500/60 p-6 sm:p-7 shadow-md space-y-4">
-                    <div class="flex items-center gap-2.5 pb-3 border-b border-slate-100">
-                        <span class="w-8 h-8 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center"><i class="fas fa-check-double"></i></span>
-                        <div>
-                            <h3 class="text-base font-extrabold text-slate-900">After 5-Day Upgrade (Included for $950)</h3>
-                            <p class="text-xs text-slate-500">Ready for Tier-1 OEM, Defense &amp; Local Recruiting</p>
-                        </div>
+                <!-- Upgraded State -->
+                <div class="bg-white rounded-3xl border-2 border-mgg-navy p-6 sm:p-8 shadow-lg space-y-4">
+                    <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+                        <h3 class="text-lg font-extrabold text-mgg-navy">5-Day Digital Upgrade ($950)</h3>
+                        <span class="px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-700 text-[11px] font-extrabold uppercase">Buyer-Ready</span>
                     </div>
                     <ul class="space-y-3 text-sm text-slate-700">
-                        <li class="flex items-start gap-2.5">
-                            <i class="fas fa-check-circle text-emerald-600 mt-1 shrink-0"></i>
-                            <span><strong>Zero Wix Bloat &amp; 100% Ownership:</strong> Lightning-fast custom HTML website tailored to Riffle's real Chillicothe operations—no ongoing Wix subscription traps.</span>
-                        </li>
-                        <li class="flex items-start gap-2.5">
-                            <i class="fas fa-check-circle text-emerald-600 mt-1 shrink-0"></i>
-                            <span><strong>Instant Enterprise Credibility:</strong> ISO 9001:2015, 400,000+ sq. ft., 5 facilities, Manhattan WMS, Pick-to-Light, and USDOT fleet featured right above the fold.</span>
-                        </li>
-                        <li class="flex items-start gap-2.5">
-                            <i class="fas fa-check-circle text-emerald-600 mt-1 shrink-0"></i>
-                            <span><strong>1-Page Capability Statement PDF &amp; Vector Logo:</strong> Ready to attach to OEM vendor portals, RFIs, and LinkedIn company outreach immediately.</span>
-                        </li>
-                        <li class="flex items-start gap-2.5">
-                            <i class="fas fa-check-circle text-emerald-600 mt-1 shrink-0"></i>
-                            <span><strong>Direct RFQ &amp; 2-Minute Mobile Recruiting:</strong> Clean quote intake for new customers plus faster local hiring for machinists, assemblers, and forklift operators.</span>
-                        </li>
+                        <li class="flex items-start gap-2.5"><i class="fas fa-check-circle text-emerald-600 mt-1"></i><span><strong>Clean Custom Website + Ownership:</strong> Fast, mobile-first site with zero Wix branding, clean typography, and direct print/3PL RFQ routing.</span></li>
+                        <li class="flex items-start gap-2.5"><i class="fas fa-check-circle text-emerald-600 mt-1"></i><span><strong>Enterprise Proof Above the Fold:</strong> Highlights ISO 9001:2015, 400K+ sq. ft., 5 Chillicothe locations, Manhattan WMS, Pick-to-Light, and USDOT #3290872 immediately.</span></li>
+                        <li class="flex items-start gap-2.5"><i class="fas fa-check-circle text-emerald-600 mt-1"></i><span><strong>Dedicated Career Portal + Capability PDF:</strong> Filterable Chillicothe job board with direct HR email routing, plus a 1-page Defense &amp; Tier-1 Capability Statement PDF.</span></li>
+                        <li class="flex items-start gap-2.5"><i class="fas fa-check-circle text-emerald-600 mt-1"></i><span><strong>Crisp Vector SVG Logo + LinkedIn Refresh:</strong> Scalable digital emblem that stays sharp on every screen, plus LinkedIn optimization for buyer search.</span></li>
                     </ul>
                 </div>
             </div>
 
-            <!-- Optional Next-Phase Growth Synergy Card (90-Day Diversification / WOSB Teaming) -->
-            <div class="bg-white rounded-3xl border border-slate-200 p-6 sm:p-7 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-5">
-                <div class="space-y-1.5 max-w-2xl">
-                    <span class="text-[11px] font-extrabold uppercase tracking-wider text-mgg-blue">Phase 2 Synergy (Optional)</span>
-                    <h3 class="text-lg font-extrabold text-mgg-navy">Diversification &amp; WOSB Teaming Beyond Single-OEM Reliance</h3>
-                    <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
-                        Once Riffle's digital foundation is live, <strong>MEG AND GREG GROUP, LLC (WOSB &bull; CAGE: 23WQ7)</strong> can also team with Riffle on non-automotive commercial OEM outreach, DLA/defense kitting &amp; machining RFQs, and OhioBuys procurement—keeping your presses, welders, and warehouse bays full without adding W-2 sales overhead.
+            <!-- Next Step Roadmap (Upgrade Pack + Phase 2 WOSB Teaming) -->
+            <div class="rounded-3xl bg-white border border-slate-200 p-6 sm:p-8 shadow-sm grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
+                <div class="md:col-span-8 space-y-2">
+                    <span class="text-xs font-extrabold uppercase tracking-wider text-mgg-blue">Recommended Two-Step Partnership</span>
+                    <h3 class="text-xl font-extrabold text-mgg-navy">Step 1: 5-Day Digital Upgrade ($950) &rarr; Step 2: Diversification &amp; WOSB Capture</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed">
+                        Once Riffle's online footprint matches the caliber of your Chillicothe floor, <strong>MEG AND GREG GROUP, LLC</strong> (WOSB, CAGE: 23WQ7) can optionally help fill open machine shop, polishing, and 3PL warehousing capacity across non-automotive OEM and defense supply chains.
                     </p>
                 </div>
-                <button type="button" onclick="switchPresenterView('website')" class="cursor-pointer shrink-0 px-6 py-3.5 rounded-xl bg-mgg-navy hover:bg-mgg-blue text-white font-bold text-xs uppercase tracking-wider transition-all">
-                    Return to Website Preview &rarr;
-                </button>
+                <div class="md:col-span-4 flex flex-col gap-2.5">
+                    <button type="button" onclick="switchPresenterView('website')" class="cursor-pointer w-full py-3.5 px-5 rounded-xl bg-mgg-navy hover:bg-mgg-blue text-white font-extrabold text-xs uppercase tracking-wider transition-all">
+                        Return to Live Website Mockup
+                    </button>
+                    <button type="button" onclick="switchPresenterView('careers')" class="cursor-pointer w-full py-3 px-5 rounded-xl bg-rmw-red hover:bg-rmw-brightred text-white font-extrabold text-xs uppercase tracking-wider transition-all">
+                        Preview Career Portal
+                    </button>
+                    <button type="button" onclick="switchPresenterView('capability')" class="cursor-pointer w-full py-3 px-5 rounded-xl bg-mgg-gold hover:bg-mgg-brightgold text-mgg-navy font-extrabold text-xs uppercase tracking-wider transition-all">
+                        Preview 1-Page Capability PDF
+                    </button>
+                </div>
             </div>
         </div>
     </section>
 
-    <!-- Quick-Apply Modal for Riffle Careers Section -->
+    <!-- =====================================================================
+         QUICK APPLY MODAL (BACKUP MODAL FOR DIRECT APPLICATION TRIGGERS)
+         ===================================================================== -->
     <div id="rmw-apply-modal" class="no-print hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm items-center justify-center p-4">
-        <div class="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-2xl border border-slate-200 relative space-y-4">
-            <button type="button" id="rmw-apply-close" aria-label="Close Application Modal" class="cursor-pointer absolute top-5 right-5 w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center font-bold">
-                &times;
-            </button>
+        <div class="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-2xl border border-slate-200 relative">
+            <button type="button" id="rmw-apply-close" aria-label="Close Application Modal" class="cursor-pointer absolute top-4 right-5 text-slate-400 hover:text-rmw-dark text-2xl font-bold">&times;</button>
+            <span class="text-[11px] font-extrabold uppercase tracking-wider text-rmw-red">Chillicothe, OH Quick Apply</span>
+            <h3 class="text-2xl font-extrabold text-rmw-dark mt-0.5 mb-1">2-Minute Application</h3>
+            <p id="rmw-apply-role-label" class="text-xs font-bold text-slate-500 mb-5">Applying for: Open Position</p>
 
-            <div>
-                <span class="text-[11px] font-extrabold uppercase tracking-wider text-rmw-red">Chillicothe, OH &bull; Direct Hire</span>
-                <h3 class="text-xl font-extrabold text-rmw-dark mt-0.5">2-Minute Quick Application</h3>
-                <p id="rmw-apply-role-label" class="text-xs font-semibold text-slate-500 mt-1">Applying for: Production Team</p>
-            </div>
-
-            <form id="rmwApplyForm" class="space-y-3.5">
-                <input type="hidden" id="rmw-apply-role-input" value="">
+            <form id="rmwApplyForm" action="https://formspree.io/f/REPLACE_WITH_RIFFLE_FORMSPREE_ID" method="POST" class="space-y-3.5">
+                <input type="hidden" name="_subject" value="Quick Job Application — Riffle Machine Works">
+                <input type="hidden" id="rmw-apply-role-input" name="position" value="">
+                <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" class="hidden" aria-hidden="true">
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <div>
                         <label class="block text-[11px] font-bold uppercase text-slate-600 mb-1">Full Name *</label>
-                        <input type="text" required placeholder="Jordan Smith" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-rmw-red">
+                        <input type="text" name="full_name" required placeholder="Jordan Smith" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-rmw-red">
                     </div>
                     <div>
                         <label class="block text-[11px] font-bold uppercase text-slate-600 mb-1">Phone Number *</label>
-                        <input type="tel" required placeholder="(740) 555-0148" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-rmw-red">
+                        <input type="tel" name="phone" required placeholder="(740) 555-0148" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-rmw-red">
                     </div>
                 </div>
                 <div>
                     <label class="block text-[11px] font-bold uppercase text-slate-600 mb-1">Preferred Shift</label>
-                    <select class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-rmw-red">
+                    <select name="preferred_shift" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-rmw-red">
                         <option>1st Shift</option>
                         <option>2nd Shift</option>
                         <option>3rd Shift / Shipping &amp; Receiving</option>
@@ -983,28 +1417,45 @@
                 </div>
                 <div>
                     <label class="block text-[11px] font-bold uppercase text-slate-600 mb-1">Experience Summary *</label>
-                    <textarea rows="3" required placeholder="Briefly share forklift, CNC, welding, buffing, or warehouse experience..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-rmw-red"></textarea>
+                    <textarea name="experience_summary" rows="3" required placeholder="Briefly share forklift, CNC, welding, buffing, or warehouse experience..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-rmw-red"></textarea>
                 </div>
                 <button type="submit" class="cursor-pointer w-full py-3.5 rounded-xl bg-rmw-red hover:bg-rmw-brightred text-white font-extrabold text-sm shadow-md transition-all">
-                    Submit Demo Application
+                    Submit Application
                 </button>
             </form>
         </div>
     </div>
 
     <script>
+        /* =====================================================================
+           FORMSPREE CAREER PORTAL ENDPOINT CONFIGURATION
+           Replace the placeholder below with Riffle Machine Works' live
+           Formspree endpoint (e.g., 'https://formspree.io/f/xyewrkzz') when
+           deploying live. While the placeholder remains, the form safely runs
+           in interactive Demo Mode for live client meetings.
+           ===================================================================== */
+        const FORMSPREE_CAREER_CONFIG = {
+            endpoint: 'https://formspree.io/f/REPLACE_WITH_RIFFLE_FORMSPREE_ID'
+        };
+
         /**
          * Displays a transient toast notification in the bottom-right corner.
          * @param {string} message - Text to show.
+         * @param {string} type - 'success' or 'error'.
          */
-        function showToast(message) {
+        function showToast(message, type = 'success') {
             try {
                 const container = document.getElementById('toast-container');
                 if (!container) return;
                 const toast = document.createElement('div');
-                toast.className = 'pointer-events-auto flex items-center gap-2.5 px-4 py-3 rounded-2xl border-l-4 border-mgg-gold bg-mgg-navy text-white text-xs sm:text-sm shadow-2xl transition-opacity duration-300';
+                const colorClass = type === 'error'
+                    ? 'border-red-500 bg-red-950'
+                    : 'border-mgg-gold bg-mgg-navy';
+                toast.className = `pointer-events-auto flex items-center gap-2.5 px-4 py-3 rounded-2xl border-l-4 text-white text-xs sm:text-sm shadow-2xl transition-opacity duration-300 ${colorClass}`;
                 const icon = document.createElement('i');
-                icon.className = 'fas fa-check-circle text-mgg-brightgold';
+                icon.className = type === 'error'
+                    ? 'fas fa-exclamation-circle text-red-400'
+                    : 'fas fa-check-circle text-mgg-brightgold';
                 const span = document.createElement('span');
                 span.textContent = message;
                 toast.appendChild(icon);
@@ -1021,13 +1472,14 @@
         }
 
         /**
-         * Switches between the 3 meeting presentation views: 'website', 'capability', and 'audit'.
+         * Switches between the 4 meeting presentation views: 'website', 'careers', 'capability', and 'audit'.
          * @param {string} viewKey
          */
         function switchPresenterView(viewKey) {
             try {
                 const views = {
                     website: document.getElementById('view-website'),
+                    careers: document.getElementById('view-careers'),
                     capability: document.getElementById('view-capability'),
                     audit: document.getElementById('view-audit')
                 };
@@ -1055,6 +1507,72 @@
                 window.scrollTo({ top: 0, behavior: 'smooth' });
             } catch (err) {
                 console.error('View switch error:', err);
+            }
+        }
+
+        /**
+         * Pre-selects a job role in the Career Portal Formspree application and scrolls to the form.
+         * @param {string} roleTitle
+         */
+        function selectCareerPortalRole(roleTitle) {
+            try {
+                const positionSelect = document.getElementById('career-position');
+                const subjectInput = document.getElementById('career-form-subject');
+                const applySection = document.getElementById('career-apply-section');
+
+                if (positionSelect && roleTitle) {
+                    positionSelect.value = roleTitle;
+                }
+                if (subjectInput && roleTitle) {
+                    subjectInput.value = `New Job Application (${roleTitle}) — Riffle Machine Works`;
+                }
+                if (applySection) {
+                    applySection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+                showToast(`Selected "${roleTitle}" in the online application.`);
+            } catch (err) {
+                console.error('Career role selection error:', err);
+            }
+        }
+
+        /**
+         * Switches from the main website preview straight into the Career Portal with a chosen role pre-filled.
+         * @param {string} roleTitle
+         */
+        function goToCareerPortalApply(roleTitle) {
+            switchPresenterView('careers');
+            setTimeout(() => selectCareerPortalRole(roleTitle), 120);
+        }
+
+        /**
+         * Submits a career form to Formspree via AJAX when a live endpoint is configured,
+         * or gracefully simulates submission in meeting demo mode.
+         * @param {HTMLFormElement} formEl
+         * @returns {Promise<{ok: boolean, demo: boolean, error?: string}>}
+         */
+        async function submitFormspreeApplication(formEl) {
+            const endpoint = (FORMSPREE_CAREER_CONFIG.endpoint || formEl.action || '').trim();
+            const isLiveEndpoint = /^https:\/\/formspree\.io\/f\/[a-zA-Z0-9]+$/.test(endpoint) && !endpoint.includes('REPLACE_WITH');
+
+            if (!isLiveEndpoint) {
+                await new Promise(resolve => setTimeout(resolve, 600));
+                return { ok: true, demo: true };
+            }
+
+            try {
+                const response = await fetch(endpoint, {
+                    method: 'POST',
+                    body: new FormData(formEl),
+                    headers: { 'Accept': 'application/json' }
+                });
+                if (response.ok) {
+                    return { ok: true, demo: false };
+                }
+                const data = await response.json().catch(() => ({}));
+                const msg = data.errors ? data.errors.map(err => err.message).join(', ') : 'Formspree rejected the submission.';
+                return { ok: false, demo: false, error: msg };
+            } catch (err) {
+                return { ok: false, demo: false, error: 'Network error submitting application. Please try again.' };
             }
         }
 
@@ -1171,12 +1689,86 @@
             }
 
             if (applyForm) {
-                applyForm.addEventListener('submit', (e) => {
+                applyForm.addEventListener('submit', async (e) => {
                     e.preventDefault();
                     const role = document.getElementById('rmw-apply-role-input')?.value || 'Open Role';
-                    applyForm.reset();
-                    closeApplyModal();
-                    showToast(`Demo application received for ${role}! Ready to route directly to Riffle HR.`);
+                    const result = await submitFormspreeApplication(applyForm);
+                    if (result.ok) {
+                        applyForm.reset();
+                        closeApplyModal();
+                        showToast(result.demo
+                            ? `Application preview submitted for ${role}!`
+                            : `Application sent directly to Riffle HR for ${role}!`);
+                    } else {
+                        showToast(result.error || 'Unable to submit application.', 'error');
+                    }
+                });
+            }
+
+            // Career Portal Department Filter Buttons
+            const deptBtns = document.querySelectorAll('.career-dept-btn');
+            const jobCards = document.querySelectorAll('.career-job-card');
+            deptBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const dept = btn.getAttribute('data-career-dept');
+                    deptBtns.forEach(b => {
+                        if (b === btn) {
+                            b.className = 'career-dept-btn cursor-pointer px-4 py-2 rounded-full bg-rmw-dark text-white text-xs font-extrabold transition-all';
+                        } else {
+                            b.className = 'career-dept-btn cursor-pointer px-4 py-2 rounded-full bg-white border border-slate-200 hover:border-rmw-dark text-slate-700 text-xs font-bold transition-all';
+                        }
+                    });
+                    jobCards.forEach(card => {
+                        if (dept === 'all' || card.getAttribute('data-dept') === dept) {
+                            card.classList.remove('hidden');
+                        } else {
+                            card.classList.add('hidden');
+                        }
+                    });
+                });
+            });
+
+            // Wire Career Portal online application form
+            const careerPortalForm = document.getElementById('rmwCareerPortalForm');
+            const careerSubmitBtn = document.getElementById('careerSubmitBtn');
+            const careerPositionSelect = document.getElementById('career-position');
+            const careerSubjectInput = document.getElementById('career-form-subject');
+            const careerSuccessBox = document.getElementById('career-submit-success');
+            const careerSuccessDetail = document.getElementById('career-success-detail');
+
+            if (careerPortalForm) {
+                careerPortalForm.action = FORMSPREE_CAREER_CONFIG.endpoint;
+
+                if (careerPositionSelect && careerSubjectInput) {
+                    careerPositionSelect.addEventListener('change', () => {
+                        careerSubjectInput.value = `New Job Application (${careerPositionSelect.value}) — Riffle Machine Works`;
+                    });
+                }
+
+                careerPortalForm.addEventListener('submit', async (e) => {
+                    e.preventDefault();
+                    if (!careerSubmitBtn) return;
+
+                    const originalHtml = careerSubmitBtn.innerHTML;
+                    const selectedRole = careerPositionSelect ? careerPositionSelect.value : 'Open Role';
+                    careerSubmitBtn.disabled = true;
+                    careerSubmitBtn.innerHTML = '<i class="fas fa-spinner fa-spin text-xs"></i><span>Submitting Application...</span>';
+
+                    const result = await submitFormspreeApplication(careerPortalForm);
+
+                    if (result.ok) {
+                        careerPortalForm.reset();
+                        if (careerSuccessBox && careerSuccessDetail) {
+                            careerSuccessDetail.textContent = `Thank you for applying for "${selectedRole}". Your application has been received by Riffle Machine Works HR in Chillicothe.`;
+                            careerSuccessBox.classList.remove('hidden');
+                        }
+                        showToast(`Application submitted for ${selectedRole}!`);
+                    } else {
+                        showToast(result.error || 'Submission failed. Please try again.', 'error');
+                    }
+
+                    careerSubmitBtn.disabled = false;
+                    careerSubmitBtn.innerHTML = originalHtml;
                 });
             }
         });
