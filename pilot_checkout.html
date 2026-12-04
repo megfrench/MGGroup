@@ -152,10 +152,72 @@
                 </div>
             </div>
 
+            <!-- Roadmap & FAQ Overview (Positioned Above Checkout) -->
+            <div class="space-y-6 mb-8">
+                <!-- 90-Day Execution Roadmap Card -->
+                <div class="bg-brand-navy text-white rounded-3xl p-6 sm:p-8 shadow-lg border border-brand-blue/25">
+                    <h3 class="text-sm font-extrabold uppercase tracking-wider text-brand-brightgold mb-4">
+                        <i class="fas fa-route mr-1.5"></i>Your 90-Day Capture Roadmap
+                    </h3>
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 text-xs">
+                        <div class="p-4 rounded-2xl bg-white/5 border border-white/10">
+                            <span class="inline-block px-2.5 py-0.5 rounded-md bg-brand-gold text-brand-navy font-black uppercase tracking-wider mb-2">Days 1–15</span>
+                            <p class="font-bold text-white mb-1">5-Day Digital Launch &amp; Portals</p>
+                            <p class="text-slate-300 leading-relaxed">Ship your upgraded website, Capability PDF, LinkedIn, &amp; SVG logo, plus align SAM.gov, OhioBuys &amp; prime portals.</p>
+                        </div>
+                        <div class="p-4 rounded-2xl bg-white/5 border border-white/10">
+                            <span class="inline-block px-2.5 py-0.5 rounded-md bg-brand-gold text-brand-navy font-black uppercase tracking-wider mb-2">Days 16–60</span>
+                            <p class="font-bold text-white mb-1">Active RFI &amp; OEM Capture</p>
+                            <p class="text-slate-300 leading-relaxed">Submit targeted WOSB-backed RFIs/RFQs and launch outreach to vetted non-automotive OEM buyers.</p>
+                        </div>
+                        <div class="p-4 rounded-2xl bg-white/5 border border-white/10">
+                            <span class="inline-block px-2.5 py-0.5 rounded-md bg-brand-gold text-brand-navy font-black uppercase tracking-wider mb-2">Days 61–90</span>
+                            <p class="font-bold text-white mb-1">Quotes &amp; Scale Review</p>
+                            <p class="text-slate-300 leading-relaxed">Convert active quotes into POs, review 90-day pipeline metrics, and decide whether to scale.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Executive Pilot FAQ Accordion -->
+                <div class="bg-white rounded-3xl border border-slate-200/90 shadow-sm p-6 sm:p-7 space-y-3">
+                    <h3 class="text-xs font-extrabold uppercase tracking-wider text-brand-blueDark mb-2">Pilot Program Questions</h3>
+
+                    <div class="border border-slate-200/80 rounded-2xl overflow-hidden">
+                        <button type="button" class="faq-toggle cursor-pointer w-full px-4 py-3.5 text-left flex items-center justify-between gap-3 text-sm font-bold text-brand-navy hover:bg-primary-50/40 transition-colors" aria-expanded="false">
+                            <span>How does pricing work when we win an order through the pilot?</span>
+                            <i class="fas fa-chevron-down text-xs text-brand-blue transition-transform duration-200"></i>
+                        </button>
+                        <div class="faq-body hidden px-4 pb-4 text-xs sm:text-sm text-slate-600 leading-relaxed border-t border-slate-100 pt-3">
+                            Transparent quote math every time. Your shop provides its full target production rates and lead times; any WOSB prime/teaming markup or administrative fee is structured cleanly on top so your floor margins stay protected.
+                        </div>
+                    </div>
+
+                    <div class="border border-slate-200/80 rounded-2xl overflow-hidden">
+                        <button type="button" class="faq-toggle cursor-pointer w-full px-4 py-3.5 text-left flex items-center justify-between gap-3 text-sm font-bold text-brand-navy hover:bg-primary-50/40 transition-colors" aria-expanded="false">
+                            <span>Is there any long-term commitment after the 90 days?</span>
+                            <i class="fas fa-chevron-down text-xs text-brand-blue transition-transform duration-200"></i>
+                        </button>
+                        <div class="faq-body hidden px-4 pb-4 text-xs sm:text-sm text-slate-600 leading-relaxed border-t border-slate-100 pt-3">
+                            No. The $3,600 pilot covers the full 90-day sprint with zero automatic annual lock-in. At Day 90, you review every portal setup, submitted bid, and buyer relationship and decide whether to continue into a Retainer + % scale agreement.
+                        </div>
+                    </div>
+
+                    <div class="border border-slate-200/80 rounded-2xl overflow-hidden">
+                        <button type="button" class="faq-toggle cursor-pointer w-full px-4 py-3.5 text-left flex items-center justify-between gap-3 text-sm font-bold text-brand-navy hover:bg-primary-50/40 transition-colors" aria-expanded="false">
+                            <span>Can we pay by corporate card, ACH bank transfer, or company check?</span>
+                            <i class="fas fa-chevron-down text-xs text-brand-blue transition-transform duration-200"></i>
+                        </button>
+                        <div class="faq-body hidden px-4 pb-4 text-xs sm:text-sm text-slate-600 leading-relaxed border-t border-slate-100 pt-3">
+                            Yes. You can pay via corporate credit card/P-Card through Stripe or request a formal ACH/check invoice and signed W-9 from MEG AND GREG GROUP, LLC (WOSB, CAGE: 23WQ7) right inside the enrollment box.
+                        </div>
+                    </div>
+                </div>
+            </div>
+
             <!-- Two-Column Checkout Grid -->
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
 
-                <!-- Left Column (7 cols): Scope, Configuration, 90-Day Roadmap & FAQ -->
+                <!-- Left Column (7 cols): Scope & Pipeline Configuration -->
                 <div class="lg:col-span-7 space-y-6">
 
                     <!-- Pilot Scope Summary Card -->
@@ -264,65 +326,6 @@
                             </div>
                         </div>
                     </div>
-
-                    <!-- 90-Day Execution Roadmap Card -->
-                    <div class="bg-brand-navy text-white rounded-3xl p-6 sm:p-8 shadow-lg border border-brand-blue/25">
-                        <h3 class="text-sm font-extrabold uppercase tracking-wider text-brand-brightgold mb-4">
-                            <i class="fas fa-route mr-1.5"></i>Your 90-Day Capture Roadmap
-                        </h3>
-                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 text-xs">
-                            <div class="p-4 rounded-2xl bg-white/5 border border-white/10">
-                                <span class="inline-block px-2.5 py-0.5 rounded-md bg-brand-gold text-brand-navy font-black uppercase tracking-wider mb-2">Days 1–15</span>
-                                <p class="font-bold text-white mb-1">5-Day Digital Launch &amp; Portals</p>
-                                <p class="text-slate-300 leading-relaxed">Ship your upgraded website, Capability PDF, LinkedIn, &amp; SVG logo, plus align SAM.gov, OhioBuys &amp; prime portals.</p>
-                            </div>
-                            <div class="p-4 rounded-2xl bg-white/5 border border-white/10">
-                                <span class="inline-block px-2.5 py-0.5 rounded-md bg-brand-gold text-brand-navy font-black uppercase tracking-wider mb-2">Days 16–60</span>
-                                <p class="font-bold text-white mb-1">Active RFI &amp; OEM Capture</p>
-                                <p class="text-slate-300 leading-relaxed">Submit targeted WOSB-backed RFIs/RFQs and launch outreach to vetted non-automotive OEM buyers.</p>
-                            </div>
-                            <div class="p-4 rounded-2xl bg-white/5 border border-white/10">
-                                <span class="inline-block px-2.5 py-0.5 rounded-md bg-brand-gold text-brand-navy font-black uppercase tracking-wider mb-2">Days 61–90</span>
-                                <p class="font-bold text-white mb-1">Quotes &amp; Scale Review</p>
-                                <p class="text-slate-300 leading-relaxed">Convert active quotes into POs, review 90-day pipeline metrics, and decide whether to scale.</p>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Executive Pilot FAQ Accordion -->
-                    <div class="bg-white rounded-3xl border border-slate-200/90 shadow-sm p-6 sm:p-7 space-y-3">
-                        <h3 class="text-xs font-extrabold uppercase tracking-wider text-brand-blueDark mb-2">Pilot Program Questions</h3>
-
-                        <div class="border border-slate-200/80 rounded-2xl overflow-hidden">
-                            <button type="button" class="faq-toggle cursor-pointer w-full px-4 py-3.5 text-left flex items-center justify-between gap-3 text-sm font-bold text-brand-navy hover:bg-primary-50/40 transition-colors" aria-expanded="false">
-                                <span>How does pricing work when we win an order through the pilot?</span>
-                                <i class="fas fa-chevron-down text-xs text-brand-blue transition-transform duration-200"></i>
-                            </button>
-                            <div class="faq-body hidden px-4 pb-4 text-xs sm:text-sm text-slate-600 leading-relaxed border-t border-slate-100 pt-3">
-                                Transparent quote math every time. Your shop provides its full target production rates and lead times; any WOSB prime/teaming markup or administrative fee is structured cleanly on top so your floor margins stay protected.
-                            </div>
-                        </div>
-
-                        <div class="border border-slate-200/80 rounded-2xl overflow-hidden">
-                            <button type="button" class="faq-toggle cursor-pointer w-full px-4 py-3.5 text-left flex items-center justify-between gap-3 text-sm font-bold text-brand-navy hover:bg-primary-50/40 transition-colors" aria-expanded="false">
-                                <span>Is there any long-term commitment after the 90 days?</span>
-                                <i class="fas fa-chevron-down text-xs text-brand-blue transition-transform duration-200"></i>
-                            </button>
-                            <div class="faq-body hidden px-4 pb-4 text-xs sm:text-sm text-slate-600 leading-relaxed border-t border-slate-100 pt-3">
-                                No. The $3,600 pilot covers the full 90-day sprint with zero automatic annual lock-in. At Day 90, you review every portal setup, submitted bid, and buyer relationship and decide whether to continue into a Retainer + % scale agreement.
-                            </div>
-                        </div>
-
-                        <div class="border border-slate-200/80 rounded-2xl overflow-hidden">
-                            <button type="button" class="faq-toggle cursor-pointer w-full px-4 py-3.5 text-left flex items-center justify-between gap-3 text-sm font-bold text-brand-navy hover:bg-primary-50/40 transition-colors" aria-expanded="false">
-                                <span>Can we pay by corporate card, ACH bank transfer, or company check?</span>
-                                <i class="fas fa-chevron-down text-xs text-brand-blue transition-transform duration-200"></i>
-                            </button>
-                            <div class="faq-body hidden px-4 pb-4 text-xs sm:text-sm text-slate-600 leading-relaxed border-t border-slate-100 pt-3">
-                                Yes. You can pay via corporate credit card/P-Card through Stripe or request a formal ACH/check invoice and signed W-9 from MEG AND GREG GROUP, LLC (WOSB, CAGE: 23WQ7) right inside the enrollment box.
-                            </div>
-                        </div>
-                    </div>
                 </div>
 
                 <!-- Right Column (5 cols): Sticky Order Summary & Stripe / Enrollment Box -->
@@ -395,6 +398,14 @@
                             </div>
 
                             <!-- Secondary Toggle for Corporate ACH / Check / W-9 Invoice -->
+                            <div class="pt-3 border-t border-primary-200/70 text-center">
+                                <button type="button" id="toggle-invoice-form-btn" aria-expanded="false" aria-controls="invoice-request-panel"
+                                    class="cursor-pointer inline-flex items-center justify-center gap-2 text-xs font-extrabold text-brand-navy hover:text-brand-blue transition-colors py-1">
+                                    <i class="fas fa-file-invoice-dollar text-brand-blue"></i>
+                                    <span>Prefer Corporate ACH, Check, or W-9 Invoice?</span>
+                                    <i id="invoice-toggle-chevron" class="fas fa-chevron-down text-[10px] transition-transform duration-200"></i>
+                                </button>
+
                                 <!-- Collapsible ACH / Company PO Enrollment Request Form (Formspree AJAX SDK) -->
                                 <div id="invoice-request-panel" class="hidden mt-4 text-left">
                                     <form id="pilotCheckoutForm" action="https://formspree.io/f/xjyrbjey" method="POST" class="space-y-3">
