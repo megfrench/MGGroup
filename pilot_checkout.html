@@ -64,6 +64,16 @@
         .panel-enter {
             animation: fadeSlideIn 0.35s ease-out forwards;
         }
+        /* Hide Formspree AJAX feedback containers until populated */
+        [data-fs-success]:empty,
+        [data-fs-error]:empty {
+            display: none;
+        }
+        /* Highlight fields flagged as invalid by Formspree */
+        [data-fs-field][aria-invalid="true"] {
+            border-color: #dc2626;
+            box-shadow: 0 0 0 2px rgba(220, 38, 38, 0.15);
+        }
     </style>
 </head>
 <body class="font-sans text-slate-800 bg-slate-50 antialiased min-h-screen flex flex-col justify-between selection:bg-brand-navy selection:text-brand-brightgold">
@@ -266,87 +276,6 @@
                                 <p class="font-bold text-white mb-1">5-Day Digital Launch &amp; Portals</p>
                                 <p class="text-slate-300 leading-relaxed">Ship your upgraded website, Capability PDF, LinkedIn, &amp; SVG logo, plus align SAM.gov, OhioBuys &amp; prime portals.</p>
                             </div>
-                            <div class="text-left sm:text-right shrink-0">
-                                <span class="block text-3xl sm:text-4xl font-black text-brand-navy">$3,600</span>
-                                <span class="block text-xs font-bold text-brand-blueDark uppercase tracking-wider mt-0.5">Full 90-Day Pilot</span>
-                                <span class="block text-[11px] text-slate-400 font-semibold">($1,200/mo equivalent)</span>
-                            </div>
-                        </div>
-
-                        <!-- Included Deliverables -->
-                        <div class="pt-6 space-y-4">
-                            <h3 class="text-xs font-extrabold uppercase tracking-wider text-brand-blueDark">Included Across Your 90-Day Pilot</h3>
-                            <ul class="space-y-3.5 text-sm text-slate-700">
-                                <li class="flex items-start gap-3">
-                                    <i class="fas fa-check-circle text-brand-gold text-base mt-0.5 shrink-0"></i>
-                                    <span><strong>Prime Supplier Portals, EDI, SAM.gov &amp; OhioBuys Alignment:</strong> We align your NAICS codes, certifications, and buyer-facing profiles across key defense and state procurement portals.</span>
-                                </li>
-                                <li class="flex items-start gap-3">
-                                    <i class="fas fa-check-circle text-brand-gold text-base mt-0.5 shrink-0"></i>
-                                    <span><strong>Active RFI Responses &amp; WOSB-Backed RFQ Bidding (CAGE 23WQ7):</strong> Early positioning on DLA DIBBS, sUAS/defense RFIs, and prime subcontracting opportunities tailored to your equipment envelope.</span>
-                                </li>
-                                <li class="flex items-start gap-3">
-                                    <i class="fas fa-check-circle text-brand-gold text-base mt-0.5 shrink-0"></i>
-                                    <span><strong>Targeted Non-Automotive Commercial &amp; Regional OEM Outreach:</strong> Direct decision-maker prospecting to reduce single-customer and automotive concentration risk.</span>
-                                </li>
-                                <li class="flex items-start gap-3">
-                                    <i class="fas fa-check-circle text-brand-gold text-base mt-0.5 shrink-0"></i>
-                                    <span><strong>Transparent Quote Math &amp; Margin Protection:</strong> Your shop keeps its full target production rates—every bid is reviewed and approved by your team before submission.</span>
-                                </li>
-                            </ul>
-                        </div>
-
-                        <!-- Interactive Pilot Focus Preferences (Synced to Enrollment Form & Session Storage) -->
-                        <div class="mt-6 pt-6 border-t border-slate-100 grid grid-cols-1 sm:grid-cols-2 gap-4">
-                            <div>
-                                <label for="pilot-sector-focus" class="block text-xs font-extrabold uppercase tracking-wider text-brand-navy mb-2">
-                                    Primary Pipeline Target
-                                </label>
-                                <select id="pilot-sector-focus" class="w-full px-3.5 py-3 rounded-xl border border-slate-200 bg-primary-50/40 text-sm font-semibold text-brand-navy focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand-blue">
-                                    <option value="Full Mix (Defense, DLA, sUAS & Commercial OEMs)">Full Mix (Defense, DLA &amp; Commercial OEMs)</option>
-                                    <option value="Defense Primes, DLA DIBBS & sUAS RFIs">Defense Primes, DLA DIBBS &amp; sUAS RFIs</option>
-                                    <option value="Non-Automotive Industrial & Regional OEMs">Non-Automotive Industrial &amp; Regional OEMs</option>
-                                    <option value="State of Ohio (OhioBuys) & Federal Micro-Purchases">OhioBuys &amp; Federal Quick Quotes</option>
-                                </select>
-                            </div>
-                            <div>
-                                <label for="pilot-shop-capability" class="block text-xs font-extrabold uppercase tracking-wider text-brand-navy mb-2">
-                                    Primary Floor Capability
-                                </label>
-                                <select id="pilot-shop-capability" class="w-full px-3.5 py-3 rounded-xl border border-slate-200 bg-primary-50/40 text-sm font-semibold text-brand-navy focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand-blue">
-                                    <option value="CNC Machining, Turning & Tooling">CNC Machining, Turning &amp; Tooling</option>
-                                    <option value="Plastic Injection Molding (ISO 9001)">Plastic Injection Molding (ISO 9001)</option>
-                                    <option value="Metal Fabrication, Welding & Stamping">Metal Fabrication, Welding &amp; Stamping</option>
-                                    <option value="Sub-Assembly, Polishing & 3PL Warehousing">Sub-Assembly, Polishing &amp; 3PL Warehousing</option>
-                                    <option value="Multi-Process Contract Manufacturing">Multi-Process Contract Manufacturing</option>
-                                </select>
-                            </div>
-                        </div>
-
-                        <!-- Cross-Link to 5-Day Digital Upgrade Pack -->
-                        <div class="mt-5 p-4 rounded-2xl bg-primary-50/60 border border-primary-100 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                            <div class="text-xs text-slate-600">
-                                <span class="font-extrabold text-brand-navy block">Need a buyer-ready website &amp; Capability PDF first?</span>
-                                <span>Pair your pilot with our 5-day $950 Modern Manufacturer Digital Upgrade Pack.</span>
-                            </div>
-                            <a href="modern_manufacturer_checkout.html" class="shrink-0 inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-xl bg-white border border-brand-navy/20 hover:border-brand-navy text-brand-navy font-bold text-xs transition-all">
-                                <span>View $950 Pack</span>
-                                <i class="fas fa-arrow-right text-[10px] text-brand-blue"></i>
-                            </a>
-                        </div>
-                    </div>
-
-                    <!-- 90-Day Execution Roadmap Card -->
-                    <div class="bg-brand-navy text-white rounded-3xl p-6 sm:p-8 shadow-lg border border-brand-blue/25">
-                        <h3 class="text-sm font-extrabold uppercase tracking-wider text-brand-brightgold mb-4">
-                            <i class="fas fa-route mr-1.5"></i>Your 90-Day Capture Roadmap
-                        </h3>
-                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 text-xs">
-                            <div class="p-4 rounded-2xl bg-white/5 border border-white/10">
-                                <span class="inline-block px-2.5 py-0.5 rounded-md bg-brand-gold text-brand-navy font-black uppercase tracking-wider mb-2">Days 1–15</span>
-                                <p class="font-bold text-white mb-1">Intake &amp; Portal Alignment</p>
-                                <p class="text-slate-300 leading-relaxed">Lock equipment envelope, target shop rates, NAICS mapping, and prime/SAM/OhioBuys readiness.</p>
-                            </div>
                             <div class="p-4 rounded-2xl bg-white/5 border border-white/10">
                                 <span class="inline-block px-2.5 py-0.5 rounded-md bg-brand-gold text-brand-navy font-black uppercase tracking-wider mb-2">Days 16–60</span>
                                 <p class="font-bold text-white mb-1">Active RFI &amp; OEM Capture</p>
@@ -466,17 +395,13 @@
                             </div>
 
                             <!-- Secondary Toggle for Corporate ACH / Check / W-9 Invoice -->
-                            <div class="pt-3 border-t border-primary-200/70">
-                                <button type="button" id="toggle-invoice-form-btn" aria-expanded="false"
-                                    class="cursor-pointer w-full py-2.5 px-4 rounded-xl bg-white hover:bg-slate-50 border border-slate-200 text-brand-navy font-bold text-xs flex items-center justify-center gap-2 transition-colors">
-                                    <i class="fas fa-building-columns text-brand-blue"></i>
-                                    <span>Prefer ACH Bank Transfer, PO, or W-9 Invoice?</span>
-                                    <i id="invoice-toggle-chevron" class="fas fa-chevron-down text-[10px] text-slate-400 transition-transform duration-200"></i>
-                                </button>
-
-                                <!-- Collapsible ACH / Company PO Enrollment Request Form -->
+                                <!-- Collapsible ACH / Company PO Enrollment Request Form (Formspree AJAX SDK) -->
                                 <div id="invoice-request-panel" class="hidden mt-4 text-left">
-                                    <form id="pilotCheckoutForm" action="https://formspree.io/f/xyewrkzz" method="POST" class="space-y-3">
+                                    <form id="pilotCheckoutForm" action="https://formspree.io/f/xjyrbjey" method="POST" class="space-y-3">
+                                        <!-- Form-level Formspree feedback banners -->
+                                        <div data-fs-success class="p-3.5 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-900 text-xs font-semibold leading-relaxed"></div>
+                                        <div data-fs-error class="p-3.5 rounded-xl bg-red-50 border border-red-200 text-red-800 text-xs font-semibold leading-relaxed"></div>
+
                                         <input type="hidden" name="_subject" value="New 90-Day Diversification Pilot ($3,600) ACH / Invoice Request">
                                         <input type="hidden" name="package" value="90-Day Diversification Pilot ($3,600) — Includes $950 Digital Upgrade Pack">
                                         <input type="hidden" id="hidden-sector-focus" name="target_pipeline" value="Full Mix (Defense, DLA, sUAS & Commercial OEMs)">
@@ -485,32 +410,36 @@
 
                                         <div>
                                             <label for="pilot-name" class="block text-[11px] font-bold uppercase tracking-wider text-slate-600 mb-1">Your Name &amp; Title *</label>
-                                            <input type="text" id="pilot-name" name="name" placeholder="Jane Owner, President" required
+                                            <input type="text" id="pilot-name" name="name" data-fs-field placeholder="Jane Owner, President" required
                                                 class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-brand-blue">
+                                            <span data-fs-error="name" class="block mt-1 text-[11px] font-semibold text-red-600"></span>
                                         </div>
 
                                         <div>
                                             <label for="pilot-company" class="block text-[11px] font-bold uppercase tracking-wider text-slate-600 mb-1">Company / Shop Name *</label>
-                                            <input type="text" id="pilot-company" name="company" placeholder="Precision Tool & Molding LLC" required
+                                            <input type="text" id="pilot-company" name="company" data-fs-field placeholder="Precision Tool & Molding LLC" required
                                                 class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-brand-blue">
+                                            <span data-fs-error="company" class="block mt-1 text-[11px] font-semibold text-red-600"></span>
                                         </div>
 
                                         <div>
                                             <label for="pilot-email" class="block text-[11px] font-bold uppercase tracking-wider text-slate-600 mb-1">Work Email *</label>
-                                            <input type="email" id="pilot-email" name="email" placeholder="owner@yourshop.com" required
+                                            <input type="email" id="pilot-email" name="email" data-fs-field placeholder="owner@yourshop.com" required
                                                 class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-brand-blue">
+                                            <span data-fs-error="email" class="block mt-1 text-[11px] font-semibold text-red-600"></span>
                                         </div>
 
                                         <div>
                                             <label for="pilot-payment-method" class="block text-[11px] font-bold uppercase tracking-wider text-slate-600 mb-1">Invoice Type</label>
-                                            <select id="pilot-payment-method" name="preferred_payment"
+                                            <select id="pilot-payment-method" name="preferred_payment" data-fs-field
                                                 class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white text-sm font-medium text-slate-900 focus:outline-none focus:ring-2 focus:ring-brand-blue">
                                                 <option value="ACH Bank Transfer Invoice + W-9 ($3,600)">ACH Bank Transfer Invoice + W-9 ($3,600)</option>
                                                 <option value="Company PO / Check Invoice + W-9 ($3,600)">Company PO / Check Invoice + W-9 ($3,600)</option>
                                             </select>
+                                            <span data-fs-error="preferred_payment" class="block mt-1 text-[11px] font-semibold text-red-600"></span>
                                         </div>
 
-                                        <button type="submit" id="pilotSubmitBtn" class="cursor-pointer w-full py-3 px-5 rounded-xl bg-brand-gold hover:bg-brand-brightgold active:scale-[0.99] text-brand-navy font-extrabold text-xs uppercase tracking-wider shadow-sm transition-all flex items-center justify-center gap-2">
+                                        <button type="submit" id="pilotSubmitBtn" data-fs-submit-btn class="cursor-pointer w-full py-3 px-5 rounded-xl bg-brand-gold hover:bg-brand-brightgold active:scale-[0.99] disabled:opacity-60 disabled:cursor-not-allowed text-brand-navy font-extrabold text-xs uppercase tracking-wider shadow-sm transition-all flex items-center justify-center gap-2">
                                             <i class="fas fa-file-invoice-dollar"></i>
                                             <span>Request $3,600 Invoice &amp; W-9</span>
                                         </button>
@@ -690,42 +619,17 @@
                     if (invoiceChevron) invoiceChevron.classList.toggle('rotate-180', !isOpen);
                 });
             }
+        });
 
-            // 4. AJAX submission for optional ACH / PO Invoice Request Form (Formspree)
-            const pilotForm = document.getElementById('pilotCheckoutForm');
-            const submitBtn = document.getElementById('pilotSubmitBtn');
-
-            if (pilotForm && submitBtn) {
-                pilotForm.addEventListener('submit', async (e) => {
-                    e.preventDefault();
-                    const originalHtml = submitBtn.innerHTML;
-                    submitBtn.disabled = true;
-                    submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin text-xs"></i><span>Sending Invoice Request...</span>';
-
-                    try {
-                        const response = await fetch(pilotForm.action, {
-                            method: 'POST',
-                            body: new FormData(pilotForm),
-                            headers: { 'Accept': 'application/json' }
-                        });
-
-                        if (response.ok) {
-                            pilotForm.reset();
-                            showToast('Invoice & W-9 request received! Megan will email your $3,600 invoice within 1 business day.');
-                        } else {
-                            const data = await response.json().catch(() => ({}));
-                            const msg = data.errors ? data.errors.map(err => err.message).join(', ') : 'Submission failed. Please try again.';
-                            showToast(msg, 'error');
-                        }
-                    } catch (err) {
-                        showToast('Network error. Please email contact@megandgreggroup.com directly.', 'error');
-                    } finally {
-                        submitBtn.disabled = false;
-                        submitBtn.innerHTML = originalHtml;
-                    }
-                });
-            }
+        /* 4. Formspree Vanilla JS AJAX SDK Initialization for ACH / PO Invoice Request Form */
+        window.formspree = window.formspree || function () {
+            (formspree.q = formspree.q || []).push(arguments);
+        };
+        formspree('initForm', {
+            formElement: '#pilotCheckoutForm',
+            formId: 'xjyrbjey'
         });
     </script>
+    <script src="https://unpkg.com/@formspree/ajax@1" defer></script>
 </body>
 </html>
